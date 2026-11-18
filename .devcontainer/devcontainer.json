@@ -1,0 +1,15 @@
+{
+  "name": "KMUTT ITS (C)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "KMUTT ITS website", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "make && make test",
+  "postAttachCommand": "make run",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools"]
+    }
+  }
+}

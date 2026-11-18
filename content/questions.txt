@@ -1,0 +1,437 @@
+# KMUTT ITS question bank (read by src/questions.c when the server starts)
+# One block per question, with a blank line between blocks.
+# Option lines are:  LETTER: answer text || explanation of why it is right or wrong
+# After editing, restart the server. Run  make test  to check the file.
+
+id: calc-limits-e-01
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → 3) of (2x + 1).
+A: 6 || This is 2·3 — the "+ 1" was dropped.
+B: 7 || Correct. The function is a polynomial, so just substitute: 2·3 + 1 = 7.
+C: 9 || This looks like 3² — not the given function.
+D: The limit does not exist || Polynomials are continuous everywhere, so the limit always exists.
+answer: B
+
+id: calc-limits-e-02
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: Evaluate lim (x → 2) of (x² − 4) / (x − 2).
+A: 0 || Substituting gives 0/0, which is not 0 — it means "simplify first".
+B: 2 || After factoring you get x + 2; you substituted into x instead.
+C: 4 || Correct. x² − 4 = (x − 2)(x + 2), cancel (x − 2), then 2 + 2 = 4.
+D: The limit does not exist || 0/0 is indeterminate, not "does not exist". Factor and cancel.
+answer: C
+
+id: calc-limits-m-01
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 0) of sin(5x) / x.
+A: 1 || lim sin(u)/u = 1 needs the same thing on top and bottom; here it is 5x over x.
+B: 5 || Correct. sin(5x)/x = 5 · sin(5x)/(5x) → 5 · 1 = 5.
+C: 0 || sin(0) = 0 on top, but the bottom is also 0 — it is 0/0, not 0.
+D: 1/5 || The 5 should multiply, not divide: write it as 5 · sin(5x)/(5x).
+answer: B
+
+id: calc-limits-m-02
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → ∞) of (3x² + 2x) / (x² − 7).
+A: 0 || That happens when the bottom has the higher degree. Here both are degree 2.
+B: −2/7 || This mixes up the lower-order terms; at infinity only the leading terms matter.
+C: 3 || Correct. Same degree on top and bottom → ratio of leading coefficients: 3/1 = 3.
+D: ∞ || The limit is infinite only when the top has the higher degree.
+answer: C
+
+id: calc-limits-h-01
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → 0) of (1 − cos x) / x².
+A: 0 || Both top and bottom go to 0 — it is 0/0, so more work is needed.
+B: 1 || Close idea, but 1 − cos x ≈ x²/2 near 0, not x².
+C: 1/2 || Correct. Multiply by (1 + cos x): sin²x / (x²(1 + cos x)) → 1 · 1/2 = 1/2.
+D: 2 || The 2 belongs in the denominator: 1 − cos x ≈ x²/2.
+answer: C
+
+id: calc-limits-h-02
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: f(x) = kx + 1 for x < 2, and f(x) = x² − 1 for x ≥ 2. Which k makes f continuous at x = 2?
+A: 1 || Correct. Right side: f(2) = 4 − 1 = 3. Left limit: 2k + 1. Setting 2k + 1 = 3 gives k = 1.
+B: 2 || With k = 2 the left limit is 5, but f(2) = 3, so there is a jump.
+C: 3/2 || This solves 2k = 3 — the "+ 1" on the left piece was forgotten.
+D: 0 || With k = 0 the left limit is 1, not 3.
+answer: A
+
+id: calc-deriv-e-01
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is d/dx of 3x⁴?
+A: 12x³ || Correct. Power rule: bring down the 4, multiply by 3, lower the power by 1.
+B: 3x³ || The power was lowered, but the 4 was not brought down to multiply.
+C: 12x⁴ || The 4 was brought down, but the power must also drop by 1.
+D: 4x³ || The constant 3 was dropped. Constants multiply through: 3 · 4x³.
+answer: A
+
+id: calc-deriv-e-02
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of (eˣ + ln x)?
+A: eˣ + 1/x || Correct. eˣ is its own derivative, and the derivative of ln x is 1/x.
+B: eˣ + ln x || eˣ stays the same, but ln x does not — its derivative is 1/x.
+C: x·eˣ⁻¹ + 1/x || The power rule does not apply to eˣ — the variable is in the exponent.
+D: eˣ − 1/x || Sign error: the derivative of ln x is +1/x.
+answer: A
+
+id: calc-deriv-m-01
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of x·sin(x)?
+A: cos(x) || This differentiates both factors separately and multiplies — not the product rule.
+B: sin(x) + x·cos(x) || Correct. Product rule: (uv)' = u'v + uv' with u = x, v = sin(x).
+C: x·cos(x) || Missing the u'v term, which is 1 · sin(x).
+D: sin(x) − x·cos(x) || Sign error: both product-rule terms are added.
+answer: B
+
+id: calc-deriv-m-02
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of sin(x²)?
+A: cos(x²) || Chain rule: you must also multiply by the derivative of the inside, x².
+B: 2x·cos(x²) || Correct. Outside: cos(x²). Inside derivative: 2x. Multiply them.
+C: 2x·sin(x²) || The derivative of sin is cos, not sin.
+D: cos(2x) || The inside was differentiated before taking the outer derivative — the order is wrong.
+answer: B
+
+id: calc-deriv-h-01
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of (x² + 1) / (x − 1)?
+A: (x² − 2x − 1) / (x − 1)² || Correct. Quotient rule: [2x(x − 1) − (x² + 1)·1] / (x − 1)² = (x² − 2x − 1)/(x − 1)².
+B: (x² + 2x + 1) / (x − 1)² || Sign error when expanding 2x(x − 1).
+C: 2x || Differentiating top and bottom separately (2x / 1) is not the quotient rule.
+D: (3x² − 2x + 1) / (x − 1)² || The two terms were added; the quotient rule subtracts: u'v − uv'.
+answer: A
+
+id: calc-deriv-h-02
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: For the circle x² + y² = 25, what is dy/dx at the point (3, 4)?
+A: −3/4 || Correct. Implicit differentiation: 2x + 2y·dy/dx = 0, so dy/dx = −x/y = −3/4.
+B: 3/4 || Sign error: moving 2x to the other side makes it negative.
+C: −4/3 || x and y are swapped: dy/dx = −x/y, not −y/x.
+D: 4/3 || Both the sign and the fraction are flipped.
+answer: A
+
+id: calc-integ-e-01
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Find ∫ 6x² dx.
+A: 2x³ + C || Correct. Raise the power to 3 and divide by 3: 6 · x³/3 = 2x³.
+B: 12x + C || That is the derivative of 6x², not the integral.
+C: 6x³ + C || The power was raised, but you must also divide by the new power (3).
+D: 2x³ || Right antiderivative, but an indefinite integral needs "+ C".
+answer: A
+
+id: calc-integ-e-02
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Evaluate the definite integral of 2x from 0 to 1.
+A: 1 || Correct. Antiderivative x²; then 1² − 0² = 1.
+B: 2 || This plugs 1 into 2x instead of into the antiderivative.
+C: 0 || This plugs in only the lower limit.
+D: 1/2 || The 2 was divided twice: ∫2x dx = x², not x²/2.
+answer: A
+
+id: calc-integ-m-01
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ cos(3x) dx.
+A: sin(3x) + C || Differentiate it: you get 3cos(3x). You need to divide by 3.
+B: (1/3)·sin(3x) + C || Correct. Substitute u = 3x, du = 3 dx, so the 1/3 comes out front.
+C: 3·sin(3x) + C || Multiplied by 3 instead of dividing by 3.
+D: −(1/3)·sin(3x) + C || The integral of cos is +sin; the minus sign belongs to the integral of sin.
+answer: B
+
+id: calc-integ-m-02
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Evaluate the definite integral of 1/x from 1 to e.
+A: 0 || ln(1) = 0 is only the lower-limit term; ln(e) = 1 is the upper one.
+B: 1 || Correct. ∫(1/x) dx = ln|x|, so ln(e) − ln(1) = 1 − 0 = 1.
+C: e || Plugging e into x instead of into ln x.
+D: e − 1 || This integrates 1 (giving x), not 1/x.
+answer: B
+
+id: calc-integ-h-01
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Find ∫ x·eˣ dx.
+A: x·eˣ + C || Differentiating this gives eˣ + x·eˣ — one eˣ too many.
+B: x·eˣ − eˣ + C || Correct. By parts with u = x, dv = eˣ dx: x·eˣ − ∫eˣ dx = x·eˣ − eˣ + C.
+C: x·eˣ + eˣ + C || Sign error: integration by parts subtracts ∫v du.
+D: (x²/2)·eˣ + C || You cannot integrate the factors separately and multiply.
+answer: B
+
+id: calc-integ-h-02
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ 2x / (x² + 1) dx.
+A: ln(x² + 1) + C || Correct. u = x² + 1, du = 2x dx, so it becomes ∫du/u = ln|u|. x² + 1 > 0, so no absolute value is needed.
+B: 2·ln(x² + 1) + C || The 2x is used up by du — no extra factor of 2.
+C: arctan(x) + C || arctan comes from ∫1/(x² + 1) dx, without the 2x on top.
+D: −1/(x² + 1) + C || Its derivative is 2x/(x² + 1)², which has the wrong power in the denominator.
+answer: A
+
+id: dm-logic-e-01
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: What is the negation of "All students passed"?
+A: All students failed || Too strong. One student failing is enough to make the original false.
+B: Some student did not pass || Correct. ¬∀x P(x) ≡ ∃x ¬P(x).
+C: No student passed || Same mistake as "all failed" — it says much more than the negation.
+D: Some student passed || This can be true at the same time as the original, so it is not its negation.
+answer: B
+
+id: dm-logic-e-02
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: The implication p → q is false exactly when:
+A: p is true and q is false || Correct. That is the only row of the truth table where p → q is false.
+B: p is false and q is true || A false hypothesis makes p → q true (vacuously).
+C: p and q are both false || A false hypothesis makes p → q true.
+D: p and q are both true || True → true is true.
+answer: A
+
+id: dm-logic-m-01
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: Which statement is the contrapositive of p → q?
+A: q → p || That is the converse; it is not equivalent to p → q.
+B: ¬p → ¬q || That is the inverse; it is not equivalent to p → q.
+C: ¬q → ¬p || Correct. Swap and negate both sides. It is logically equivalent to p → q.
+D: ¬p ∨ q || Equivalent to p → q, but it is not called the contrapositive.
+answer: C
+
+id: dm-logic-m-02
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: Which is equivalent to ¬(p ∧ q)?
+A: ¬p ∧ ¬q || De Morgan flips ∧ to ∨ — this kept the ∧.
+B: ¬p ∨ ¬q || Correct. De Morgan's law: ¬(p ∧ q) ≡ ¬p ∨ ¬q.
+C: p ∨ q || The negations on p and q are missing.
+D: ¬p → q || This is equivalent to p ∨ q, not to ¬(p ∧ q).
+answer: B
+
+id: dm-logic-h-01
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: Which of these is a tautology?
+A: (p → q) → p || False when p is false (then p → q is true, and true → false is false).
+B: (p ∧ (p → q)) → q || Correct. This is modus ponens — true in every row of the truth table.
+C: p → (p ∧ q) || False when p is true and q is false.
+D: (p ∨ q) → p || False when p is false and q is true.
+answer: B
+
+id: dm-logic-h-02
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: Proving 1 + 2 + … + n = n(n + 1)/2 by induction: after assuming it for n = k, what must you show?
+A: 1 + 2 + … + (k + 1) = (k + 1)(k + 2)/2 || Correct. The inductive step proves the statement for k + 1 using the k case.
+B: 1 + 2 + … + k = k(k + 1)/2 || That is the inductive hypothesis you assume, not what you prove.
+C: 1 = 1(1 + 1)/2 || That is the base case, done separately.
+D: 1 + 2 + … + (k + 1) = (k + 1)²/2 || Substitute k + 1 into n(n + 1)/2 carefully: you get (k + 1)(k + 2)/2.
+answer: A
+
+id: dm-sets-e-01
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: A = {1, 2, 3} and B = {2, 3, 4}. What is A ∩ B?
+A: {2, 3} || Correct. The intersection holds the elements in both sets.
+B: {1, 2, 3, 4} || That is the union A ∪ B.
+C: {1} || That is A − B (in A but not in B).
+D: {4} || That is B − A.
+answer: A
+
+id: dm-sets-e-02
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: How many subsets does {a, b, c} have?
+A: 3 || That counts only the one-element subsets.
+B: 6 || This misses the empty set and the full set.
+C: 8 || Correct. A set with n elements has 2ⁿ subsets: 2³ = 8 (including ∅ and the set itself).
+D: 9 || That is 3²; the formula is 2ⁿ, not n².
+answer: C
+
+id: dm-sets-m-01
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: A = {1, 2} and B = {x, y, z}. How many elements are in A × B?
+A: 5 || That is |A| + |B|. The Cartesian product multiplies.
+B: 6 || Correct. |A × B| = |A| · |B| = 2 · 3 = 6 ordered pairs.
+C: 8 || That is 2³, the number of functions from B to A.
+D: 9 || That is 3², the number of functions from A to B.
+answer: B
+
+id: dm-sets-m-02
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: f: ℝ → ℝ is defined by f(x) = 2x + 3. Which is true?
+A: f is one-to-one and onto || Correct. 2a + 3 = 2b + 3 forces a = b (one-to-one), and any y comes from x = (y − 3)/2 (onto).
+B: f is one-to-one but not onto || Every real y is hit by x = (y − 3)/2, so it is onto.
+C: f is onto but not one-to-one || Different inputs always give different outputs, so it is one-to-one.
+D: f is neither || A non-constant linear function on ℝ is a bijection.
+answer: A
+
+id: dm-sets-h-01
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: R = {(1,1), (2,2), (3,3), (1,2), (2,1)} on the set {1, 2, 3}. What is R?
+A: Reflexive and symmetric, but not transitive || Check (1,2),(2,1) → (1,1) and (2,1),(1,2) → (2,2): both are in R, so it is transitive.
+B: An equivalence relation || Correct. Reflexive (all (a,a)), symmetric ((1,2) and (2,1)), and transitive.
+C: A partial order || A partial order must be antisymmetric; (1,2) and (2,1) with 1 ≠ 2 breaks that.
+D: Symmetric only || It also contains (1,1), (2,2), (3,3), so it is reflexive too.
+answer: B
+
+id: dm-sets-h-02
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: How many onto functions are there from a 3-element set to a 2-element set?
+A: 6 || Correct. There are 2³ = 8 functions in total; remove the 2 constant ones (not onto): 8 − 2 = 6.
+B: 8 || That counts all functions, including the 2 that are not onto.
+C: 2 || That counts only the constant functions — exactly the ones that are not onto.
+D: 9 || That is 3², the number of functions from a 2-element set to a 3-element set.
+answer: A
+
+id: dm-count-e-01
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: In how many ways can the letters of "CAT" be arranged?
+A: 3 || That counts only the choices for the first position.
+B: 6 || Correct. 3 distinct letters: 3! = 3 · 2 · 1 = 6.
+C: 9 || That is 3²; arrangements use the factorial.
+D: 27 || That is 3³, which allows repeated letters.
+answer: B
+
+id: dm-count-e-02
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: A menu has 4 starters and 5 mains. How many meals of one starter and one main are possible?
+A: 9 || That adds (sum rule). One of each means the product rule.
+B: 20 || Correct. Product rule: 4 · 5 = 20.
+C: 10 || That is C(5, 2), which is not this situation.
+D: 45 || That is C(10, 2); you pick one from each list, not two from one list.
+answer: B
+
+id: dm-count-m-01
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: In how many ways can a committee of 3 be chosen from 7 people?
+A: 21 || That is C(7, 2) — choosing 2, not 3.
+B: 35 || Correct. Order does not matter: C(7, 3) = 7! / (3!·4!) = 35.
+C: 210 || That is P(7, 3), which counts order. A committee has no order.
+D: 343 || That is 7³, which allows the same person more than once.
+answer: B
+
+id: dm-count-m-02
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: How many distinct arrangements of the letters in "LEVEL" are there?
+A: 120 || That is 5!, which treats the two L’s and two E’s as different.
+B: 60 || That divides out only one repeated letter.
+C: 30 || Correct. 5! / (2!·2!) = 120 / 4 = 30.
+D: 20 || Dividing by 3! is wrong — no letter appears 3 times.
+answer: C
+
+id: dm-count-h-01
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: How many bit strings of length 8 contain exactly three 1s?
+A: 24 || That is 8 · 3; choosing positions needs a combination.
+B: 56 || Correct. Choose which 3 of the 8 positions hold a 1: C(8, 3) = 56.
+C: 256 || That is 2⁸, all bit strings of length 8.
+D: 336 || That is P(8, 3); the three 1s are identical, so order does not matter.
+answer: B
+
+id: dm-count-h-02
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: What is the smallest group size that guarantees two people share a birth month?
+A: 12 || With 12 people, each could have a different month.
+B: 13 || Correct. Pigeonhole principle: 13 people into 12 months forces a shared month.
+C: 24 || That guarantees a shared month, but it is not the smallest such number.
+D: 366 || That is the birth-day version, not birth month.
+answer: B
+

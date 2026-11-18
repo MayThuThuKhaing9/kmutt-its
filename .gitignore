@@ -1,0 +1,10 @@
+# Built programs
+kmutt-server
+kmutt-server.exe
+test-formulas
+test-formulas.exe
+
+# The database (each computer keeps its own)
+data/
+
+.DS_Store
