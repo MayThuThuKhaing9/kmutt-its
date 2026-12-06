@@ -71,7 +71,7 @@ static int serve_static(const Request *req, Response *res) {
     if (strncmp(p, "/css/", 5) && strncmp(p, "/js/", 4) && strncmp(p, "/assets/", 8) && !streq(p, "/favicon.ico")) return 0;
     if (strstr(p, "..") || strchr(p, '\\') || strchr(p, ':')) return 0;      /* never leave public/ */
     char file[600];
-    snprintf(file, sizeof file, "public%s", streq(p, "/favicon.ico") ? "/assets/favicon.svg" : p);
+    snprintf(file, sizeof file, "public%s", streq(p, "/favicon.ico") ? "/assets/kmutt-icon-32.png" : p);
     struct stat st;
     if (stat(file, &st) != 0 || !(st.st_mode & S_IFREG)) return 0;
     copy_field(res->file_path, sizeof res->file_path, file);

@@ -57,7 +57,9 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>");
     if (title && *title) { buf_html(b, title); buf_add(b, " · "); }
     buf_add(b, "KMUTT ITS</title>\n"
-               "<link rel=\"icon\" href=\"/assets/favicon.svg\" type=\"image/svg+xml\">\n"
+               "<link rel=\"icon\" href=\"/assets/kmutt-icon-32.png\" type=\"image/png\" sizes=\"32x32\">\n"
+               "<link rel=\"icon\" href=\"/assets/kmutt-icon-192.png\" type=\"image/png\" sizes=\"192x192\">\n"
+               "<link rel=\"apple-touch-icon\" href=\"/assets/kmutt-icon-180.png\">\n"
                "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"
                "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n"
                "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Caveat:wght@600&display=swap\">\n"
@@ -66,7 +68,7 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
 
     /* Nav bar (the Menu button on phones is a checkbox, so no JavaScript is needed) */
     buf_add(b, "<header class=\"site-header\"><div class=\"wrap\"><nav class=\"nav\" aria-label=\"Main\">"
-               "<a class=\"brand\" href=\"/\"><img class=\"brand-mark\" src=\"/assets/favicon.svg\" alt=\"\">KMUTT ITS</a>"
+               "<a class=\"brand\" href=\"/\"><img class=\"brand-mark\" src=\"/assets/kmutt-logo.jpg\" alt=\"\" width=\"2278\" height=\"2576\">KMUTT ITS</a>"
                "<form class=\"nav-search\" role=\"search\" action=\"/search\" method=\"get\">"
                "<label class=\"sr-only\" for=\"site-q\">Search topics and resources</label>"
                "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg>"
@@ -108,7 +110,8 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
 
 void page_end(Buf *b, const char *script) {
     buf_add(b, "\n</main>\n<footer class=\"site-footer\"><div class=\"wrap footer-grid\">"
-               "<div><h2>KMUTT Intelligent Tutoring System</h2><p class=\"small\">A study companion for Calculus, Discrete Mathematics and C Programming, "
+               "<div><img class=\"footer-logo\" src=\"/assets/kmutt-logo.jpg\" alt=\"KMUTT logo\" width=\"2278\" height=\"2576\" loading=\"lazy\">"
+               "<h2>KMUTT Intelligent Tutoring System</h2><p class=\"small\">A study companion for Calculus, Discrete Mathematics and C Programming, "
                "built by KMUTT engineering students for KMUTT engineering students. CPE101 final project, 2026. "
                "Every page is built by our C program.</p></div>"
                "<div><h2>Pages</h2><ul><li><a href=\"/about\">About us</a></li><li><a href=\"/subjects\">Subjects</a></li>"

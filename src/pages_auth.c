@@ -34,7 +34,8 @@ static void auth_form(Request *req, Response *res, int is_register, const char *
     b->len = 0; b->s[0] = '\0';
     page_start(b, req, res, is_register ? "Sign up" : "Log in", "", me);
     const char *next = param(req, "next");
-    buf_add(b, "<div class=\"wrap page\"><div class=\"auth\"><div class=\"panel\">");
+    buf_add(b, "<div class=\"wrap page\"><div class=\"auth\"><div class=\"panel\">"
+               "<img class=\"auth-logo\" src=\"/assets/kmutt-logo.jpg\" alt=\"KMUTT logo\" width=\"2278\" height=\"2576\">");
     buf_add(b, is_register ? "<h1>Create your account</h1><p class=\"muted\">Free for KMUTT students. Your progress is saved to your account.</p>"
                            : "<h1>Log in</h1><p class=\"muted\">Welcome back. Your XP and streak are waiting.</p>");
     if (error) { buf_add(b, "<p class=\"form-error\" role=\"alert\">"); buf_html(b, error); buf_add(b, "</p>"); }

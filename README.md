@@ -98,6 +98,8 @@ src/
 tests/test_formulas.c Huffle  checks every formula with the Formula Guide's numbers
 content/questions.txt all     the questions (add more here!)
 public/css, js, assets Zen    look and feel, the 2 small scripts, pictures
+public/assets/kmutt-logo.jpg  the official KMUTT logo, used as is (header, footer, log in / sign up);
+                              kmutt-icon-32/180/192.png are the browser-tab and phone icons made from it
 data/                         created on first run: users, sessions, attempts, focus, resources, uploads
 ```
 

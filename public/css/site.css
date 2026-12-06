@@ -71,7 +71,10 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .site-header { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px); }
 .nav { display: flex; align-items: center; gap: 16px; min-height: 66px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
-.brand-mark { width: 34px; height: 34px; flex: none; }
+/* Official KMUTT logo (the file has a white background and built-in clear space, so it is only placed on white surfaces;
+   "multiply" lets the near-white sticky header show through the white so no box edge appears; colours are unchanged on white) */
+.brand-mark { height: 66px; width: auto; flex: none; margin: -10px -6px -10px -11px; mix-blend-mode: multiply; }
+@media (max-width: 480px) { .brand-mark { height: 58px; margin: -9px -5px -9px -9px; } }
 .nav-search { flex: 1; min-width: 150px; max-width: 280px; position: relative; }
 .nav-search input { width: 100%; padding: 9px 12px 9px 36px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); font-size: .95rem; }
 .nav-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
@@ -98,6 +101,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 32px 0; font-size: .92rem; color: var(--ink-2); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 .site-footer h2 { font-size: 1rem; margin-bottom: .4em; }
+.footer-logo { display: block; height: 84px; width: auto; margin: -10px 0 2px -10px; mix-blend-mode: multiply; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li + li { margin-top: 4px; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
@@ -197,6 +201,7 @@ code { font-size: .9em; background: var(--blue-soft); padding: 1px 6px; border-r
 /* ── Auth ─────────────────────────────────────────────────────────────────── */
 .auth { max-width: 460px; margin: 0 auto; }
 .auth .panel { padding: 30px; }
+.auth-logo { display: block; height: 96px; width: auto; margin: -14px auto 4px; mix-blend-mode: multiply; }
 
 /* ── Test page ────────────────────────────────────────────────────────────── */
 .diff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
