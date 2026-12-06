@@ -25,31 +25,54 @@ int main(void) {
     printf("Question bank\n");
     CHECK("content/questions.txt loads without errors", questions_load("content/questions.txt", err, sizeof err) == 0);
     if (err[0]) printf("        → %s\n", err);
-    CHECK("36 questions", NQ == 36);
-    int pools_ok = 1;
-    for (int s = 0; s < NSUBJECTS; s++) for (int t = 0; t < 3; t++) {
-        const char *d[3] = { "easy", "medium", "hard" };
-        for (int k = 0; k < 3; k++) for (int set = 1; set <= 2; set++) {
-            int found = 0;
-            for (int i = 0; i < NQ; i++) if (streq(QBANK[i].topic, SUBJECTS[s].topics[t].id) && streq(QBANK[i].difficulty, d[k]) && QBANK[i].quiz_set == set) found = 1;
-            if (!found) pools_ok = 0;
-        }
+    CHECK("405 questions (3 subjects x 3 topics x 3 levels x 15)", NQ == 405);
+    const char *lv[3] = { "easy", "medium", "hard" };
+    int pools_ok = 1, sets_ok = 1;
+    for (int s = 0; s < NSUBJECTS; s++) for (int t = 0; t < 3; t++) for (int k = 0; k < 3; k++) {
+        int total = 0, in_set[3] = {0};
+        for (int i = 0; i < NQ; i++)
+            if (streq(QBANK[i].topic, SUBJECTS[s].topics[t].id) && streq(QBANK[i].difficulty, lv[k])) { total++; in_set[QBANK[i].quiz_set]++; }
+        if (total != 15) { pools_ok = 0; printf("        → %s %s has %d questions\n", SUBJECTS[s].topics[t].id, lv[k], total); }
+        if (in_set[1] < QUIZ_PER_TOPIC || in_set[2] < QUIZ_PER_TOPIC) sets_ok = 0;
     }
-    CHECK("every topic × difficulty has questions in both quiz sets", pools_ok);
+    CHECK("all 27 topic x difficulty groups have exactly 15 questions", pools_ok);
+    CHECK("each group has at least 5 questions in quiz set 1 and in quiz set 2", sets_ok);
+    const Question *cq = question_by_id("prog-basics-m-01");
+    CHECK("Programming code snippets load with their line breaks and indentation",
+          cq && cq->code && strstr(cq->code, "\n    sum += i;") != NULL);
 
     printf("Picking questions\n");
     int idx[60];
-    int n = build_test("practice", "calculus", "calc-deriv", 0, "medium", idx, 60);
-    int ok = n > 0;
-    for (int i = 0; i < n; i++) if (!streq(QBANK[idx[i]].topic, "calc-deriv") || !streq(QBANK[idx[i]].difficulty, "medium")) ok = 0;
-    CHECK("practice test uses only the chosen topic and difficulty", ok);
-    n = build_test("quiz", "discrete", NULL, 2, "hard", idx, 60);
-    int topics_seen[3] = {0}; ok = n == 3;
-    for (int i = 0; i < n; i++) {
-        if (QBANK[idx[i]].quiz_set != 2 || !streq(QBANK[idx[i]].difficulty, "hard")) ok = 0;
-        for (int t = 0; t < 3; t++) if (streq(QBANK[idx[i]].topic, SUBJECTS[1].topics[t].id)) topics_seen[t] = 1;
+    int all_practice_ok = 1, all_quiz_ok = 1, tests_checked = 0;
+    for (int s = 0; s < NSUBJECTS; s++) for (int k = 0; k < 3; k++) {
+        for (int t = 0; t < 3; t++) {                       /* every practice test */
+            const char *topic = SUBJECTS[s].topics[t].id;
+            for (int rep = 0; rep < 20; rep++) {             /* random picks: try many times */
+                int n = build_test("practice", SUBJECTS[s].id, topic, 0, lv[k], idx, 60);
+                if (n != 15) all_practice_ok = 0;
+                for (int i = 0; i < n; i++) {
+                    if (!streq(QBANK[idx[i]].topic, topic) || !streq(QBANK[idx[i]].difficulty, lv[k])) all_practice_ok = 0;
+                    for (int j = 0; j < i; j++) if (idx[i] == idx[j]) all_practice_ok = 0;
+                }
+                tests_checked++;
+            }
+        }
+        for (int qn = 1; qn <= 2; qn++) {                   /* every comprehensive quiz */
+            for (int rep = 0; rep < 20; rep++) {
+                int n = build_test("quiz", SUBJECTS[s].id, NULL, qn, lv[k], idx, 60);
+                int per_topic[3] = {0};
+                if (n != 15) all_quiz_ok = 0;
+                for (int i = 0; i < n; i++) {
+                    if (QBANK[idx[i]].quiz_set != qn || !streq(QBANK[idx[i]].difficulty, lv[k])) all_quiz_ok = 0;
+                    for (int t = 0; t < 3; t++) if (streq(QBANK[idx[i]].topic, SUBJECTS[s].topics[t].id)) per_topic[t]++;
+                    for (int j = 0; j < i; j++) if (idx[i] == idx[j]) all_quiz_ok = 0;
+                }
+                if (per_topic[0] != 5 || per_topic[1] != 5 || per_topic[2] != 5) all_quiz_ok = 0;
+            }
+        }
     }
-    CHECK("quiz covers all 3 topics, one quiz set, one difficulty", ok && topics_seen[0] && topics_seen[1] && topics_seen[2]);
+    CHECK("every practice test (27 kinds, 20 tries each): exactly 15, right topic + level, no repeats", all_practice_ok && tests_checked == 540);
+    CHECK("every quiz (18 kinds, 20 tries each): exactly 15, 5 per topic, one quiz set, no repeats", all_quiz_ok);
 
     printf("Test XP (Formulas 1-3)\n");
     CHECK("Medium practice 7/10 = 114", raw_points("practice", "medium", 7, 10) == 114);
@@ -59,7 +82,7 @@ int main(void) {
     CHECK("Hard quiz 0/15 = 60", raw_points("quiz", "hard", 0, 15) == 60);
     CHECK("max: practice 100/150/200", max_points("practice", "easy") == 100 && max_points("practice", "medium") == 150 && max_points("practice", "hard") == 200);
     CHECK("max: quiz 150/225/300", max_points("quiz", "easy") == 150 && max_points("quiz", "medium") == 225 && max_points("quiz", "hard") == 300);
-    CHECK("everything perfect = 5,400", 6 * (100 + 150 + 200) + 4 * (150 + 225 + 300) == 5400);
+    CHECK("everything perfect = 8,100 (9 topics, 6 quizzes)", NTOPICS * (100 + 150 + 200) + NQUIZZES * (150 + 225 + 300) == 8100);
 
     Attempt a1 = make_attempt("practice", "calculus", "calc-deriv", 0, "medium", 114, 1000);
     Attempt a2 = make_attempt("practice", "calculus", "calc-deriv", 0, "medium", 138, 2000);
@@ -123,6 +146,8 @@ int main(void) {
     CHECK("First Step, Perfect Score, Focus Starter, Focus Master (300 min), On Fire (12 days)",
           b[0].earned && b[1].earned && b[5].earned && b[6].earned && b[7].earned && !b[2].earned && !b[8].earned);
 
+    CHECK("All-Rounder needs all 9 topics, Quiz Champion needs all 6 quizzes", b[3].need == 9 && b[4].need == 6);
+
     printf("Tracker (Formulas 10-12)\n");
     Attempt h = make_attempt("practice", "calculus", "calc-deriv", 0, "hard", 0, 1);
     h.nans = 2;
@@ -133,7 +158,7 @@ int main(void) {
     copy_field(e.ans[0].qid, 40, "calc-deriv-e-01"); e.ans[0].chosen = 'B';    /* wrong */
     copy_field(e.ans[1].qid, 40, "calc-deriv-e-02"); e.ans[1].chosen = 'C';    /* wrong */
     const Attempt *tlist[2] = { &h, &e };
-    TopicStat st[6];
+    TopicStat st[NTOPICS];
     topic_stats(st, tlist, 2);
     /* (1×2) / (2×2 + 2×1) = 2/6 = 33% weighted; a plain average would be 1/4 = 25% */
     CHECK("weighted mastery: 1/2 hard + 0/2 easy = 33%", st[1].mastery == 33 && st[1].answered == 4);

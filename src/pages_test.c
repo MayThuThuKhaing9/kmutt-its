@@ -31,6 +31,25 @@ typedef struct {
 
 static Run runs[MAX_RUNS];
 
+/* Question text with `backticks` shown as code (used by the Programming questions). */
+static void buf_rich(Buf *b, const char *text) {
+    int in_code = 0;
+    for (const char *p = text; *p; ) {
+        const char *tick = strchr(p, '`');
+        size_t len = tick ? (size_t)(tick - p) : strlen(p);
+        char *part = xmalloc(len + 1);
+        memcpy(part, p, len); part[len] = '\0';
+        buf_html(b, part);
+        free(part);
+        if (!tick) break;
+        buf_add(b, in_code ? "</code>" : "<code>");
+        in_code = !in_code;
+        p = tick + 1;
+    }
+    if (in_code) buf_add(b, "</code>");
+}
+
+
 static Run *run_find(const char *id, const char *user_id) {
     if (!id || !*id) return NULL;
     for (int i = 0; i < MAX_RUNS; i++)
@@ -152,7 +171,9 @@ void handle_test_run(Request *req, Response *res) {
     buf_printf(b, " <span class=\"pill\">%s</span></h1></div><div class=\"test-layout\"><section class=\"qcard\" aria-live=\"polite\">", diff_name(r->difficulty));
     buf_printf(b, "<p class=\"qcount\">Question %d of %d", qi + 1, r->n);
     if (streq(r->kind, "quiz")) { buf_add(b, " · "); buf_html(b, topic_name(q->topic)); }
-    buf_add(b, "</p><h2 class=\"qtext\">"); buf_html(b, q->question); buf_add(b, "</h2><div class=\"opts\">");
+    buf_add(b, "</p><h2 class=\"qtext\">"); buf_rich(b, q->question); buf_add(b, "</h2>");
+    if (q->code) { buf_add(b, "<pre class=\"code\"><code>"); buf_html(b, q->code); buf_add(b, "</code></pre>"); }
+    buf_add(b, "<div class=\"opts\">");
 
     char chosen = r->chosen[qi];
     for (int o = 0; o < 4; o++) {
@@ -162,12 +183,12 @@ void handle_test_run(Request *req, Response *res) {
             buf_printf(b, "<form method=\"post\" action=\"/test/check\"><input type=\"hidden\" name=\"id\" value=\"%s\">"
                           "<input type=\"hidden\" name=\"q\" value=\"%d\"><input type=\"hidden\" name=\"choice\" value=\"%c\">"
                           "<button class=\"opt\"><span class=\"key\">%c</span><span>", r->id, qi, letter, letter);
-            buf_html(b, q->option[o]); buf_add(b, "</span></button></form>");
+            buf_rich(b, q->option[o]); buf_add(b, "</span></button></form>");
         } else {
             const char *cls = letter == q->answer ? " right" : letter == chosen ? " wrong" : "";
             const char *tag = letter == q->answer ? "Correct answer" : letter == chosen ? "Your answer" : "";
             buf_printf(b, "<div class=\"opt%s\"><span class=\"key\">%c</span><span>", cls, letter);
-            buf_html(b, q->option[o]); buf_printf(b, "</span><span class=\"tag\">%s</span></div>", tag);
+            buf_rich(b, q->option[o]); buf_printf(b, "</span><span class=\"tag\">%s</span></div>", tag);
         }
     }
     buf_add(b, "</div>");
@@ -177,8 +198,8 @@ void handle_test_run(Request *req, Response *res) {
         if (strncmp(why, "Correct. ", 9) == 0) why += 9;
         else if (strncmp(why, "Correct.", 8) == 0) why += 8;
         buf_printf(b, "<div class=\"feedback %s\"><b>%s</b>", ok ? "ok" : "no", ok ? "Correct!" : "Not quite.");
-        if (!ok) { buf_add(b, "<p>"); buf_html(b, q->why[chosen - 'A']); buf_add(b, "</p>"); }
-        buf_printf(b, "<p><b>Why %c is right:</b> ", q->answer); buf_html(b, why); buf_add(b, "</p></div>");
+        if (!ok) { buf_add(b, "<p>"); buf_rich(b, q->why[chosen - 'A']); buf_add(b, "</p>"); }
+        buf_printf(b, "<p><b>Why %c is right:</b> ", q->answer); buf_rich(b, why); buf_add(b, "</p></div>");
     }
     buf_add(b, "<div class=\"qnav\">");
     if (qi > 0) buf_printf(b, "<a class=\"btn btn-quiet\" href=\"/test/run?id=%s&amp;q=%d\">Previous</a>", r->id, qi - 1);
@@ -325,17 +346,18 @@ void handle_test_report(Request *req, Response *res) {
         char ch = a->ans[i].chosen;
         int ok = ch == q->answer;
         buf_printf(b, "<details class=\"item\"%s><summary><span class=\"mark %s\">%s</span><span>%d. ", ok ? "" : " open", ok ? "ok" : "no", ok ? "✓" : "✗", i + 1);
-        buf_html(b, q->question);
+        buf_rich(b, q->question);
         buf_printf(b, " <span class=\"small muted\">(%s)</span></span></summary><div class=\"body\">",
                    ch == '-' ? "skipped" : ok ? "correct" : "wrong");
+        if (q->code) { buf_add(b, "<pre class=\"code\"><code>"); buf_html(b, q->code); buf_add(b, "</code></pre>"); }
         for (int o = 0; o < 4; o++) {
             char letter = (char)('A' + o);
             const char *cls = letter == q->answer ? " answer" : letter == ch ? " picked-wrong" : "";
             buf_printf(b, "<div class=\"ex%s\"><span class=\"t\">%c. ", cls, letter);
-            buf_html(b, q->option[o]);
+            buf_rich(b, q->option[o]);
             if (letter == q->answer) buf_add(b, " (correct answer)");
             if (letter == ch && !ok) buf_add(b, " (your answer)");
-            buf_add(b, "</span><div class=\"why\">"); buf_html(b, q->why[o]); buf_add(b, "</div></div>");
+            buf_add(b, "</span><div class=\"why\">"); buf_rich(b, q->why[o]); buf_add(b, "</div></div>");
         }
         buf_add(b, "</div></details>");
     }

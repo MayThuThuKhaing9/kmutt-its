@@ -11,7 +11,7 @@ const char *classify(int mastery, int answered) {
 
 /* Formula 10: mastery % = Σ(correct × w) ÷ Σ(answered × w) × 100,
    with w = 1 / 1.5 / 2 for Easy / Medium / Hard (×2 below to stay in whole numbers). */
-void topic_stats(TopicStat out[6], const Attempt **a, int na) {
+void topic_stats(TopicStat out[NTOPICS], const Attempt **a, int na) {
     int k = 0;
     for (int s = 0; s < NSUBJECTS; s++) {
         for (int t = 0; t < 3; t++, k++) {
@@ -39,15 +39,15 @@ void topic_stats(TopicStat out[6], const Attempt **a, int na) {
 
 /* Formula 12: lowest mastery among topics with enough data (tie → fewer answered);
    if none has enough data yet, the topic practised least. */
-int recommend(const TopicStat st[6], char *reason, size_t n) {
+int recommend(const TopicStat st[NTOPICS], char *reason, size_t n) {
     int pick = -1;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < NTOPICS; i++) {
         if (streq(st[i].label, "not-enough-data")) continue;
         if (pick < 0 || st[i].mastery < st[pick].mastery || (st[i].mastery == st[pick].mastery && st[i].answered < st[pick].answered)) pick = i;
     }
     if (pick >= 0) { snprintf(reason, n, "Your mastery here is %d%%, your lowest so far.", st[pick].mastery); return pick; }
     pick = 0;
-    for (int i = 1; i < 6; i++) if (st[i].answered < st[pick].answered) pick = i;
+    for (int i = 1; i < NTOPICS; i++) if (st[i].answered < st[pick].answered) pick = i;
     snprintf(reason, n, "%s", st[pick].answered == 0 ? "You haven't practised this topic yet." : "You have practised this topic the least.");
     return pick;
 }

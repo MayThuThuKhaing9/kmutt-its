@@ -1,14 +1,14 @@
 # KMUTT Intelligent Tutoring System (written in C)
 
 CPE101 final project by **Zen, Yuri, Julia and Huffle**.
-It is a study website for Calculus and Discrete Mathematics, and **C is the main language**.
+It is a study website for Calculus, Discrete Mathematics and Programming (C), and **C is the main language**.
 
 | Language | Lines | What it does |
 |---|---|---|
 | **C** (`src/`, `tests/`) | about 3,900 | The web server, every page, logins, the quiz engine, XP, levels, streaks, badges, the progress tracker, the database and the tests |
 | CSS (`public/css/`) | about 450 | How the pages look (colours, layout) |
 | JavaScript (`public/js/`) | under 100 | Only two jobs a browser has to do: the Focus timer countdown, and refreshing the live log every 2 seconds |
-| Text (`content/questions.txt`) | | The 36 questions, which you can edit in any text editor |
+| Text (`content/questions.txt`) | 405 questions | The question bank, which you can edit in any text editor |
 
 A browser can only show HTML, CSS and JavaScript, so we can't use C alone. But **the browser never makes a decision**. Every page is built by C, and C checks every answer, adds up the XP and saves the data.
 
@@ -115,6 +115,28 @@ To start with an empty website, stop the server and delete the `data/` folder.
 
 ### Adding questions
 
+Every practice test has **15 questions**, picked at random from the 15+ questions of that topic and difficulty (no question repeats in a test). Each comprehensive quiz takes 5 questions per topic from its quiz set (`quiz: 1` or `quiz: 2`), so it also has 15. There are 3 subjects × 3 topics × 3 difficulties = 27 groups of 15 questions = 405 questions.
+
+A question block looks like this. `code:` lines are optional (one per line of code, indentation kept), and text in `backticks` is shown as code:
+
+```
+id: prog-basics-m-01
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int i, sum = 0;
+code: for (i = 1; i <= 5; i++)
+code:     sum += i;
+code: printf("%d", sum);
+A: 15 || Correct. 1 + 2 + 3 + 4 + 5 = 15.
+B: 10 || i = 5 is included because the condition is `<=`.
+C: 5 || `sum += i` adds every i, not just the last.
+D: 6 || The loop runs 5 times, adding 1 to 5.
+answer: A
+```
+
 Open `content/questions.txt`, copy a block, change it and restart the server. If you make a mistake (a missing option, an unknown topic, a repeated id), the server tells you which question and stops, so a broken question can never reach students. `make test` checks the file too.
 
 ---
@@ -125,7 +147,7 @@ Open `content/questions.txt`, copy a block, change it and restart the server. If
 make test
 ```
 
-This runs 39 checks in C: the question file, picking questions, every XP formula (for example *Medium practice 7/10 = 114 XP*, *Hard quiz 12/15 = 252 XP*), the best-score rule, the 200 XP daily focus cap, levels, streaks, badges, weighted mastery and SHA-256. Run it before every merge.
+This runs 42 checks in C: the question file (405 questions, exactly 15 in every topic and difficulty), picking questions (every practice test and quiz gets exactly 15 questions with no repeats), every XP formula (for example *Medium practice 7/10 = 114 XP*, *Hard quiz 12/15 = 252 XP*), the best-score rule, the 200 XP daily focus cap, levels, streaks, badges, weighted mastery and SHA-256. Run it before every merge.
 
 ---
 

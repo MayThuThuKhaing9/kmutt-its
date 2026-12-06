@@ -49,7 +49,7 @@ static void resources_page(Request *req, Response *res, Me *me, const char *erro
     buf_add(b, "<form class=\"filters\" method=\"get\" action=\"/resources\" role=\"search\"><div class=\"field\"><label for=\"rq\">Search</label><input class=\"input\" id=\"rq\" name=\"q\" value=\"");
     buf_html(b, q);
     buf_add(b, "\" placeholder=\"Title or course code\"></div><div class=\"field\"><label for=\"rs\">Subject</label><select class=\"input\" id=\"rs\" name=\"subject\">");
-    option(b, "", "All subjects", subject); option(b, "calculus", "Calculus", subject); option(b, "discrete", "Discrete Mathematics", subject);
+    option(b, "", "All subjects", subject); option(b, "calculus", "Calculus", subject); option(b, "discrete", "Discrete Mathematics", subject); option(b, "programming", "Programming (C)", subject);
     buf_add(b, "</select></div><div class=\"field\"><label for=\"rc\">Type</label><select class=\"input\" id=\"rc\" name=\"cat\">");
     option(b, "", "All types", cat); option(b, "past-exam", "Past exams", cat); option(b, "quiz", "Quizzes", cat); option(b, "guide", "Study guides", cat);
     buf_add(b, "</select></div><div class=\"field\"><label>&nbsp;</label><button class=\"btn btn-secondary\">Search</button></div></form>");
@@ -98,10 +98,10 @@ static void resources_page(Request *req, Response *res, Me *me, const char *erro
     buf_add(b, "<form method=\"post\" action=\"/resources/upload\" enctype=\"multipart/form-data\" class=\"stack\"><div class=\"grid-2\">"
                "<div class=\"field\"><label for=\"ut\">Title</label><input class=\"input\" id=\"ut\" name=\"title\" required maxlength=\"120\" placeholder=\"e.g. Midterm 2025 with answers\" value=\"");
     buf_html(b, t ? t : "");
-    buf_add(b, "\"></div><div class=\"field\"><label for=\"uc\">Course code</label><input class=\"input\" id=\"uc\" name=\"course_code\" required maxlength=\"16\" placeholder=\"CALC101\" value=\"");
+    buf_add(b, "\"></div><div class=\"field\"><label for=\"uc\">Course code</label><input class=\"input\" id=\"uc\" name=\"course_code\" required maxlength=\"16\" placeholder=\"CALC101 or CPE101\" value=\"");
     buf_html(b, code ? code : "");
     buf_add(b, "\"></div><div class=\"field\"><label for=\"us\">Subject</label><select class=\"input\" id=\"us\" name=\"subject\">");
-    option(b, "calculus", "Calculus", fs); option(b, "discrete", "Discrete Mathematics", fs);
+    option(b, "calculus", "Calculus", fs); option(b, "discrete", "Discrete Mathematics", fs); option(b, "programming", "Programming (C)", fs);
     buf_add(b, "</select></div><div class=\"field\"><label for=\"ucat\">Type</label><select class=\"input\" id=\"ucat\" name=\"category\">");
     option(b, "past-exam", "Past exam", fc); option(b, "quiz", "Quiz", fc); option(b, "guide", "Study guide", fc);
     buf_add(b, "</select></div><div class=\"field\"><label for=\"uf\">File (PDF, image, Word, slides or text, up to 15 MB)</label>"

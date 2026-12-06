@@ -89,21 +89,25 @@ void profile_compute(Profile *p, const Attempt **a, int na, const Focus **f, int
     free(days);
 }
 
+#if NTOPICS != 9 || NQUIZZES != 6
+#error "Update the All-Rounder and Quiz Champion badge descriptions below"
+#endif
+
 /* ── Formula 9: badges ───────────────────────────────────────────────── */
 void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus **f, int nf) {
     int perfect = 0, hard_passed = 0, focus_sessions = 0, focus_minutes = 0, topics = 0, quizzes = 0;
-    char seen_topic[6][24] = {{0}}; char seen_quiz[4][24] = {{0}};
+    char seen_topic[NTOPICS][24] = {{0}}; char seen_quiz[NQUIZZES][24] = {{0}};
     for (int i = 0; i < na; i++) {
         int pct = a[i]->total ? a[i]->correct * 100 / a[i]->total : 0;
         if (pct == 100) perfect++;
         if (pct >= PASS_PCT && streq(a[i]->difficulty, "hard")) hard_passed++;
         if (streq(a[i]->kind, "practice")) {
             int s = 0; for (int t = 0; t < topics; t++) if (streq(seen_topic[t], a[i]->topic)) s = 1;
-            if (!s && topics < 6) copy_field(seen_topic[topics++], 24, a[i]->topic);
+            if (!s && topics < NTOPICS) copy_field(seen_topic[topics++], 24, a[i]->topic);
         } else if (pct >= PASS_PCT) {
             char k[24]; snprintf(k, sizeof k, "%s:%d", a[i]->subject, a[i]->quiz_no);
             int s = 0; for (int t = 0; t < quizzes; t++) if (streq(seen_quiz[t], k)) s = 1;
-            if (!s && quizzes < 4) copy_field(seen_quiz[quizzes++], 24, k);
+            if (!s && quizzes < NQUIZZES) copy_field(seen_quiz[quizzes++], 24, k);
         }
     }
     for (int i = 0; i < nf; i++) { focus_minutes += f[i]->minutes; if (focus_session_xp(f[i]->minutes) > 0) focus_sessions++; }
@@ -113,8 +117,8 @@ void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus *
         { "first-step",     "First Step",     "Finish your first test or quiz",              na,             1,   0 },
         { "perfect-score",  "Perfect Score",  "Get 100% on any test or quiz",                perfect,        1,   0 },
         { "brave-mind",     "Brave Mind",     "Pass (60%+) any Hard test or quiz",           hard_passed,    1,   0 },
-        { "all-rounder",    "All-Rounder",    "Do a practice test in all 6 topics",          topics,         6,   0 },
-        { "quiz-champion",  "Quiz Champion",  "Pass all 4 comprehensive quizzes",            quizzes,        4,   0 },
+        { "all-rounder",    "All-Rounder",    "Do a practice test in all 9 topics",          topics,         NTOPICS,  0 },
+        { "quiz-champion",  "Quiz Champion",  "Pass all 6 comprehensive quizzes",            quizzes,        NQUIZZES, 0 },
         { "focus-starter",  "Focus Starter",  "Finish your first focus session (10+ min)",   focus_sessions, 1,   0 },
         { "focus-master",   "Focus Master",   "Study 5 hours in total with the Focus Timer", focus_minutes,  300, 0 },
         { "on-fire",        "On Fire",        "Study 7 days in a row",                       p.best_streak,  7,   0 },

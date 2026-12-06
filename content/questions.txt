@@ -1,6 +1,9 @@
-# KMUTT ITS question bank (read by src/questions.c when the server starts)
+# KMUTT ITS question bank (read by questions_load() in src/quiz.c when the server starts)
 # One block per question, with a blank line between blocks.
 # Option lines are:  LETTER: answer text || explanation of why it is right or wrong
+# Optional  code: ...  lines add a C code snippet (one line each, indentation kept).
+# Text in `backticks` is shown in a code font. Every topic + difficulty needs at least 15 questions,
+# with at least 5 in quiz set 1 and 5 in quiz set 2.
 # After editing, restart the server. Run  make test  to check the file.
 
 id: calc-limits-e-01
@@ -435,3 +438,4764 @@ C: 24 || That guarantees a shared month, but it is not the smallest such number.
 D: 366 || That is the birth-day version, not birth month.
 answer: B
 
+id: calc-limits-e-03
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → 4) of (x² − 3x).
+A: 4 || Correct. The function is a polynomial, so substitute: 16 − 12 = 4.
+B: 16 || That is only x² at x = 4; the − 3x part was left out.
+C: 0 || Substitution gives 16 − 12, not 0.
+D: −4 || Check the order: x² − 3x = 16 − 12, which is positive.
+answer: A
+
+id: calc-limits-e-04
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: Evaluate lim (x → 1) of (x³ + 2x − 1).
+A: 0 || Substitution gives 2, not 0.
+B: 1 || Add all three terms: 1 + 2 − 1 = 2.
+C: 2 || Correct. Polynomials are continuous, so substitute: 1 + 2 − 1 = 2.
+D: 3 || The − 1 at the end was dropped.
+answer: C
+
+id: calc-limits-e-05
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → 0) of (x + 5) / (x − 5).
+A: The limit does not exist || A quotient of continuous functions is continuous where the bottom is not 0.
+B: 1 || The sign is lost: the bottom is 0 − 5 = −5.
+C: 0 || Only 0/0 would need extra work; here it is 5 / (−5).
+D: −1 || Correct. The denominator is not 0 at x = 0, so substitute: 5 / (−5) = −1.
+answer: D
+
+id: calc-limits-e-06
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: Evaluate lim (x → 3) of (x² − 9) / (x − 3).
+A: 6 || Correct. x² − 9 = (x − 3)(x + 3). Cancel (x − 3), then 3 + 3 = 6.
+B: The limit does not exist || 0/0 is indeterminate; factoring shows the limit is 6.
+C: 3 || After cancelling you get x + 3, not x.
+D: 0 || Direct substitution gives 0/0, which means "simplify first", not 0.
+answer: A
+
+id: calc-limits-e-07
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → ∞) of 1/x.
+A: ∞ || The bottom grows, so the fraction shrinks.
+B: 1 || 1/x is 1 only at x = 1.
+C: The limit does not exist || The values settle on 0, so the limit exists.
+D: 0 || Correct. As x grows without bound, 1/x gets as close to 0 as we like.
+answer: D
+
+id: calc-limits-e-08
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: Evaluate lim (x → 2) of √(x + 7).
+A: 9 || The square root was not taken.
+B: 3 || Correct. √ is continuous for x + 7 ≥ 0, so substitute: √9 = 3.
+C: √2 + 7 || The root covers the whole x + 7.
+D: The limit does not exist || The function is defined and continuous near x = 2.
+answer: B
+
+id: calc-limits-e-09
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → ∞) of (5x + 1) / x.
+A: 6 || 1/x goes to 0, not 1.
+B: 1 || The 5x term dominates the top, giving 5.
+C: ∞ || Top and bottom grow at the same rate, so the ratio settles.
+D: 5 || Correct. Split it: 5 + 1/x, and 1/x → 0.
+answer: D
+
+id: calc-limits-e-10
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: A function f is continuous at x = a when:
+A: f(a) is defined, lim (x → a) f(x) exists, and the two are equal || Correct. All three conditions are needed.
+B: f(x) is a polynomial || Polynomials are continuous, but many other functions are too.
+C: lim (x → a) f(x) exists || The limit can exist while f(a) is missing or different.
+D: f(a) is defined || A function can be defined at a and still jump there.
+answer: A
+
+id: calc-limits-e-11
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → 0⁺) of 1/x.
+A: 0 || That is the limit as x → ∞, not x → 0⁺.
+B: −∞ || From the right x is positive, so 1/x is positive.
+C: +∞ (it grows without bound) || Correct. As x shrinks to 0 from the right, 1/x becomes larger and larger positive numbers.
+D: 1 || 1/x is 1 only when x = 1.
+answer: C
+
+id: calc-limits-e-12
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: lim (x → 2⁻) f(x) = 3 and lim (x → 2⁺) f(x) = 5. What is lim (x → 2) f(x)?
+A: 5 || The left-hand side gives 3, so the sides disagree.
+B: 3 || The right-hand side gives 5, so the sides disagree.
+C: It does not exist || Correct. The two one-sided limits are different, so the two-sided limit does not exist.
+D: 4 || Limits are not averaged; the sides must agree.
+answer: C
+
+id: calc-limits-e-13
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → −1) of (x² − 1) / (x + 1).
+A: The limit does not exist || Factoring removes the 0/0, so the limit exists.
+B: −2 || Correct. x² − 1 = (x − 1)(x + 1). Cancel (x + 1), then −1 − 1 = −2.
+C: 0 || Substitution gives 0/0, which is not the answer.
+D: 2 || After cancelling you get x − 1; at x = −1 that is −2.
+answer: B
+
+id: calc-limits-e-14
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 2
+question: Evaluate lim (x → 0) of sin(x) / x.
+A: 1 || Correct. This is the standard limit lim sin(x)/x = 1 (x in radians).
+B: ∞ || The ratio settles to 1.
+C: 0 || sin(0) = 0, but the bottom is 0 too, so it is 0/0, not 0.
+D: The limit does not exist || It is a well-known limit equal to 1.
+answer: A
+
+id: calc-limits-e-15
+subject: calculus
+topic: calc-limits
+difficulty: easy
+quiz: 1
+question: Evaluate lim (x → π) of cos(x).
+A: −1 || Correct. cos is continuous, so substitute: cos(π) = −1.
+B: π || The limit is a value of cos, which lies between −1 and 1.
+C: 0 || cos(π/2) = 0, not cos(π).
+D: 1 || cos(0) = 1; cos(π) = −1.
+answer: A
+
+id: calc-limits-m-03
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → ∞) of (2x³ − x) / (5x³ + 4).
+A: 0 || 0 happens when the bottom has a higher power.
+B: ∞ || ∞ happens when the top has a higher power.
+C: 2/5 || Correct. Same highest power on top and bottom, so the limit is the ratio of leading coefficients: 2/5.
+D: −1/4 || Only the leading terms matter as x → ∞.
+answer: C
+
+id: calc-limits-m-04
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → ∞) of (x² + 1) / (x³ − 2).
+A: 0 || Correct. The bottom has the higher power, so the fraction goes to 0.
+B: ∞ || The bottom grows faster than the top.
+C: 1 || The powers are different (2 and 3).
+D: −1/2 || That comes from substituting x = 0, not x → ∞.
+answer: A
+
+id: calc-limits-m-05
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 0) of tan(3x) / x.
+A: 0 || Both top and bottom go to 0; this is 0/0, not 0.
+B: 1 || The 3 inside tan must come out as a factor.
+C: 1/3 || The factor multiplies; it does not divide.
+D: 3 || Correct. tan(3x)/x = 3 · tan(3x)/(3x), and tan(u)/u → 1.
+answer: D
+
+id: calc-limits-m-06
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → 0) of sin(4x) / sin(2x).
+A: 1/2 || The ratio is 4/2, not 2/4.
+B: 1 || The arguments differ (4x and 2x).
+C: 0 || It is 0/0; the ratio settles at 2.
+D: 2 || Correct. sin(4x) ≈ 4x and sin(2x) ≈ 2x near 0, so the ratio → 4x/2x = 2.
+answer: D
+
+id: calc-limits-m-07
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 4) of (√x − 2) / (x − 4).
+A: 0 || Direct substitution gives 0/0, not 0.
+B: 4 || The result is 1/(√x + 2), not √x + 2.
+C: 1/4 || Correct. x − 4 = (√x − 2)(√x + 2). Cancel to get 1/(√x + 2) = 1/4.
+D: 1/2 || At x = 4, √x + 2 = 4, so it is 1/4.
+answer: C
+
+id: calc-limits-m-08
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → 1) of (x³ − 1) / (x − 1).
+A: The limit does not exist || Factoring removes the 0/0, so the limit is 3.
+B: 1 || After cancelling, you must add all three terms of x² + x + 1.
+C: 0 || This is 0/0, which needs factoring.
+D: 3 || Correct. x³ − 1 = (x − 1)(x² + x + 1). Cancel, then 1 + 1 + 1 = 3.
+answer: D
+
+id: calc-limits-m-09
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 0) of (eˣ − 1) / x.
+A: e || The derivative of eˣ at x = 0 is e⁰ = 1.
+B: 1 || Correct. This is a standard limit; it is also the derivative of eˣ at 0, which is e⁰ = 1.
+C: 0 || Top and bottom both go to 0; that is 0/0, not 0.
+D: ∞ || The ratio settles to 1.
+answer: B
+
+id: calc-limits-m-10
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → ∞) of (1 + 1/x)ˣ.
+A: 1 || The base goes to 1 but the power goes to ∞, so the answer is not 1.
+B: e || Correct. This is the limit that defines e ≈ 2.718.
+C: 0 || Every value is greater than 1.
+D: ∞ || The values increase but stay below 3.
+answer: B
+
+id: calc-limits-m-11
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 3) of (x² − 5x + 6) / (x² − 9).
+A: 1/3 || After cancelling, the top is x − 2 = 1 and the bottom is x + 3 = 6.
+B: 0 || Direct substitution gives 0/0, not 0.
+C: 1/6 || Correct. Factor: (x − 3)(x − 2) / ((x − 3)(x + 3)) = (x − 2)/(x + 3) → 1/6.
+D: The limit does not exist || Factoring cancels the problem, so the limit exists.
+answer: C
+
+id: calc-limits-m-12
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: Evaluate lim (x → 0) of x · sin(1/x).
+A: 1 || lim sin(u)/u = 1 is a different limit.
+B: The limit does not exist || sin(1/x) oscillates, but multiplying by x squeezes it to 0.
+C: 0 || Correct. −|x| ≤ x·sin(1/x) ≤ |x|, and both bounds → 0 (squeeze theorem).
+D: ∞ || The product is never bigger than |x|.
+answer: C
+
+id: calc-limits-m-13
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → 2⁺) of 1/(x − 2).
+A: 0 || The bottom goes to 0, so the fraction grows.
+B: 1/2 || That is 1/x at x = 2, a different function.
+C: −∞ || That is the limit from the left (x → 2⁻).
+D: +∞ || Correct. For x slightly bigger than 2, x − 2 is a tiny positive number, so 1/(x − 2) is huge and positive.
+answer: D
+
+id: calc-limits-m-14
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 2
+question: What kind of discontinuity does f(x) = (x² − 4)/(x − 2) have at x = 2?
+A: Removable: the limit exists (it is 4) but f(2) is undefined || Correct. Defining f(2) = 4 would make f continuous.
+B: Infinite discontinuity || The values approach 4, not ±∞.
+C: It is continuous at x = 2 || f(2) is undefined (0/0), so it cannot be continuous there.
+D: Jump discontinuity || The left and right limits are both 4, so there is no jump.
+answer: A
+
+id: calc-limits-m-15
+subject: calculus
+topic: calc-limits
+difficulty: medium
+quiz: 1
+question: Evaluate lim (x → −∞) of (3x + 2) / (x − 1).
+A: 3 || Correct. Same power on top and bottom: ratio of leading coefficients 3/1.
+B: −3 || x is negative in both top and bottom, so the signs cancel.
+C: 0 || 0 would need a higher power on the bottom.
+D: −2 || That is the value at x = 0, not the limit at −∞.
+answer: A
+
+id: calc-limits-h-03
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → ∞) of (√(x² + 3x) − x).
+A: 3/2 || Correct. Multiply by the conjugate: 3x / (√(x² + 3x) + x) = 3 / (√(1 + 3/x) + 1) → 3/2.
+B: 0 || ∞ − ∞ is indeterminate; the conjugate shows it is 3/2.
+C: ∞ || The two terms grow at the same rate and nearly cancel.
+D: 3 || The bottom becomes √(1 + 3/x) + 1 → 2, giving 3/2.
+answer: A
+
+id: calc-limits-h-04
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → 0) of (sin x − x) / x³.
+A: 0 || It is 0/0; the x³ term of the series decides the answer.
+B: −1 || The series coefficient of x³ in sin x is −1/3! = −1/6.
+C: 1/6 || sin x − x ≈ −x³/6, which is negative.
+D: −1/6 || Correct. sin x = x − x³/6 + …, so (sin x − x)/x³ → −1/6.
+answer: D
+
+id: calc-limits-h-05
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → 0) of ln(1 + 3x) / x.
+A: 1 || The 3 inside the log becomes a factor.
+B: 3 || Correct. ln(1 + u) ≈ u for small u, so ln(1 + 3x) ≈ 3x and the ratio → 3.
+C: 0 || It is 0/0, not 0.
+D: 1/3 || ln(1 + 3x)/x → 3, not 1/3.
+answer: B
+
+id: calc-limits-h-06
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → ∞) of (1 + 2/x)ˣ.
+A: e || That is the case a = 1.
+B: 1 || 1^∞ is indeterminate; the limit is e².
+C: 2e || The 2 ends up in the exponent, not as a factor.
+D: e² || Correct. In general (1 + a/x)ˣ → eᵃ; here a = 2.
+answer: D
+
+id: calc-limits-h-07
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → 0⁺) of x · ln x.
+A: −∞ || ln x → −∞, but x → 0 faster, so the product goes to 0.
+B: 1 || Use L'Hôpital on ln x / (1/x).
+C: 0 || Correct. Write it as ln x / (1/x) and use L'Hôpital: (1/x)/(−1/x²) = −x → 0.
+D: The limit does not exist || The product approaches 0 from below.
+answer: C
+
+id: calc-limits-h-08
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → 0) of (eˣ − 1 − x) / x².
+A: 1 || The x² coefficient of eˣ is 1/2! = 1/2.
+B: 1/2 || Correct. eˣ = 1 + x + x²/2 + …, so the ratio → 1/2.
+C: ∞ || The top behaves like x²/2, the same order as the bottom.
+D: 0 || It is 0/0; the x² term of the series decides it.
+answer: B
+
+id: calc-limits-h-09
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → ∞) of x · sin(1/x).
+A: 1 || Correct. Let u = 1/x → 0⁺: x·sin(1/x) = sin(u)/u → 1.
+B: 0 || sin(1/x) → 0, but x → ∞; this is ∞ · 0.
+C: ∞ || The product settles to 1.
+D: The limit does not exist || Substituting u = 1/x turns it into sin(u)/u → 1.
+answer: A
+
+id: calc-limits-h-10
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → 1) of ln(x) / (x − 1).
+A: 1 || Correct. It is 0/0; by L'Hôpital, (1/x)/1 → 1. (It is also the derivative of ln x at 1.)
+B: 0 || ln(1) = 0 on top, but the bottom is 0 too.
+C: The limit does not exist || L'Hôpital's rule gives 1.
+D: e || The derivative of ln x at x = 1 is 1/1 = 1.
+answer: A
+
+id: calc-limits-h-11
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: lim (x → 1) of (x² + ax + b) / (x − 1) = 5. What are a and b?
+A: a = 5, b = −6 || The limit equals 2 + a, so a = 3, not 5.
+B: a = 3, b = −4 || Correct. The top must be 0 at x = 1: 1 + a + b = 0. Then the limit is the derivative 2x + a at 1: 2 + a = 5, so a = 3 and b = −4.
+C: a = 4, b = −5 || 2 + 4 = 6, not 5.
+D: a = 3, b = 4 || Then the top at x = 1 is 8, not 0, and the limit would be infinite.
+answer: B
+
+id: calc-limits-h-12
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → 0) of (tan x − sin x) / x³.
+A: 1/6 || tan x = x + x³/3 and sin x = x − x³/6; the difference is x³/2.
+B: 1 || Using tan x ≈ x and 1 − cos x ≈ x²/2 gives 1/2.
+C: 0 || It is 0/0; tan x and sin x differ in the x³ term.
+D: 1/2 || Correct. tan x − sin x = tan x (1 − cos x) ≈ x · x²/2, so the ratio → 1/2.
+answer: D
+
+id: calc-limits-h-13
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: f(x) = sin(cx)/x for x ≠ 0 and f(0) = 4. Which c makes f continuous at 0?
+A: c = 1 || Then the limit is 1, not 4.
+B: c = 1/4 || The limit is c, not 1/c.
+C: No value of c works || c = 4 makes the limit match f(0).
+D: c = 4 || Correct. lim (x → 0) sin(cx)/x = c, so c must equal f(0) = 4.
+answer: D
+
+id: calc-limits-h-14
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 2
+question: Evaluate lim (x → ∞) of (3ˣ + 2ˣ)^(1/x).
+A: 5 || Powers do not add like this.
+B: 3 || Correct. Factor out 3ˣ: 3 · (1 + (2/3)ˣ)^(1/x) → 3 · 1 = 3.
+C: 2 || The larger base, 3, dominates.
+D: ∞ || Taking the 1/x power keeps it bounded at 3.
+answer: B
+
+id: calc-limits-h-15
+subject: calculus
+topic: calc-limits
+difficulty: hard
+quiz: 1
+question: Evaluate lim (x → 0) of (cos x)^(1/x²).
+A: 1 || 1^∞ is indeterminate.
+B: 1/√e || Correct. ln of it is ln(cos x)/x² → −1/2 (since cos x ≈ 1 − x²/2), so the limit is e^(−1/2).
+C: 0 || The log tends to −1/2, not −∞.
+D: √e || ln(cos x) is negative near 0, so the exponent is −1/2.
+answer: B
+
+id: calc-deriv-e-03
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is d/dx of 5x³?
+A: 15x⁴ || Differentiation lowers the power; integration raises it.
+B: 15x³ || The power drops by one.
+C: 15x² || Correct. Power rule: bring down the 3 and lower the power: 5 · 3x² = 15x².
+D: 5x² || The exponent 3 must multiply the coefficient.
+answer: C
+
+id: calc-deriv-e-04
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of (x² + 4x − 7)?
+A: x² + 4 || Each term must be differentiated.
+B: 2x + 4x || The derivative of 4x is 4.
+C: 2x − 3 || The constant −7 differentiates to 0, and 4x gives 4.
+D: 2x + 4 || Correct. Differentiate term by term: 2x + 4 + 0.
+answer: D
+
+id: calc-deriv-e-05
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is d/dx of √x?
+A: (2/3)x^(3/2) || That is the antiderivative.
+B: 1/(2√x) || Correct. √x = x^(1/2), so the derivative is (1/2)x^(−1/2) = 1/(2√x).
+C: 2√x || That is not the power rule.
+D: 1/√x || The factor 1/2 is missing.
+answer: B
+
+id: calc-deriv-e-06
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of 1/x?
+A: 1/x² || The sign comes from the exponent −1.
+B: −1/x² || Correct. 1/x = x⁻¹, so the derivative is −1 · x⁻² = −1/x².
+C: ln x || ln x is the antiderivative of 1/x.
+D: 0 || 1/x changes with x, so its derivative is not 0.
+answer: B
+
+id: calc-deriv-e-07
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is d/dx of cos x?
+A: −cos x || That is the second derivative of cos x.
+B: tan x || tan x is not the derivative of cos x.
+C: sin x || The sign is negative.
+D: −sin x || Correct. The derivative of cos x is −sin x.
+answer: D
+
+id: calc-deriv-e-08
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of 7?
+A: 1 || The derivative of x is 1, not of 7.
+B: 0 || Correct. The derivative of any constant is 0.
+C: 7x || That is the antiderivative of 7.
+D: 7 || A constant does not change, so its rate of change is 0.
+answer: B
+
+id: calc-deriv-e-09
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is d/dx of 4eˣ?
+A: 4eˣ || Correct. eˣ is its own derivative, and the constant 4 stays.
+B: eˣ || The constant factor 4 is kept.
+C: 4 || The derivative of eˣ is eˣ, not 1.
+D: 4xeˣ⁻¹ || The power rule does not apply to eˣ.
+answer: A
+
+id: calc-deriv-e-10
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of 3 ln x?
+A: 3/x² || That would come from 3/x, not 3 ln x.
+B: 3 ln x || ln x is not its own derivative.
+C: 3/x || Correct. d/dx ln x = 1/x, multiplied by 3.
+D: 3x || The derivative of ln x is 1/x.
+answer: C
+
+id: calc-deriv-e-11
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What is the slope of the tangent to y = x² at x = 3?
+A: 3 || The derivative is 2x, giving 6.
+B: 6 || Correct. y' = 2x, so the slope at x = 3 is 6.
+C: 2 || The slope 2x depends on x.
+D: 9 || 9 is the y-value at x = 3, not the slope.
+answer: B
+
+id: calc-deriv-e-12
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: f(x) = x⁵ − 2x. What is f′(1)?
+A: 7 || 5 − 2 = 3, not 5 + 2.
+B: 5 || The −2x term gives −2.
+C: 3 || Correct. f′(x) = 5x⁴ − 2, so f′(1) = 5 − 2 = 3.
+D: −1 || That is f(1) = 1 − 2, not f′(1).
+answer: C
+
+id: calc-deriv-e-13
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: What does the derivative f′(a) represent?
+A: The value of f at a || That is f(a), not f′(a).
+B: The slope of the tangent line, or the instantaneous rate of change, at x = a || Correct. It is the limit of the average rate of change over shrinking intervals.
+C: The average value of f || Averages come from integrals.
+D: The area under f from 0 to a || That is an integral.
+answer: B
+
+id: calc-deriv-e-14
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 2
+question: What is d/dx of (sin x + x)?
+A: cos x + 1 || Correct. d/dx sin x = cos x and d/dx x = 1.
+B: sin x + 1 || sin x must be differentiated too.
+C: cos x + x || The x term differentiates to 1.
+D: −cos x + 1 || The derivative of sin x is +cos x.
+answer: A
+
+id: calc-deriv-e-15
+subject: calculus
+topic: calc-deriv
+difficulty: easy
+quiz: 1
+question: The position of an object is s(t) = 4t² metres. What is its velocity at t = 2 s?
+A: 16 m || 16 m is the position s(2), not the velocity.
+B: 16 m/s || Correct. v = s′(t) = 8t, so v(2) = 16 m/s.
+C: 8 m/s || v = 8t depends on t; at t = 2 it is 16.
+D: 4 m/s || Differentiate: 4t² becomes 8t.
+answer: B
+
+id: calc-deriv-m-03
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of x²eˣ?
+A: 2xeˣ || The second part of the product rule is missing.
+B: 2xeˣ + x²eˣ || Correct. Product rule: (x²)′eˣ + x²(eˣ)′.
+C: x²eˣ || Only the eˣ part was differentiated.
+D: 2x · eˣ⁻¹ || The power rule does not apply to eˣ.
+answer: B
+
+id: calc-deriv-m-04
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of ln(3x)?
+A: 1/x || Correct. Chain rule: (1/(3x)) · 3 = 1/x. (Or ln 3x = ln 3 + ln x.)
+B: 3/x || (1/(3x)) · 3 simplifies to 1/x.
+C: 3 ln x || That is not a derivative.
+D: 1/(3x) || The inner derivative 3 must multiply.
+answer: A
+
+id: calc-deriv-m-05
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of e^(2x)?
+A: e^(2x)/2 || That is the antiderivative.
+B: 2xe^(2x − 1) || The power rule does not apply to exponentials.
+C: e^(2x) || The inner derivative 2 is missing.
+D: 2e^(2x) || Correct. Chain rule: e^(2x) times the derivative of 2x.
+answer: D
+
+id: calc-deriv-m-06
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of cos(3x)?
+A: −sin(3x) || The inner derivative 3 is missing.
+B: −sin(3) || The variable stays inside: sin(3x).
+C: −3 sin(3x) || Correct. Chain rule: −sin(3x) times 3.
+D: 3 sin(3x) || d/dx cos = −sin, so it is negative.
+answer: C
+
+id: calc-deriv-m-07
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of (2x + 1)⁵?
+A: 5(2x + 1)⁴ || The inner derivative 2 is missing.
+B: 10(2x + 1)⁴ || Correct. Chain rule: 5(2x + 1)⁴ · 2.
+C: 10(2x + 1)⁵ || The power drops to 4.
+D: (2x + 1)⁶/12 || That is the antiderivative.
+answer: B
+
+id: calc-deriv-m-08
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of tan x?
+A: sec x tan x || That is the derivative of sec x.
+B: sec²x || Correct. The derivative of tan x is sec²x = 1/cos²x.
+C: −csc²x || That is the derivative of cot x.
+D: cot x || cot x is 1/tan x, not its derivative.
+answer: B
+
+id: calc-deriv-m-09
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of x/(x + 1)?
+A: −1/(x + 1)² || The order in the quotient rule is low·d(high) − high·d(low).
+B: 1/(x + 1)² || Correct. Quotient rule: ((x + 1) − x)/(x + 1)² = 1/(x + 1)².
+C: x/(x + 1)² || The top of the quotient rule is (x + 1)·1 − x·1 = 1.
+D: 1 || Differentiating top and bottom separately is not allowed.
+answer: B
+
+id: calc-deriv-m-10
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of √(x² + 1)?
+A: 2x√(x² + 1) || The outer derivative of √u is 1/(2√u).
+B: x/√(x² + 1) || Correct. Chain rule: (1/(2√(x² + 1))) · 2x.
+C: 1/(2√(x² + 1)) || The inner derivative 2x is missing.
+D: x√(x² + 1) || The square root belongs in the denominator.
+answer: B
+
+id: calc-deriv-m-11
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of x ln x?
+A: 1/x || The product rule has two terms.
+B: x/x || The first term ln x is missing.
+C: ln x + 1 || Correct. Product rule: 1 · ln x + x · (1/x).
+D: ln x || The x · (1/x) = 1 term is missing.
+answer: C
+
+id: calc-deriv-m-12
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is the equation of the tangent line to y = x² at x = 1?
+A: y = 2x + 1 || That line passes through (1, 3), not (1, 1).
+B: y = 2x || That line passes through (1, 2), not (1, 1).
+C: y = x || The slope at x = 1 is 2, not 1.
+D: y = 2x − 1 || Correct. The slope is y′(1) = 2 and the point is (1, 1): y − 1 = 2(x − 1).
+answer: D
+
+id: calc-deriv-m-13
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is the second derivative of x⁴?
+A: 4x³ || That is only the first derivative.
+B: 12x² || Correct. First 4x³, then 12x².
+C: 12x³ || The power drops again: 4x³ → 12x².
+D: 24x || That is the third derivative.
+answer: B
+
+id: calc-deriv-m-14
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 2
+question: What is d/dx of sin x · cos x?
+A: cos²x − sin²x || Correct. Product rule: cos x · cos x + sin x · (−sin x). This also equals cos 2x.
+B: cos²x + sin²x || The derivative of cos x is −sin x, giving a minus sign.
+C: 1 || cos²x + sin²x = 1, but that is not the derivative.
+D: −sin x cos x || Both terms of the product rule are needed.
+answer: A
+
+id: calc-deriv-m-15
+subject: calculus
+topic: calc-deriv
+difficulty: medium
+quiz: 1
+question: What is d/dx of e^(x²)?
+A: e^(x²) || The inner derivative 2x is missing.
+B: 2e^(x²) || The inner derivative is 2x, not 2.
+C: x² e^(x² − 1) || The power rule does not apply to exponentials.
+D: 2x e^(x²) || Correct. Chain rule: e^(x²) times the derivative of x², which is 2x.
+answer: D
+
+id: calc-deriv-h-03
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of xˣ (for x > 0)?
+A: xˣ || xˣ is not its own derivative.
+B: xˣ ln x || The product x ln x differentiates to ln x + 1, not ln x.
+C: xˣ(ln x + 1) || Correct. Let y = xˣ, so ln y = x ln x. Then y′/y = ln x + 1.
+D: x · xˣ⁻¹ || The power rule needs a constant exponent.
+answer: C
+
+id: calc-deriv-h-04
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: What is d/dx of arctan(2x)?
+A: 1/(1 + x²) || That is the derivative of arctan x.
+B: 1/(1 + 4x²) || The inner derivative 2 is missing.
+C: 2/(1 + 4x²) || Correct. d/dx arctan u = u′/(1 + u²) with u = 2x.
+D: 2/(1 + 2x²) || u² = (2x)² = 4x².
+answer: C
+
+id: calc-deriv-h-05
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of ln(sin x)?
+A: −cot x || There is no minus sign: (sin x)′ = cos x.
+B: 1/sin x || The inner derivative cos x is missing.
+C: cot x || Correct. Chain rule: (1/sin x) · cos x = cot x.
+D: tan x || cos x / sin x is cot x, not tan x.
+answer: C
+
+id: calc-deriv-h-06
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: For the curve xy = 6, what is dy/dx at the point (2, 3)?
+A: −2/3 || y′ = −y/x = −3/2, not −x/y.
+B: 3/2 || The sign is negative: y′ = −y/x.
+C: −3/2 || Correct. Implicit differentiation: y + x y′ = 0, so y′ = −y/x = −3/2.
+D: 0 || y + x y′ = 0 gives y′ = −3/2.
+answer: C
+
+id: calc-deriv-h-07
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of sin³x?
+A: 3 sin²x cos x || Correct. Chain rule: 3(sin x)² times (sin x)′ = cos x.
+B: 3 sin²x || The inner derivative cos x is missing.
+C: 3 cos²x || The outer function is u³, which gives 3 sin²x.
+D: cos³x || The power and the sine must be handled separately.
+answer: A
+
+id: calc-deriv-h-08
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: What is d/dx of e^(sin x)?
+A: e^(cos x) || The inner function is not differentiated inside the exponent.
+B: sin x · e^(sin x − 1) || The power rule does not apply.
+C: e^(sin x) || The inner derivative cos x is missing.
+D: cos x · e^(sin x) || Correct. Chain rule: e^(sin x) times (sin x)′.
+answer: D
+
+id: calc-deriv-h-09
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: Where are the critical points of f(x) = x³ − 3x?
+A: x = 0 and x = 3 || f′(0) = −3 and f′(3) = 24, so neither is a critical point.
+B: x = ±√3 || Those are where f(x) = 0, not f′(x) = 0.
+C: x = −1 and x = 1 || Correct. f′(x) = 3x² − 3 = 0 gives x² = 1.
+D: x = 0 only || f′(0) = −3, not 0.
+answer: C
+
+id: calc-deriv-h-10
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: f(x) = x³ − 6x² + 9x. What happens at x = 1?
+A: An inflection point || The inflection point is where f″ = 0, at x = 2.
+B: A local maximum || Correct. f′(1) = 3 − 12 + 9 = 0 and f″(1) = 6 − 12 = −6 < 0.
+C: Nothing special: f′(1) ≠ 0 || f′(1) = 3 − 12 + 9 = 0.
+D: A local minimum || f″(1) < 0 means the graph is concave down: a maximum.
+answer: B
+
+id: calc-deriv-h-11
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of ln(x² + 1)?
+A: 1/(2x) || The chain rule gives (x² + 1)′/(x² + 1).
+B: 2x/(x² + 1) || Correct. Chain rule: (1/(x² + 1)) · 2x.
+C: 2x ln(x² + 1) || The derivative of ln u is u′/u.
+D: 1/(x² + 1) || The inner derivative 2x is missing.
+answer: B
+
+id: calc-deriv-h-12
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: A circle's radius grows at 2 cm/s. How fast is its area growing when r = 5 cm?
+A: 25π cm²/s || That is the area at r = 5, not its rate of change.
+B: 10π cm²/s || The factor dr/dt = 2 is missing.
+C: 20π cm²/s || Correct. A = πr², so dA/dt = 2πr · dr/dt = 2π · 5 · 2 = 20π.
+D: 4π cm²/s || dA/dt = 2πr · dr/dt depends on r.
+answer: C
+
+id: calc-deriv-h-13
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: What is d/dx of √(sin x)?
+A: cos x / (2√(sin x)) || Correct. Chain rule: (1/(2√(sin x))) · cos x.
+B: 1/(2√(sin x)) || The inner derivative cos x is missing.
+C: √(cos x) || The square root and the sine are differentiated separately.
+D: cos x · √(sin x) || The outer derivative of √u is 1/(2√u).
+answer: A
+
+id: calc-deriv-h-14
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 2
+question: What is d/dx of (x² − 1)/(x² + 1)?
+A: 4x/(x² + 1)² || Correct. Quotient rule: (2x(x² + 1) − (x² − 1)2x)/(x² + 1)² = 4x/(x² + 1)².
+B: 4x/(x² + 1) || The bottom of the quotient rule is squared.
+C: −4x/(x² + 1)² || The order is (bottom · top′ − top · bottom′).
+D: 1 || Top and bottom cannot be differentiated separately.
+answer: A
+
+id: calc-deriv-h-15
+subject: calculus
+topic: calc-deriv
+difficulty: hard
+quiz: 1
+question: Use a linear approximation at x = 4 to estimate √4.1.
+A: 2.0025 || 0.1 × 1/4 = 0.025, not 0.0025.
+B: 2.05 || The slope at 4 is 1/(2√4) = 1/4, not 1/2.
+C: 2.025 || Correct. f(x) = √x, f′(4) = 1/4: √4.1 ≈ 2 + 0.1 · (1/4) = 2.025.
+D: 2.1 || The change 0.1 must be multiplied by the slope 1/4.
+answer: C
+
+id: calc-integ-e-03
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Find ∫ 4x³ dx.
+A: x⁴ + C || Correct. Raise the power by 1 and divide: 4x⁴/4 = x⁴.
+B: 12x² + C || That is the derivative, not the integral.
+C: x⁴ || The constant of integration + C is missing.
+D: 4x⁴ + C || You must also divide by the new power 4.
+answer: A
+
+id: calc-integ-e-04
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Find ∫ (2x + 3) dx.
+A: x² + 3x + C || Correct. Integrate term by term: x² + 3x.
+B: 2 + C || That is the derivative.
+C: 2x² + 3x + C || ∫2x dx = x², not 2x².
+D: x² + 3 + C || The integral of 3 is 3x.
+answer: A
+
+id: calc-integ-e-05
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Find ∫ eˣ dx.
+A: eˣ + C || Correct. eˣ is its own antiderivative.
+B: xeˣ + C || Differentiating xeˣ gives eˣ + xeˣ, not eˣ.
+C: ln x + C || That is ∫ 1/x dx.
+D: eˣ⁺¹/(x + 1) + C || The power rule does not apply to eˣ.
+answer: A
+
+id: calc-integ-e-06
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Find ∫ (1/x) dx.
+A: −1/x² + C || That is the derivative of 1/x.
+B: x⁰/0 + C || The power rule fails for x⁻¹; the answer is ln|x|.
+C: ln|x| + C || Correct. The derivative of ln|x| is 1/x.
+D: eˣ + C || The derivative of eˣ is eˣ, not 1/x.
+answer: C
+
+id: calc-integ-e-07
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Find ∫ cos x dx.
+A: −sin x + C || The derivative of −sin x is −cos x.
+B: sin x + C || Correct. The derivative of sin x is cos x.
+C: cos x + C || cos x is not its own antiderivative.
+D: −cos x + C || That is ∫ sin x dx.
+answer: B
+
+id: calc-integ-e-08
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Find ∫ sin x dx.
+A: −cos x + C || Correct. The derivative of −cos x is sin x.
+B: cos x + C || The derivative of cos x is −sin x, so a minus sign is needed.
+C: −sin x + C || The derivative of −sin x is −cos x.
+D: sin x + C || sin x is not its own antiderivative.
+answer: A
+
+id: calc-integ-e-09
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Evaluate the definite integral of 3 from 0 to 2.
+A: 3 || The width of the interval (2) must multiply.
+B: 5 || Area is height × width, not height + width.
+C: 0 || The function is positive, so the area is positive.
+D: 6 || Correct. It is the area of a rectangle of height 3 and width 2.
+answer: D
+
+id: calc-integ-e-10
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Evaluate the definite integral of 2x from 1 to 3.
+A: 6 || [x²] gives 9 − 1 = 8.
+B: 9 || The lower limit must be subtracted: 9 − 1.
+C: 4 || That is 3 − 1 = 2 doubled, not the area.
+D: 8 || Correct. [x²] from 1 to 3 = 9 − 1 = 8.
+answer: D
+
+id: calc-integ-e-11
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Find ∫ 5 dx.
+A: 5x² + C || The derivative of 5x² is 10x.
+B: 5x + C || Correct. The derivative of 5x is 5.
+C: 5 + C || The derivative of 5 is 0, not 5.
+D: 0 + C || The derivative of a constant is 0, but here we integrate.
+answer: B
+
+id: calc-integ-e-12
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Find ∫ √x dx.
+A: 1/(2√x) + C || That is the derivative of √x.
+B: (3/2)x^(3/2) + C || Divide by 3/2, which is multiplying by 2/3.
+C: x^(3/2) + C || The factor 2/3 is missing.
+D: (2/3)x^(3/2) + C || Correct. √x = x^(1/2); raise to 3/2 and divide by 3/2.
+answer: D
+
+id: calc-integ-e-13
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: Why do we add + C to an indefinite integral?
+A: It is only needed when the integrand has a constant term || It is always needed for indefinite integrals.
+B: C stands for "correct" || C is the constant of integration.
+C: It makes the answer a definite integral || Definite integrals have no + C.
+D: Functions that differ by a constant have the same derivative, so there are infinitely many antiderivatives || Correct. C represents any constant.
+answer: D
+
+id: calc-integ-e-14
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 2
+question: Evaluate the definite integral of x² from 0 to 1.
+A: 1/2 || That is the integral of x, not x².
+B: 1/3 || Correct. [x³/3] from 0 to 1 = 1/3.
+C: 2 || The derivative of x² is 2x; we need the integral.
+D: 1 || The antiderivative is x³/3, not x³.
+answer: B
+
+id: calc-integ-e-15
+subject: calculus
+topic: calc-integ
+difficulty: easy
+quiz: 1
+question: What is the definite integral of any (integrable) f from a to a?
+A: 2f(a) || The width of the interval is 0.
+B: It depends on f || It is always 0.
+C: 0 || Correct. The interval has width 0, so the area is 0.
+D: f(a) || The integral is an area, not a function value.
+answer: C
+
+id: calc-integ-m-03
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ e^(3x) dx.
+A: e^(3x)/3 + C || Correct. Check: d/dx (e^(3x)/3) = e^(3x).
+B: e^(4x)/4 + C || The power rule does not apply to exponentials.
+C: 3e^(3x) + C || That is the derivative.
+D: e^(3x) + C || Its derivative would be 3e^(3x).
+answer: A
+
+id: calc-integ-m-04
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Find ∫ (x + 1)⁴ dx.
+A: 4(x + 1)³ + C || That is the derivative.
+B: (x + 1)⁵ + C || Divide by the new power 5.
+C: (x + 1)⁵/5 + C || Correct. Let u = x + 1, du = dx: ∫u⁴ du = u⁵/5.
+D: x⁵/5 + x + C || (x + 1)⁴ is not x⁴ + 1.
+answer: C
+
+id: calc-integ-m-05
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Evaluate the definite integral of sin x from 0 to π.
+A: 0 || sin x is positive on (0, π), so the area is positive.
+B: −2 || The antiderivative of sin x is −cos x; work out the signs carefully.
+C: 2 || Correct. [−cos x] from 0 to π = −(−1) − (−1) = 2.
+D: 1 || −cos π − (−cos 0) = 1 + 1 = 2.
+answer: C
+
+id: calc-integ-m-06
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Find ∫ (1/x²) dx.
+A: 1/x + C || The sign comes from dividing by −1.
+B: −2/x³ + C || That is the derivative.
+C: −1/x + C || Correct. x⁻² integrates to x⁻¹/(−1) = −1/x.
+D: ln(x²) + C || Only 1/x integrates to a logarithm.
+answer: C
+
+id: calc-integ-m-07
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ sec²x dx.
+A: −cot x + C || That is ∫ csc²x dx.
+B: sec³x/3 + C || The power rule does not apply to sec x.
+C: tan x + C || Correct. The derivative of tan x is sec²x.
+D: sec x tan x + C || That is the derivative of sec x.
+answer: C
+
+id: calc-integ-m-08
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Evaluate the definite integral of (x² + 1) from 0 to 2.
+A: 6 || The antiderivative of x² is x³/3, not x³/2 or x².
+B: 5 || That is f(2), not the area.
+C: 8/3 || The + 1 term adds 2 more.
+D: 14/3 || Correct. [x³/3 + x] from 0 to 2 = 8/3 + 2 = 14/3.
+answer: D
+
+id: calc-integ-m-09
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ 2x cos(x²) dx.
+A: sin(x²) + C || Correct. Let u = x², du = 2x dx: ∫cos u du = sin u.
+B: sin(x²) · x² + C || With substitution, the 2x dx becomes du.
+C: 2 sin(x²) + C || The 2x is used up by du = 2x dx.
+D: −sin(x²) + C || ∫cos u du = +sin u.
+answer: A
+
+id: calc-integ-m-10
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Find ∫ 1/(2x + 1) dx.
+A: 2 ln|2x + 1| + C || Divide by 2, do not multiply.
+B: (1/2) ln|2x + 1| + C || Correct. Let u = 2x + 1, du = 2 dx, so dx = du/2.
+C: −1/(2x + 1)² + C || That is a derivative, not an integral.
+D: ln|2x + 1| + C || Its derivative would be 2/(2x + 1).
+answer: B
+
+id: calc-integ-m-11
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ x√(x² + 1) dx.
+A: (2/3)(x² + 1)^(3/2) + C || The du = 2x dx gives an extra factor 1/2.
+B: √(x² + 1) + C || Its derivative is x/√(x² + 1).
+C: x²/2 · (2/3)(x² + 1)^(3/2) + C || The factors cannot be integrated separately.
+D: (1/3)(x² + 1)^(3/2) + C || Correct. Let u = x² + 1, du = 2x dx: (1/2)∫u^(1/2) du = (1/3)u^(3/2).
+answer: D
+
+id: calc-integ-m-12
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: What is the area between y = x and y = x² from x = 0 to x = 1?
+A: 1/3 || That is only the area under y = x².
+B: 1/2 || That is only the area under y = x.
+C: 5/6 || The areas are subtracted, not added.
+D: 1/6 || Correct. ∫(x − x²) dx from 0 to 1 = 1/2 − 1/3 = 1/6.
+answer: D
+
+id: calc-integ-m-13
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: By the Fundamental Theorem of Calculus, what is d/dx of ∫ from 0 to x of cos t dt?
+A: cos x || Correct. Differentiating an integral with variable upper limit gives the integrand at x.
+B: sin x || sin x is the value of the integral, not its derivative.
+C: cos 0 = 1 || The upper limit is x, so we evaluate at x.
+D: −sin x || The derivative of the integral is the integrand itself.
+answer: A
+
+id: calc-integ-m-14
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 2
+question: Evaluate the definite integral of x³ from −1 to 1.
+A: 1/2 || [x⁴/4] from −1 to 1 = 1/4 − 1/4 = 0.
+B: 0 || Correct. x³ is an odd function, so the areas on each side cancel.
+C: 1/4 || The lower limit gives 1/4 too, which is subtracted.
+D: 2 || The negative part cancels the positive part.
+answer: B
+
+id: calc-integ-m-15
+subject: calculus
+topic: calc-integ
+difficulty: medium
+quiz: 1
+question: Find ∫ sin(2x) dx.
+A: (1/2) cos(2x) + C || ∫sin u du = −cos u, so there is a minus sign.
+B: −cos(2x) + C || Its derivative is 2 sin(2x).
+C: −(1/2) cos(2x) + C || Correct. Let u = 2x, du = 2 dx.
+D: −2 cos(2x) + C || Divide by 2, do not multiply.
+answer: C
+
+id: calc-integ-h-03
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Find ∫ ln x dx.
+A: x ln x + C || The − ∫1 dx = − x term is missing.
+B: 1/x + C || That is the derivative of ln x.
+C: (ln x)²/2 + C || That is ∫ (ln x)/x dx.
+D: x ln x − x + C || Correct. By parts with u = ln x, dv = dx: x ln x − ∫x · (1/x) dx.
+answer: D
+
+id: calc-integ-h-04
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ x cos x dx.
+A: −x sin x + C || ∫cos x dx = sin x, and the remaining integral adds cos x.
+B: (x²/2) sin x + C || The factors cannot be integrated separately.
+C: x sin x + cos x + C || Correct. By parts: u = x, dv = cos x dx → x sin x − ∫sin x dx.
+D: x sin x − cos x + C || −∫sin x dx = +cos x.
+answer: C
+
+id: calc-integ-h-05
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Find ∫ x²eˣ dx.
+A: (x³/3)eˣ + C || The factors cannot be integrated separately.
+B: x²eˣ + C || Its derivative is 2xeˣ + x²eˣ.
+C: eˣ(x² − 2x + 2) + C || Correct. Integrate by parts twice.
+D: eˣ(x² + 2x + 2) + C || The signs alternate: + − +.
+answer: C
+
+id: calc-integ-h-06
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ 1/(x² + 1) dx.
+A: −1/(x² + 1)² · 2x + C || That is a derivative.
+B: arcsin x + C || The derivative of arcsin x is 1/√(1 − x²).
+C: ln(x² + 1) + C || Its derivative is 2x/(x² + 1).
+D: arctan x + C || Correct. The derivative of arctan x is 1/(1 + x²).
+answer: D
+
+id: calc-integ-h-07
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Find ∫ 1/(x(x + 1)) dx.
+A: 1/(x + 1) + C || Use partial fractions first.
+B: ln|x(x + 1)| + C || Its derivative is (2x + 1)/(x(x + 1)).
+C: ln|x| + ln|x + 1| + C || The second fraction has a minus sign.
+D: ln|x| − ln|x + 1| + C || Correct. Partial fractions: 1/(x(x + 1)) = 1/x − 1/(x + 1).
+answer: D
+
+id: calc-integ-h-08
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ sin²x dx.
+A: x/2 + sin(2x)/4 + C || The identity has a minus: (1 − cos 2x)/2.
+B: x/2 − sin(2x)/4 + C || Correct. Use sin²x = (1 − cos 2x)/2 and integrate.
+C: sin³x/3 + C || Its derivative is sin²x cos x.
+D: −cos²x + C || Its derivative is 2 sin x cos x.
+answer: B
+
+id: calc-integ-h-09
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Evaluate the definite integral of xeˣ from 0 to 1.
+A: 1 || Correct. ∫xeˣ dx = eˣ(x − 1). From 0 to 1: 0 − (−1) = 1.
+B: e || [eˣ(x − 1)] gives 0 at x = 1, not e.
+C: e − 1 || That is ∫ eˣ dx from 0 to 1.
+D: 0 || The lower limit contributes −(−1) = +1.
+answer: A
+
+id: calc-integ-h-10
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ eˣ sin x dx.
+A: (eˣ/2)(sin x + cos x) + C || Differentiate to check: the cos terms must cancel.
+B: eˣ cos x + C || Its derivative is eˣ cos x − eˣ sin x.
+C: (eˣ/2)(sin x − cos x) + C || Correct. By parts twice; the original integral appears again and is solved for.
+D: −eˣ cos x + C || By parts gives a combination of sin and cos.
+answer: C
+
+id: calc-integ-h-11
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Find ∫ tan x dx.
+A: −ln|cos x| + C || Correct. tan x = sin x/cos x; let u = cos x, du = −sin x dx.
+B: sec²x + C || That is the derivative of tan x.
+C: tan²x/2 + C || Its derivative is tan x sec²x.
+D: ln|cos x| + C || The substitution gives a minus sign.
+answer: A
+
+id: calc-integ-h-12
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Evaluate the improper integral of 1/x² from 1 to ∞.
+A: 1 || Correct. [−1/x] from 1 to b = 1 − 1/b → 1 as b → ∞.
+B: 1/2 || [−1/x] gives 0 − (−1) = 1.
+C: ∞ || 1/x² shrinks fast enough for the area to be finite.
+D: 0 || The area is positive.
+answer: A
+
+id: calc-integ-h-13
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: Evaluate the definite integral of sin x cos x from 0 to π/2.
+A: 0 || The integrand is positive on (0, π/2).
+B: 1/2 || Correct. Let u = sin x: ∫u du from 0 to 1 = 1/2.
+C: 1 || ∫u du from 0 to 1 is 1/2.
+D: π/4 || Substitution u = sin x gives 1/2.
+answer: B
+
+id: calc-integ-h-14
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 2
+question: Find ∫ 1/√(1 − x²) dx.
+A: arctan x + C || The derivative of arctan x is 1/(1 + x²).
+B: ln|1 − x²| + C || Logarithms come from u′/u, not from square roots.
+C: arcsin x + C || Correct. The derivative of arcsin x is 1/√(1 − x²).
+D: √(1 − x²) + C || Its derivative is −x/√(1 − x²).
+answer: C
+
+id: calc-integ-h-15
+subject: calculus
+topic: calc-integ
+difficulty: hard
+quiz: 1
+question: The region under y = √x from x = 0 to 4 is rotated about the x-axis. What is the volume?
+A: 16π/3 || (√x)² = x, so integrate x, not √x.
+B: 4π || The disk method gives π · 8.
+C: 8π || Correct. V = π∫(√x)² dx from 0 to 4 = π∫x dx = π · 16/2 = 8π.
+D: 16π || ∫x dx from 0 to 4 is 8, not 16.
+answer: C
+
+id: dm-logic-e-03
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: Which of these is a proposition?
+A: "Close the door." || A command is neither true nor false.
+B: "x + 1 = 5" || Its truth depends on x, so it is not a proposition until x is given.
+C: "2 + 3 = 7" || Correct. It is a statement that is either true or false (here false), so it is a proposition.
+D: "Is it raining?" || A question is neither true nor false.
+answer: C
+
+id: dm-logic-e-04
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: When is p ∧ q true?
+A: When p and q have different truth values || That describes exclusive or.
+B: When both are false || Then p ∧ q is false.
+C: Only when p and q are both true || Correct. "And" needs both parts to be true.
+D: When at least one of p, q is true || That describes p ∨ q.
+answer: C
+
+id: dm-logic-e-05
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: When is p ∨ q false?
+A: Never || It is false when both parts are false.
+B: Only when p and q are both false || Correct. "Or" is true as soon as one part is true.
+C: When both are true || Inclusive "or" is true in this case.
+D: When exactly one of them is true || Then p ∨ q is true.
+answer: B
+
+id: dm-logic-e-06
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: What is the truth value of "3 > 5 or 2 < 4"?
+A: True || Correct. 2 < 4 is true, and an "or" needs only one true part.
+B: It depends on the reader || A proposition has one fixed truth value.
+C: False || Only the first part (3 > 5) is false.
+D: It cannot be decided || Both parts have definite truth values.
+answer: A
+
+id: dm-logic-e-07
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: What is the negation of "It is raining"?
+A: "It is not raining" || Correct. The negation flips the truth value.
+B: "It was raining" || Changing the tense is not negation.
+C: "It is raining heavily" || That adds detail but keeps the same claim.
+D: "It is sunny" || Not raining does not have to mean sunny.
+answer: A
+
+id: dm-logic-e-08
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: What is the converse of p → q?
+A: ¬p → ¬q || That is the inverse.
+B: ¬(p → q) || That is the negation.
+C: ¬q → ¬p || That is the contrapositive.
+D: q → p || Correct. The converse swaps the hypothesis and the conclusion.
+answer: D
+
+id: dm-logic-e-09
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: When is p ↔ q true?
+A: Always || It is false when p and q differ.
+B: When exactly one of them is true || Then p ↔ q is false.
+C: When p and q have the same truth value || Correct. The biconditional means "p if and only if q".
+D: Only when both are true || It is also true when both are false.
+answer: C
+
+id: dm-logic-e-10
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: How many rows does a truth table with 3 variables have?
+A: 3 || One row per combination, not per variable.
+B: 6 || The count is 2³, not 2 × 3.
+C: 8 || Correct. Each variable is T or F, so there are 2³ = 8 combinations.
+D: 9 || Each variable has 2 values, not 3.
+answer: C
+
+id: dm-logic-e-11
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: ¬¬p is logically equivalent to:
+A: p ∧ ¬p || That is always false.
+B: ¬p || Two negations return to the original.
+C: p ∨ ¬p || That is always true.
+D: p || Correct. Double negation cancels out.
+answer: D
+
+id: dm-logic-e-12
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: If p is false, what is the truth value of p → q?
+A: It cannot be decided || The truth table gives T in both rows where p is false.
+B: The same as q || That is the case when p is true.
+C: False, whatever q is || p → q is false only when p is true and q is false.
+D: True, whatever q is || Correct. An implication with a false hypothesis is vacuously true.
+answer: D
+
+id: dm-logic-e-13
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: What does the symbol ∀ mean?
+A: "Implies" || Implication is written →.
+B: "There exists" || That is ∃, the existential quantifier.
+C: "Not" || Negation is written ¬.
+D: "For all" (for every) || Correct. ∀ is the universal quantifier.
+answer: D
+
+id: dm-logic-e-14
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 2
+question: What is the negation of ∃x P(x)?
+A: ¬∀x P(x) || That is equivalent to ∃x ¬P(x).
+B: ∃x ¬P(x) || That says some x lacks P, which is weaker.
+C: ∀x ¬P(x) || Correct. "No x has P" means "every x does not have P".
+D: ∀x P(x) || That is not a negation.
+answer: C
+
+id: dm-logic-e-15
+subject: discrete
+topic: dm-logic
+difficulty: easy
+quiz: 1
+question: What is the inverse of p → q?
+A: q → p || That is the converse.
+B: ¬q → ¬p || That is the contrapositive.
+C: p ∧ ¬q || That is the negation of p → q.
+D: ¬p → ¬q || Correct. The inverse negates both parts without swapping them.
+answer: D
+
+id: dm-logic-m-03
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: Which is equivalent to ¬(p ∨ q)?
+A: p ∧ q || The negations are missing.
+B: ¬p ∧ ¬q || Correct. De Morgan's law: "not (p or q)" means "neither p nor q".
+C: ¬p ∨ q || De Morgan's law changes ∨ into ∧ and negates both parts.
+D: ¬p ∨ ¬q || That is equivalent to ¬(p ∧ q).
+answer: B
+
+id: dm-logic-m-04
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: Which is equivalent to p → q?
+A: p ∨ ¬q || That is equivalent to q → p.
+B: p ∧ ¬q || That is the negation of p → q.
+C: ¬p ∧ q || That is true in only one row.
+D: ¬p ∨ q || Correct. p → q is false only when p is true and q is false, exactly like ¬p ∨ q.
+answer: D
+
+id: dm-logic-m-05
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: Which of these is a contradiction (always false)?
+A: p ∧ ¬p || Correct. p and its negation can never both be true.
+B: p → p || That is always true.
+C: p ∧ q || It is true when both are true.
+D: p ∨ ¬p || That is always true (a tautology).
+answer: A
+
+id: dm-logic-m-06
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: From p → q and p, which rule lets us conclude q?
+A: Modus ponens || Correct. "If p then q; p; therefore q."
+B: Modus tollens || That uses ¬q to conclude ¬p.
+C: Disjunctive syllogism || That uses p ∨ q and ¬p.
+D: Addition || Addition goes from p to p ∨ q.
+answer: A
+
+id: dm-logic-m-07
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: From p → q and ¬q, what can we validly conclude?
+A: p || If p were true, q would be true, which contradicts ¬q.
+B: Nothing || Modus tollens is a valid rule.
+C: q || We were told q is false.
+D: ¬p || Correct. This is modus tollens.
+answer: D
+
+id: dm-logic-m-08
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: What is the negation of "If it rains, I stay home"?
+A: "If it does not rain, I do not stay home." || That is the inverse, not the negation.
+B: "It does not rain or I stay home." || That is equivalent to the original statement.
+C: "If I stay home, it rains." || That is the converse.
+D: "It rains and I do not stay home." || Correct. ¬(p → q) ≡ p ∧ ¬q.
+answer: D
+
+id: dm-logic-m-09
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: What is the negation of ∀x (P(x) → Q(x))?
+A: ∀x (P(x) → ¬Q(x)) || The quantifier must change to ∃.
+B: ∃x (P(x) → ¬Q(x)) || The negation of an implication is not another implication.
+C: ∃x (P(x) ∧ ¬Q(x)) || Correct. Negate the quantifier, then ¬(P → Q) ≡ P ∧ ¬Q.
+D: ∀x (¬P(x) → ¬Q(x)) || That is the inverse, inside ∀.
+answer: C
+
+id: dm-logic-m-10
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: A proof by contradiction of a statement S begins by:
+A: Assuming S is true || Assuming what you want to prove is circular.
+B: Proving the converse of S || The converse is a different statement.
+C: Assuming ¬S is true || Correct. You show that ¬S leads to something impossible.
+D: Checking S for small cases || That is not a proof.
+answer: C
+
+id: dm-logic-m-11
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: Which is equivalent to p → (q ∧ r)?
+A: (p ∧ q) → r || That is a different statement.
+B: (p → q) ∨ (p → r) || That only needs one of the two.
+C: (p → q) ∧ (p → r) || Correct. If p gives both q and r, then p gives q and p gives r.
+D: p → q || The part about r is lost.
+answer: C
+
+id: dm-logic-m-12
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: Over the integers, which statement is true?
+A: ∀x (x² > x) || It fails for x = 0 and x = 1.
+B: ∃x (x² = 2) || √2 is not an integer.
+C: ∃x (x² < 0) || No integer has a negative square.
+D: ∀x (x² ≥ 0) || Correct. Every square of an integer is non-negative.
+answer: D
+
+id: dm-logic-m-13
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: To prove P(n) for all n ≥ 1 by induction, the base case shows:
+A: P(0) is true || The statement starts at n = 1 here.
+B: P(n) for all n || That is the conclusion, not the base case.
+C: P(1) is true || Correct. The base case is the first value, n = 1.
+D: P(k) → P(k + 1) || That is the inductive step.
+answer: C
+
+id: dm-logic-m-14
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 2
+question: In the truth table of (p → q) ∧ (q → p), how many of the 4 rows are true?
+A: 4 || It is not a tautology.
+B: 1 || It is also true when both are false.
+C: 2 || Correct. This is p ↔ q, true when p and q are both true or both false.
+D: 3 || It is false in the two rows where p and q differ.
+answer: C
+
+id: dm-logic-m-15
+subject: discrete
+topic: dm-logic
+difficulty: medium
+quiz: 1
+question: From p ∨ q and ¬p, what can we conclude?
+A: ¬q || q must be true.
+B: p || We were told p is false.
+C: q || Correct. This is disjunctive syllogism: one of them is true, and it is not p.
+D: Nothing || Disjunctive syllogism is a valid rule.
+answer: C
+
+id: dm-logic-h-03
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: Which assignment shows (p → q) → r is NOT equivalent to p → (q → r)?
+A: p true, q true, r false || Left: T → F = F. Right: T → (T → F) = F. Same.
+B: p false, q false, r false || Correct. Left: (T) → F = F. Right: F → (anything) = T. They differ.
+C: p true, q true, r true || Both sides are true.
+D: p false, q true, r true || Both sides are true.
+answer: B
+
+id: dm-logic-h-04
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: What is the negation of ∀ε > 0 ∃δ > 0 (P(ε, δ))?
+A: ∃ε > 0 ∃δ > 0 ¬P(ε, δ) || ∃δ must become ∀δ.
+B: ∀ε > 0 ∃δ > 0 ¬P(ε, δ) || The quantifiers must flip too.
+C: ∀ε ≤ 0 ∃δ ≤ 0 P(ε, δ) || Negation flips quantifiers, not the ranges.
+D: ∃ε > 0 ∀δ > 0 ¬P(ε, δ) || Correct. Each quantifier flips, and the inside is negated.
+answer: D
+
+id: dm-logic-h-05
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: In strong induction, the inductive step assumes:
+A: P(1), P(2), …, P(k) are all true, and proves P(k + 1) || Correct. Strong induction may use all earlier cases.
+B: P(k + 1), and proves P(k) || The direction is from smaller to larger.
+C: P(n) for all n || That is what we want to prove.
+D: Only P(k), and proves P(k + 1) || That is ordinary induction.
+answer: A
+
+id: dm-logic-h-06
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: You prove 2ⁿ > n² for all n ≥ 5 by induction. What is the base case check?
+A: 2¹ = 2 > 1 || The claim starts at n = 5 (it fails for n = 2, 3, 4).
+B: 2⁵ = 32 > 25 = 5² || Correct. The base case is the first value, n = 5.
+C: 2⁴ = 16 > 16 || 16 > 16 is false; n = 4 is not included.
+D: 2⁰ = 1 > 0 || The statement starts at n = 5.
+answer: B
+
+id: dm-logic-h-07
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: Which argument form is INVALID?
+A: p → q, q → r, therefore p → r || That is hypothetical syllogism (valid).
+B: p → q, q, therefore p || Correct. This is the fallacy of affirming the consequent.
+C: p → q, p, therefore q || That is modus ponens (valid).
+D: p → q, ¬q, therefore ¬p || That is modus tollens (valid).
+answer: B
+
+id: dm-logic-h-08
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: Compare ∃x ∀y P(x, y) and ∀y ∃x P(x, y). Which is true in general?
+A: The first implies the second, but not the other way round || Correct. One x that works for every y is also an x for each y; the reverse can fail.
+B: They are always equivalent || Swapping ∃ and ∀ can change the meaning.
+C: Neither implies the other || The first always implies the second.
+D: The second implies the first || "Each y has some x" does not give one x for all y.
+answer: A
+
+id: dm-logic-h-09
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: How many different truth tables (Boolean functions) of two variables p, q are there?
+A: 16 || Correct. The table has 4 rows, and each row can be T or F: 2⁴ = 16.
+B: 2 || Each of the 4 rows can be chosen independently.
+C: 8 || That would be 2³.
+D: 4 || 4 is the number of rows, not of tables.
+answer: A
+
+id: dm-logic-h-10
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: Simplify ¬(p → q) ∨ (p ∧ q).
+A: T (always true) || It is false whenever p is false.
+B: p || Correct. ¬(p → q) ≡ p ∧ ¬q, and (p ∧ ¬q) ∨ (p ∧ q) ≡ p.
+C: p ∧ q || The p ∧ ¬q part also contributes.
+D: q || The q parts cancel out.
+answer: B
+
+id: dm-logic-h-11
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: The classic proof that √2 is irrational uses:
+A: Proof by exhaustion || There are infinitely many fractions to check.
+B: Mathematical induction || There is no natural-number pattern to induct on.
+C: Proof by contradiction || Correct. Assume √2 = a/b in lowest terms and reach a contradiction.
+D: A direct proof || The proof starts by assuming the opposite.
+answer: C
+
+id: dm-logic-h-12
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: What is the easiest way to prove "if n² is even, then n is even"?
+A: By proving the converse || The converse is a different statement.
+B: Directly: from n² = 2k, take square roots || √(2k) is not obviously an integer.
+C: By checking n = 2, 4, 6 || Examples are not a proof.
+D: By contrapositive: show that if n is odd, then n² is odd || Correct. (2k + 1)² = 2(2k² + 2k) + 1 is odd.
+answer: D
+
+id: dm-logic-h-13
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: "All CPE students take C. Huffle is a CPE student. So Huffle takes C." This argument is:
+A: Invalid: it uses a quantifier || Quantified arguments can be valid.
+B: Invalid: it affirms the consequent || It affirms the hypothesis, which is valid.
+C: Valid, by universal instantiation and modus ponens || Correct. Apply the rule to Huffle, then use modus ponens.
+D: Valid only if C is easy || Validity depends only on the form.
+answer: C
+
+id: dm-logic-h-14
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 2
+question: The domain is {1, 2, 3}. Which statement is true?
+A: ∃y ∀x (x + y = 4) || One y cannot work for all three x.
+B: ∃x ∀y (x + y = 4) || One x cannot work with every y.
+C: ∀x ∃y (x + y = 4) || Correct. x = 1, 2, 3 can use y = 3, 2, 1.
+D: ∀x ∀y (x + y = 4) || 1 + 1 = 2, not 4.
+answer: C
+
+id: dm-logic-h-15
+subject: discrete
+topic: dm-logic
+difficulty: hard
+quiz: 1
+question: Proving 1 + 3 + 5 + … + (2n − 1) = n² by induction: what does the inductive step show?
+A: 1 = 1² || That is the base case.
+B: k² + (2k + 1) = (k + 1)² || Correct. Add the next odd number 2(k + 1) − 1 = 2k + 1 to the sum k².
+C: k² = (k + 1)² || The next term must be added.
+D: k² + (2k − 1) = (k + 1)² || The next term is 2k + 1, not 2k − 1.
+answer: B
+
+id: dm-sets-e-03
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: A = {1, 2, 3} and B = {3, 4}. What is A ∪ B?
+A: {1, 2} || That is A − B.
+B: {1, 2, 3, 3, 4} || A set does not list an element twice.
+C: {3} || That is A ∩ B.
+D: {1, 2, 3, 4} || Correct. The union has every element of either set, listed once.
+answer: D
+
+id: dm-sets-e-04
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: A = {1, 2, 3, 4} and B = {2, 4}. What is A − B?
+A: {2, 4} || That is A ∩ B.
+B: ∅ || 1 and 3 are not in B.
+C: {1, 3} || Correct. Remove from A the elements that are in B.
+D: {1, 2, 3, 4} || Some elements must be removed.
+answer: C
+
+id: dm-sets-e-05
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: What is |∅| (the number of elements of the empty set)?
+A: ∞ || The empty set is finite.
+B: 1 || {∅} has one element; ∅ has none.
+C: 0 || Correct. The empty set has no elements.
+D: It is undefined || Its cardinality is 0.
+answer: C
+
+id: dm-sets-e-06
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: Which statement is true for every set A?
+A: A ∈ A || A set is not normally an element of itself.
+B: ∅ ⊆ A || Correct. The empty set is a subset of every set.
+C: A ⊆ ∅ || This holds only when A is empty.
+D: ∅ ∈ A || ∅ is an element only of sets that contain it.
+answer: B
+
+id: dm-sets-e-07
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: U = {1, 2, 3, 4, 5} and A = {1, 2}. What is the complement of A?
+A: {1, 2} || That is A itself.
+B: {1, 2, 3, 4, 5} || That is U.
+C: ∅ || Some elements of U are outside A.
+D: {3, 4, 5} || Correct. The complement has the elements of U that are not in A.
+answer: D
+
+id: dm-sets-e-08
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: For the set S = {1, {2}, 3}, which statement is true?
+A: {2} ∈ S || Correct. {2} is one of the three elements of S.
+B: |S| = 4 || S has three elements: 1, {2} and 3.
+C: {1, 2} ⊆ S || 2 is not an element of S.
+D: 2 ∈ S || 2 is inside {2}, but 2 itself is not an element of S.
+answer: A
+
+id: dm-sets-e-09
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: How many elements does {a, b, a, c} have?
+A: 2 || There are three different elements.
+B: 3 || Correct. Repeated elements count once: a, b and c.
+C: 4 || The repeated a does not count twice.
+D: 1 || There are three different elements.
+answer: B
+
+id: dm-sets-e-10
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: f: {1, 2, 3} → ℝ is given by f(x) = x². What is the range of f?
+A: ℝ || The codomain is ℝ, but only three values are actually reached.
+B: {1, 4, 9} || Correct. The range is the set of outputs: 1², 2², 3².
+C: {2, 4, 6} || That would be 2x, not x².
+D: {1, 2, 3} || That is the domain.
+answer: B
+
+id: dm-sets-e-11
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: A relation from A to B is:
+A: The set A ∪ B || A relation is made of pairs.
+B: A function from A to B || Every function is a relation, but not every relation is a function.
+C: A subset of A × B || Correct. A relation is a set of ordered pairs (a, b).
+D: An element of A × B || A single pair is not the whole relation.
+answer: C
+
+id: dm-sets-e-12
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: What is the domain of f(x) = 1/(x − 3) as a real function?
+A: Only x = 3 || That is the one value that is NOT allowed.
+B: All real numbers except 3 || Correct. At x = 3 the denominator is 0.
+C: All real numbers || 1/0 is undefined.
+D: x > 3 only || Values below 3 are allowed too.
+answer: B
+
+id: dm-sets-e-13
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: Which is a proper subset of {1, 2, 3}?
+A: {{1}} || {1} is not an element of {1, 2, 3}.
+B: {1, 2, 3} || A proper subset must be different from the set.
+C: {1, 4} || 4 is not an element of {1, 2, 3}.
+D: {1, 2} || Correct. Every element is in {1, 2, 3}, and the sets are not equal.
+answer: D
+
+id: dm-sets-e-14
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 2
+question: A function f is one-to-one (injective) when:
+A: Different inputs always give different outputs || Correct. If f(a) = f(b), then a = b.
+B: Every input has an output || That is required of every function.
+C: It has an inverse in both directions || That needs both one-to-one and onto.
+D: Every element of the codomain is an output || That is onto (surjective).
+answer: A
+
+id: dm-sets-e-15
+subject: discrete
+topic: dm-sets
+difficulty: easy
+quiz: 1
+question: What is the power set of {1}?
+A: {∅, {1}} || Correct. The subsets of {1} are ∅ and {1}.
+B: {∅} || {1} is also a subset of itself.
+C: {1} || That is the set itself, not its set of subsets.
+D: {0, 1} || The power set contains sets, not numbers.
+answer: A
+
+id: dm-sets-m-03
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: |A| = 10, |B| = 7 and |A ∩ B| = 3. What is |A ∪ B|?
+A: 20 || The intersection is subtracted, not added.
+B: 14 || Correct. Inclusion–exclusion: 10 + 7 − 3 = 14.
+C: 17 || The 3 shared elements are counted twice.
+D: 4 || That is |A| − |B| + 1, not a union.
+answer: B
+
+id: dm-sets-m-04
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: Which is De Morgan's law for sets?
+A: (A ∪ B)ᶜ = A ∩ B || Both sets must be complemented.
+B: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ || Correct. "Not in A or B" means "not in A and not in B".
+C: (A ∪ B)ᶜ = Aᶜ ∪ Bᶜ || The ∪ must change to ∩.
+D: (A ∩ B)ᶜ = Aᶜ ∩ Bᶜ || The ∩ must change to ∪.
+answer: B
+
+id: dm-sets-m-05
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: R = {(1, 2), (2, 3), (1, 3)} on {1, 2, 3}. Which properties does R have?
+A: Symmetric and transitive || (1,2) is in R but (2,1) is not.
+B: Reflexive and transitive || (1,1), (2,2), (3,3) are missing.
+C: An equivalence relation || It is not reflexive or symmetric.
+D: Transitive, but not reflexive or symmetric || Correct. (1,2) and (2,3) give (1,3), which is in R. No (a, a) pairs, and (2,1) is missing.
+answer: D
+
+id: dm-sets-m-06
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: f: ℝ → ℝ with f(x) = x². Which is true?
+A: It is one-to-one but not onto || f(−2) = f(2) = 4.
+B: It is a bijection || It fails both conditions.
+C: It is onto but not one-to-one || No real x gives x² = −1.
+D: It is neither one-to-one nor onto || Correct. f(−1) = f(1), and negative numbers are never outputs.
+answer: D
+
+id: dm-sets-m-07
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: What is the inverse of f(x) = 3x − 2?
+A: f⁻¹(x) = (x + 2)/3 || Correct. Solve y = 3x − 2 for x: x = (y + 2)/3.
+B: f⁻¹(x) = (x − 2)/3 || To undo "− 2" you add 2.
+C: f⁻¹(x) = 3x + 2 || Undo the steps in reverse order: add 2, then divide by 3.
+D: f⁻¹(x) = 1/(3x − 2) || The inverse function is not the reciprocal.
+answer: A
+
+id: dm-sets-m-08
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: f(x) = x + 1 and g(x) = 2x. What is (f ∘ g)(3)?
+A: 8 || That is g(f(3)) = g(4) = 8.
+B: 7 || Correct. f ∘ g means apply g first: g(3) = 6, then f(6) = 7.
+C: 4 || That is only f(3).
+D: 6 || That is only g(3).
+answer: B
+
+id: dm-sets-m-09
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: How many different relations are there on a set with 3 elements?
+A: 27 || That would be 3³.
+B: 512 || Correct. A relation is any subset of A × A, which has 9 pairs: 2⁹ = 512.
+C: 9 || 9 is the number of pairs, not of relations.
+D: 64 || That would be 2⁶.
+answer: B
+
+id: dm-sets-m-10
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: A relation is an equivalence relation when it is:
+A: Symmetric and transitive only || Reflexive is also required.
+B: Reflexive, antisymmetric and transitive || That is a partial order.
+C: Reflexive, symmetric and transitive || Correct. All three properties are needed.
+D: One-to-one and onto || Those are properties of functions.
+answer: C
+
+id: dm-sets-m-11
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: How many functions are there from a 3-element set to a 4-element set?
+A: 64 || Correct. Each of the 3 inputs has 4 choices: 4³ = 64.
+B: 81 || That is 3⁴, functions from a 4-set to a 3-set.
+C: 12 || The choices multiply: 4 × 4 × 4.
+D: 24 || That counts only one-to-one functions.
+answer: A
+
+id: dm-sets-m-12
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: How many one-to-one functions are there from {1, 2, 3} to {a, b, c, d}?
+A: 24 || Correct. Outputs must be different: 4 × 3 × 2 = 24.
+B: 64 || That counts all functions.
+C: 12 || Three inputs need three factors: 4 × 3 × 2.
+D: 4 || The number of choices drops by one for each input.
+answer: A
+
+id: dm-sets-m-13
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: Congruence modulo 3 splits the integers into how many equivalence classes?
+A: 3 || Correct. The classes are the remainders 0, 1 and 2.
+B: 1 || Not every integer is congruent to every other.
+C: Infinitely many || Each integer is in one of only 3 classes.
+D: 2 || That is congruence modulo 2.
+answer: A
+
+id: dm-sets-m-14
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 2
+question: A = {1, 2, 3} and B = {2, 3, 4}. What is the symmetric difference A ⊕ B?
+A: {1, 4} || Correct. The elements in exactly one of the sets.
+B: {2, 3} || That is A ∩ B.
+C: {1} || That is only A − B.
+D: {1, 2, 3, 4} || That is A ∪ B.
+answer: A
+
+id: dm-sets-m-15
+subject: discrete
+topic: dm-sets
+difficulty: medium
+quiz: 1
+question: |A| = 5. How many elements does the power set P(A) have?
+A: 25 || That is 5², not 2⁵.
+B: 31 || 31 leaves out one subset (2⁵ − 1).
+C: 32 || Correct. A set with n elements has 2ⁿ subsets: 2⁵ = 32.
+D: 10 || That is 2 × 5.
+answer: C
+
+id: dm-sets-h-03
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: |A| = 12, |B| = 10, |C| = 8, |A∩B| = 4, |A∩C| = 3, |B∩C| = 2, |A∩B∩C| = 1. What is |A ∪ B ∪ C|?
+A: 30 || The pairwise overlaps must be subtracted.
+B: 21 || The triple intersection is added back at the end.
+C: 22 || Correct. 12 + 10 + 8 − 4 − 3 − 2 + 1 = 22.
+D: 23 || Recount: 30 − 9 + 1 = 22.
+answer: C
+
+id: dm-sets-h-04
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: How many reflexive relations are there on a set with 4 elements?
+A: 256 || That would be 2⁸.
+B: 65536 || That is all relations, 2¹⁶.
+C: 16 || 16 is the number of pairs in A × A.
+D: 4096 || Correct. The 4 pairs (a, a) must be included; each of the other 12 pairs is in or out: 2¹² = 4096.
+answer: D
+
+id: dm-sets-h-05
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: How many symmetric relations are there on a set with 3 elements?
+A: 27 || The count is a power of 2.
+B: 8 || That would only count the diagonal.
+C: 64 || Correct. Choose freely for the 3 diagonal pairs and the 3 unordered pairs {a, b}: 2⁶ = 64.
+D: 512 || That is all relations, 2⁹.
+answer: C
+
+id: dm-sets-h-06
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: A partial order is a relation that is:
+A: One-to-one and onto || Those are properties of functions.
+B: Reflexive, antisymmetric and transitive || Correct. For example ≤ on numbers, or "divides" on positive integers.
+C: Reflexive, symmetric and transitive || That is an equivalence relation.
+D: Irreflexive and symmetric || That does not describe an order.
+answer: B
+
+id: dm-sets-h-07
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: On {1, 2, 3, 6}, the relation "a divides b" is a partial order. Which pair is incomparable?
+A: 1 and 6 || 1 divides 6.
+B: 3 and 6 || 3 divides 6.
+C: 2 and 3 || Correct. Neither 2 divides 3 nor 3 divides 2.
+D: 2 and 6 || 2 divides 6.
+answer: C
+
+id: dm-sets-h-08
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: f: ℤ → ℤ is given by f(n) = 2n. Which is true?
+A: It is onto but not one-to-one || 3 has no integer n with 2n = 3.
+B: It is neither || Different inputs always give different outputs.
+C: It is one-to-one but not onto || Correct. 2a = 2b gives a = b, but odd numbers are never outputs.
+D: It is a bijection || It is not onto ℤ.
+answer: C
+
+id: dm-sets-h-09
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: If g: A → B and f: B → C, and f ∘ g is one-to-one, which must be true?
+A: g is onto || g can miss elements of B.
+B: f is onto || Nothing forces every element of C to be reached.
+C: f is one-to-one || f can map unused values of B together.
+D: g is one-to-one || Correct. If g(a₁) = g(a₂), then f(g(a₁)) = f(g(a₂)), so a₁ = a₂.
+answer: D
+
+id: dm-sets-h-10
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: How many different equivalence relations are there on a set with 3 elements?
+A: 8 || Not every subset of pairs is an equivalence relation.
+B: 6 || There are three 2+1 splits, plus two more partitions.
+C: 3 || The splits {abc} and {a}{b}{c} must also be counted.
+D: 5 || Correct. Equivalence relations match partitions: {a,b,c}, three ways to split 2+1, and three singletons: 1 + 3 + 1 = 5.
+answer: D
+
+id: dm-sets-h-11
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: The floor function ⌊x⌋: ℝ → ℤ is:
+A: One-to-one but not onto || Many reals share the same floor.
+B: Neither one-to-one nor onto || Every integer is reached.
+C: A bijection || It is not one-to-one.
+D: Onto but not one-to-one || Correct. Every integer n equals ⌊n⌋, but ⌊1.2⌋ = ⌊1.7⌋ = 1.
+answer: D
+
+id: dm-sets-h-12
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: What is the inverse of f(x) = (2x + 1)/(x − 3)?
+A: f⁻¹(x) = (3x − 1)/(x + 2) || Check the signs when collecting the x terms.
+B: f⁻¹(x) = (x − 3)/(2x + 1) || The reciprocal is not the inverse.
+C: f⁻¹(x) = (3x + 1)/(x − 2) || Correct. From y(x − 3) = 2x + 1: x(y − 2) = 3y + 1.
+D: f⁻¹(x) = (2x − 1)/(x + 3) || Changing signs does not invert a function.
+answer: C
+
+id: dm-sets-h-13
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: Which statement about ℕ = {0, 1, 2, …} and ℤ is true?
+A: No function from ℕ to ℤ is onto || 0, 1, −1, 2, −2, … reaches every integer.
+B: ℕ is uncountable || ℕ is the standard countable set.
+C: They have the same cardinality, because a bijection exists between them || Correct. List ℤ as 0, 1, −1, 2, −2, … to match each natural number.
+D: ℤ is bigger because it also has negative numbers || Infinite sets can match a proper superset.
+answer: C
+
+id: dm-sets-h-14
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 2
+question: For any set A, what is A × ∅?
+A: ∅ || Correct. There is no second element to pair with, so there are no pairs.
+B: It is undefined || The Cartesian product with ∅ is defined and empty.
+C: A || A × ∅ contains pairs, and there are none.
+D: {∅} || There is nothing in the product, not even one element.
+answer: A
+
+id: dm-sets-h-15
+subject: discrete
+topic: dm-sets
+difficulty: hard
+quiz: 1
+question: How many onto functions are there from a 4-element set to a 3-element set?
+A: 24 || That counts one-to-one maps the other way, 4!.
+B: 81 || That counts all functions.
+C: 36 || Correct. Inclusion–exclusion: 3⁴ − 3·2⁴ + 3·1⁴ = 81 − 48 + 3 = 36.
+D: 33 || 81 − 48 = 33, but the + 3 term is missing.
+answer: C
+
+id: dm-count-e-03
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: What is 5! ?
+A: 120 || Correct. 5 × 4 × 3 × 2 × 1 = 120.
+B: 15 || That is 5 + 4 + 3 + 2 + 1.
+C: 25 || That is 5².
+D: 60 || 60 is 5!/2.
+answer: A
+
+id: dm-count-e-04
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: A club of 5 people chooses a president and a secretary (different people). How many ways?
+A: 10 || C(5,2) = 10 ignores which person gets which job.
+B: 9 || The choices multiply, not add.
+C: 20 || Correct. Order matters: 5 × 4 = 20.
+D: 25 || One person cannot hold both posts.
+answer: C
+
+id: dm-count-e-05
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: How many ways can you choose 2 people from 5 (order does not matter)?
+A: 5 || There are 10 different pairs.
+B: 20 || That counts ordered pairs.
+C: 25 || That allows repeats and order.
+D: 10 || Correct. C(5,2) = 5 × 4 / 2 = 10.
+answer: D
+
+id: dm-count-e-06
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: How many 3-digit PINs (digits 0–9, repeats allowed) are there?
+A: 30 || The choices multiply, not add.
+B: 999 || PINs from 000 to 999 make 1000.
+C: 1000 || Correct. 10 × 10 × 10 = 1000.
+D: 720 || That is 10 × 9 × 8, with no repeats.
+answer: C
+
+id: dm-count-e-07
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: A licence plate has 2 letters (A–Z) followed by 3 digits. How many plates are possible?
+A: 2,600 || Each of the five positions multiplies.
+B: 26,000 || There are two letter positions: 26².
+C: 67,600 || There are three digit positions: 10³ = 1000.
+D: 676,000 || Correct. 26 × 26 × 10 × 10 × 10 = 676,000.
+answer: D
+
+id: dm-count-e-08
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: In how many ways can 4 different books be arranged on a shelf?
+A: 10 || 4! = 4 × 3 × 2 × 1.
+B: 24 || Correct. 4! = 24.
+C: 16 || That is 4².
+D: 4 || Each order is a different arrangement.
+answer: B
+
+id: dm-count-e-09
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: You roll one die and flip one coin. How many outcomes are there?
+A: 8 || The choices multiply, not add.
+B: 36 || That is two dice.
+C: 12 || Correct. Product rule: 6 × 2 = 12.
+D: 6 || The coin doubles the outcomes.
+answer: C
+
+id: dm-count-e-10
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: What is C(10, 0)?
+A: 0 || Choosing nothing is one way, not zero.
+B: 1 || Correct. There is exactly one way to choose nothing.
+C: It is undefined || C(n, 0) = 1 for every n ≥ 0.
+D: 10 || That is C(10, 1).
+answer: B
+
+id: dm-count-e-11
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: What is 0! ?
+A: It is undefined || 0! is defined.
+B: ∞ || 0! = 1.
+C: 0 || 0! is defined as 1.
+D: 1 || Correct. By definition 0! = 1; there is one way to arrange nothing.
+answer: D
+
+id: dm-count-e-12
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: How many bit strings of length 5 are there?
+A: 10 || That is 2 × 5.
+B: 25 || That is 5².
+C: 32 || Correct. Each position is 0 or 1: 2⁵ = 32.
+D: 31 || All 2⁵ strings count, including 00000.
+answer: C
+
+id: dm-count-e-13
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: You have 3 shirts, 4 pairs of trousers and 2 pairs of shoes. How many outfits?
+A: 12 || The shoes double the count.
+B: 14 || 3 × 4 + 2 is not how independent choices combine.
+C: 9 || The choices multiply, not add.
+D: 24 || Correct. Product rule: 3 × 4 × 2 = 24.
+answer: D
+
+id: dm-count-e-14
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 2
+question: What is C(8, 7)?
+A: 56 || That is C(8, 3) or C(8, 5).
+B: 40320 || That is 8!.
+C: 1 || That is C(8, 8).
+D: 8 || Correct. C(8, 7) = C(8, 1) = 8.
+answer: D
+
+id: dm-count-e-15
+subject: discrete
+topic: dm-count
+difficulty: easy
+quiz: 1
+question: You can pick one book from 5 maths books or 3 physics books. How many choices?
+A: 5 || The physics books are also allowed.
+B: 8 || Correct. Sum rule: the choices do not overlap, so 5 + 3 = 8.
+C: 15 || That counts picking one of each.
+D: 2 || There are 8 different books.
+answer: B
+
+id: dm-count-m-03
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: How many distinct arrangements of the letters of "BANANA" are there?
+A: 120 || Only the 3 A's were divided out; the 2 N's too.
+B: 60 || Correct. 6! / (3! · 2!) = 720 / 12 = 60 (three A's, two N's).
+C: 720 || The repeated letters make many arrangements identical.
+D: 360 || Only the 2 N's were divided out; the 3 A's too.
+answer: B
+
+id: dm-count-m-04
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: A committee has 2 men chosen from 5 and 2 women chosen from 4. How many committees?
+A: 16 || The choices multiply: 10 × 6.
+B: 120 || Order inside each group does not matter.
+C: 126 || That is C(9,4), ignoring the 2 + 2 rule.
+D: 60 || Correct. C(5,2) × C(4,2) = 10 × 6 = 60.
+answer: D
+
+id: dm-count-m-05
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: In how many ways can 5 people sit around a round table (rotations count as the same)?
+A: 120 || 5! counts each seating 5 times (once per rotation).
+B: 60 || Fix one person; the other 4 can be ordered in 4! ways.
+C: 24 || Correct. Circular arrangements: (5 − 1)! = 24.
+D: 25 || That is 5².
+answer: C
+
+id: dm-count-m-06
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: What is the coefficient of x² in (1 + x)⁵?
+A: 5 || That is the coefficient of x.
+B: 10 || Correct. By the binomial theorem it is C(5,2) = 10.
+C: 25 || The coefficient is C(5,2).
+D: 20 || C(5,2) = 10.
+answer: B
+
+id: dm-count-m-07
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: How many non-negative integer solutions does x₁ + x₂ + x₃ = 5 have?
+A: 125 || That is 5³.
+B: 15 || That is C(6,2); there are 5 stars and 2 bars, 7 positions.
+C: 10 || That is C(5,2).
+D: 21 || Correct. Stars and bars: C(5 + 2, 2) = C(7,2) = 21.
+answer: D
+
+id: dm-count-m-08
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: How many 4-letter strings (A–Z) have no repeated letters?
+A: 358,800 || Correct. 26 × 25 × 24 × 23 = 358,800.
+B: 456,976 || That is 26⁴, which allows repeats.
+C: 14,950 || That is C(26,4), which ignores order.
+D: 104 || That is 26 × 4.
+answer: A
+
+id: dm-count-m-09
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: How many cards must you draw from a standard 52-card deck to be sure of two cards of the same suit?
+A: 13 || 13 is the number of cards per suit.
+B: 4 || 4 cards can all be different suits.
+C: 5 || Correct. There are 4 suits; by the pigeonhole principle, 5 cards force a repeat.
+D: 2 || Two cards can be different suits.
+answer: C
+
+id: dm-count-m-10
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: How many integers from 1 to 100 are divisible by 3 or 5?
+A: 53 || The 6 multiples of 15 are counted twice and must be subtracted once.
+B: 33 || That counts only multiples of 3.
+C: 47 || Correct. 33 + 20 − 6 = 47 (6 numbers are divisible by 15).
+D: 41 || 33 + 20 − 6 = 47.
+answer: C
+
+id: dm-count-m-11
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: A test has 10 questions and you must answer exactly 3. How many choices?
+A: 720 || That is 10 × 9 × 8, which counts order.
+B: 1000 || That is 10³.
+C: 120 || Correct. C(10, 3) = 120.
+D: 30 || That is 10 × 3.
+answer: C
+
+id: dm-count-m-12
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: A password has 3 characters, each a letter (A–Z) or a digit (0–9). How many passwords?
+A: 42,840 || That is 36 × 35 × 34, which forbids repeats.
+B: 46,656 || Correct. 36 choices per position: 36³ = 46,656.
+C: 17,576 || That is 26³, letters only.
+D: 108 || That is 36 × 3.
+answer: B
+
+id: dm-count-m-13
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: What is C(20, 18)?
+A: 20 || That is C(20, 1).
+B: 18 || C(20,18) = C(20,2).
+C: 380 || That is 20 × 19, without dividing by 2.
+D: 190 || Correct. C(20, 18) = C(20, 2) = 20 × 19 / 2 = 190.
+answer: D
+
+id: dm-count-m-14
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 2
+question: 5 people stand in a line, and A and B must stand next to each other. How many orders?
+A: 120 || That ignores the condition.
+B: 24 || The pair can be AB or BA.
+C: 48 || Correct. Treat AB as one block: 4! orders, times 2 for AB or BA.
+D: 96 || The block and 3 others make 4 items: 4! × 2 = 48.
+answer: C
+
+id: dm-count-m-15
+subject: discrete
+topic: dm-count
+difficulty: medium
+quiz: 1
+question: How many shortest grid paths go from (0, 0) to (3, 2) using steps right (R) and up (U)?
+A: 10 || Correct. Choose where the 2 U's go among 5 steps: C(5, 2) = 10.
+B: 32 || That is 2⁵ and allows wrong numbers of R and U.
+C: 6 || That is 3 × 2.
+D: 5 || 5 is the number of steps.
+answer: A
+
+id: dm-count-h-03
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: How many derangements (no item in its own place) of 4 items are there?
+A: 11 || D₄ = 24 − 24 + 12 − 4 + 1 = 9.
+B: 24 || That counts all permutations.
+C: 8 || The formula gives 9.
+D: 9 || Correct. D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 9.
+answer: D
+
+id: dm-count-h-04
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: What is the coefficient of x³y² in (2x − y)⁵?
+A: 10 || The 2³ from (2x)³ is missing.
+B: −80 || (−1)² = +1, so the sign is positive.
+C: 40 || 2³ = 8, and 10 × 8 = 80.
+D: 80 || Correct. C(5,2) · 2³ · (−1)² = 10 · 8 · 1 = 80.
+answer: D
+
+id: dm-count-h-05
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: How many integers from 1 to 1000 are divisible by none of 2, 3 or 5?
+A: 734 || That is how many ARE divisible by 2, 3 or 5.
+B: 267 || Floors: ⌊1000/30⌋ = 33, ⌊1000/6⌋ = 166, ⌊1000/15⌋ = 66.
+C: 266 || Correct. 1000 − (500 + 333 + 200) + (166 + 100 + 66) − 33 = 266.
+D: 200 || Use inclusion–exclusion on all three sets.
+answer: C
+
+id: dm-count-h-06
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: How many solutions in positive integers does x₁ + x₂ + x₃ + x₄ = 10 have?
+A: 84 || Correct. Give each xᵢ 1 first, then share 6 among 4: C(6 + 3, 3) = C(9,3) = 84.
+B: 286 || That is C(13,3), which allows zeros.
+C: 210 || That is C(10,4).
+D: 120 || C(10,3) is not the right count.
+answer: A
+
+id: dm-count-h-07
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: How many distinct arrangements of "MISSISSIPPI" are there?
+A: 39,916,800 || That is 11!, which ignores repeated letters.
+B: 69,300 || The two P's must also be divided out.
+C: 34,650 || Correct. 11! / (4! · 4! · 2!) = 34,650 (four I's, four S's, two P's).
+D: 1,663,200 || Divide by 4! twice and by 2!.
+answer: C
+
+id: dm-count-h-08
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: 100 people are in a room. At least how many must share the same birth month?
+A: 12 || 12 is the number of months.
+B: 2 || That only uses 13 people.
+C: 9 || Correct. Generalised pigeonhole: ⌈100/12⌉ = 9.
+D: 8 || 12 × 8 = 96 < 100, so some month gets at least 9.
+answer: C
+
+id: dm-count-h-09
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: How many bit strings of length 8 start with 1 or end with 00?
+A: 192 || Strings that do both are counted twice.
+B: 96 || Use inclusion–exclusion: 128 + 64 − 32.
+C: 160 || Correct. 2⁷ + 2⁶ − 2⁵ = 128 + 64 − 32 = 160.
+D: 128 || That counts only those starting with 1.
+answer: C
+
+id: dm-count-h-10
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: In how many ways can 6 identical sweets be shared among 3 children so each gets at least one?
+A: 28 || That is C(8,2), which allows a child to get none.
+B: 10 || Correct. Give each child one, then share 3 freely: C(3 + 2, 2) = 10.
+C: 729 || That treats the sweets as different (3⁶).
+D: 20 || That is C(6,3), which treats the sweets as different.
+answer: B
+
+id: dm-count-h-11
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: From 6 men and 5 women, how many 4-person committees include at least one woman?
+A: 300 || C(6,4) = 15, so 330 − 15 = 315.
+B: 315 || Correct. All committees minus all-male ones: C(11,4) − C(6,4) = 330 − 15 = 315.
+C: 330 || That includes the 15 all-male committees.
+D: 5 || There are many ways to choose the others.
+answer: B
+
+id: dm-count-h-12
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: What is C(6,0) + C(6,1) + … + C(6,6)?
+A: 64 || Correct. The sum of row n of Pascal's triangle is 2ⁿ = 2⁶.
+B: 720 || That is 6!.
+C: 36 || That is 6².
+D: 63 || C(6,0) = 1 is included too.
+answer: A
+
+id: dm-count-h-13
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: Which identity is Pascal's rule?
+A: C(n, k) = C(n − 1, k) · n || That is not an identity.
+B: C(n, k) = C(n, n − k) || That is the symmetry identity.
+C: C(n, k) = C(n − 1, k − 1) + C(n − 1, k) || Correct. Each entry of Pascal's triangle is the sum of the two above it.
+D: C(n, k) = n! / k! || The (n − k)! is missing.
+answer: C
+
+id: dm-count-h-14
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 2
+question: How many arrangements of "COMPUTER" keep the vowels (O, U, E) together?
+A: 720 || The vowels can also be ordered among themselves (3!).
+B: 4320 || Correct. Treat OUE as one block: 6! orders, times 3! orders inside the block.
+C: 2160 || 6! × 3! = 720 × 6 = 4320.
+D: 40,320 || That is 8!, which ignores the condition.
+answer: B
+
+id: dm-count-h-15
+subject: discrete
+topic: dm-count
+difficulty: hard
+quiz: 1
+question: aₙ counts bit strings of length n with no two consecutive 0s, where a₁ = 2 and a₂ = 3. What is a₄?
+A: 8 || Correct. aₙ = aₙ₋₁ + aₙ₋₂, so a₃ = 5 and a₄ = 8.
+B: 16 || That counts all strings of length 4.
+C: 7 || a₄ = a₃ + a₂ = 5 + 3 = 8.
+D: 5 || That is a₃.
+answer: A
+
+id: prog-basics-e-01
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: Which data type is the most appropriate for storing a single character such as 'A'?
+A: `string` || C has no built-in `string` type; strings are arrays of `char`.
+B: `int` || An `int` can hold a character code, but `char` is the type meant for single characters.
+C: `char` || Correct. A `char` holds one character (stored as a small integer code).
+D: `float` || `float` stores numbers with a fractional part.
+answer: C
+
+id: prog-basics-e-02
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: How many bytes does a `char` occupy in C?
+A: Exactly 1 byte || Correct. The C standard defines `sizeof(char)` as 1.
+B: 2 bytes || That is a common size for `short`, not `char`.
+C: It depends on the character stored || Every `char` has the same size.
+D: 4 bytes || That is a common size for `int`.
+answer: A
+
+id: prog-basics-e-03
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: Which of these is a valid variable name in C?
+A: `int` || `int` is a reserved keyword.
+B: `my-value` || `-` is the minus operator, not part of a name.
+C: `2nd_value` || A name cannot start with a digit.
+D: `total_sum` || Correct. Letters, digits and underscores are allowed, and it does not start with a digit.
+answer: D
+
+id: prog-basics-e-04
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: What is the value of `17 % 5` in C?
+A: 3.4 || `%` works on integers and gives the remainder.
+B: 85 || That is 17 × 5.
+C: 3 || 3 is the quotient (`17 / 5`), not the remainder.
+D: 2 || Correct. `%` gives the remainder: 17 = 3 × 5 + 2.
+answer: D
+
+id: prog-basics-e-05
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: What is the value of `7 / 2` when both operands are `int`?
+A: 1 || 1 is the remainder (`7 % 2`).
+B: 3.5 || 3.5 needs at least one floating-point operand, e.g. `7.0 / 2`.
+C: 3 || Correct. Integer division throws away the fractional part.
+D: 4 || C truncates toward zero; it does not round up.
+answer: C
+
+id: prog-basics-e-06
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: Which `printf` format specifier prints an `int` value?
+A: `%f` || `%f` is for `double` (and `float` passed to printf).
+B: `%c` || `%c` prints a single character.
+C: `%s` || `%s` prints a string.
+D: `%d` || Correct. `%d` (or `%i`) prints a signed decimal integer.
+answer: D
+
+id: prog-basics-e-07
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: What is the main difference between a `while` loop and a `do-while` loop?
+A: A `while` loop always runs at least once || `while` tests the condition first, so it can skip the body completely.
+B: A `do-while` loop cannot use `break` || `break` works in every loop.
+C: There is no difference || The position of the condition check is different.
+D: A `do-while` loop always runs its body at least once; a `while` loop may run zero times || Correct. `do-while` checks the condition after the body, `while` checks it before.
+answer: D
+
+id: prog-basics-e-08
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: What is the difference between `=` and `==` in C?
+A: `==` is only used with strings || Strings are compared with `strcmp`, not `==`.
+B: `=` assigns a value; `==` compares two values for equality || Correct. `x = 5` stores 5; `x == 5` asks whether x equals 5.
+C: They mean the same thing || Mixing them up is a common bug.
+D: `==` assigns and `=` compares || It is the other way round.
+answer: B
+
+id: prog-basics-e-09
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: What does this code print?
+code: int x = 5;
+code: x += 3;
+code: printf("%d", x);
+A: 5 || `+=` changes x.
+B: 53 || The values are added as numbers, not joined as text.
+C: 8 || Correct. `x += 3` means `x = x + 3`, so x becomes 8.
+D: 3 || `+=` adds to the old value.
+answer: C
+
+id: prog-basics-e-10
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: Which keyword makes a variable's value unchangeable after initialisation?
+A: `static` || `static` changes lifetime or visibility, not whether the value can change.
+B: `final` || `final` is Java, not C.
+C: `const` || Correct. For example `const double PI = 3.14159;`.
+D: `fixed` || `fixed` is not a C keyword.
+answer: C
+
+id: prog-basics-e-11
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: How many times does the body of `for (i = 0; i < 4; i++)` run?
+A: 5 times || The loop stops when i becomes 4.
+B: 3 times || i = 0 is also included.
+C: 4 times || Correct. i takes the values 0, 1, 2 and 3.
+D: Infinitely many times || i increases until i < 4 is false.
+answer: C
+
+id: prog-basics-e-12
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: What is the value of the expression `!0` in C?
+A: 1 || Correct. 0 means false; `!` turns false into true, which is 1.
+B: -1 || Logical NOT gives 0 or 1.
+C: It is an error || `!` is the logical NOT operator.
+D: 0 || `!` reverses the truth value.
+answer: A
+
+id: prog-basics-e-13
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: What does `break` do inside a `switch` statement?
+A: It jumps back to the start of the `switch` || `break` goes out of the `switch`.
+B: It stops the whole program || `break` only leaves the nearest `switch` or loop.
+C: It leaves the `switch`, so execution does not fall through to the next case || Correct. Without `break`, the following cases also run.
+D: It is required after `default`, or the code does not compile || A `break` after the last case is optional.
+answer: C
+
+id: prog-basics-e-14
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 2
+question: Which loop is usually the best choice when the number of repetitions is known in advance?
+A: `do-while` loop || `do-while` is for loops that must run at least once.
+B: `while` loop with no condition || A loop needs a condition to stop.
+C: `switch` statement || `switch` chooses between cases; it does not repeat.
+D: `for` loop || Correct. Its header holds the start, the condition and the update in one place.
+answer: D
+
+id: prog-basics-e-15
+subject: programming
+topic: prog-basics
+difficulty: easy
+quiz: 1
+question: What does this code print?
+code: printf("%d", 10 > 3 && 2 > 5);
+A: 1 || `&&` needs both sides to be true.
+B: 10 || Comparisons give 0 or 1, not the operands.
+C: 0 || Correct. `10 > 3` is true, but `2 > 5` is false, so `&&` gives false (0).
+D: It does not compile || Comparison results can be used with `&&` and printed with `%d`.
+answer: C
+
+id: prog-basics-m-01
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int i, sum = 0;
+code: for (i = 1; i <= 5; i++)
+code:     sum += i;
+code: printf("%d", sum);
+A: 5 || `sum += i` adds every i, not just the last.
+B: 15 || Correct. 1 + 2 + 3 + 4 + 5 = 15.
+C: 10 || i = 5 is included because the condition is `<=`.
+D: 6 || The loop runs 5 times, adding 1 to 5.
+answer: B
+
+id: prog-basics-m-02
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What is the value of `3 + 4 * 2` in C?
+A: 24 || Only one multiplication happens.
+B: 9 || 4 * 2 is 8, not 6.
+C: 14 || That would be `(3 + 4) * 2`.
+D: 11 || Correct. `*` has higher precedence than `+`: 3 + 8 = 11.
+answer: D
+
+id: prog-basics-m-03
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: printf("%.1f", (double)7 / 2);
+A: 4.0 || Floating-point division gives 3.5 exactly.
+B: 3 || `%.1f` always prints one decimal place.
+C: 3.5 || Correct. The cast makes 7 a `double`, so the division is done in floating point.
+D: 3.0 || The cast happens before the division, not after.
+answer: C
+
+id: prog-basics-m-04
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int n = 2;
+code: switch (n) {
+code: case 1: printf("A");
+code: case 2: printf("B");
+code: case 3: printf("C");
+code: default: printf("D");
+code: }
+A: B || Without `break`, the following cases also run.
+B: BCD || Correct. Execution starts at `case 2` and falls through all the later cases because there is no `break`.
+C: BD || `case 3` also runs before `default`.
+D: ABCD || Execution starts at the matching case, `case 2`.
+answer: B
+
+id: prog-basics-m-05
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: After `int a = 5, b = 2; float c = a / b;` what is the value of c?
+A: 2.5 rounded to 3 || There is no rounding; the fraction is discarded.
+B: 2.0 || Correct. `a / b` is integer division (2), which is then converted to 2.0.
+C: 2.5 || The division happens on `int`s before the result is stored in the `float`.
+D: 3.0 || Integer division truncates; it does not round.
+answer: B
+
+id: prog-basics-m-06
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int x = 3;
+code: if (x = 0)
+code:     printf("zero");
+code: else
+code:     printf("nonzero");
+A: zerononzero || Only one branch of `if-else` runs.
+B: nonzero || Correct. `x = 0` assigns 0 to x, and the value 0 is false, so the `else` runs.
+C: It does not compile || Assignment inside a condition is legal C (though usually a bug).
+D: zero || `=` is assignment, not comparison.
+answer: B
+
+id: prog-basics-m-07
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: How many times is "Hi" printed?
+code: int i = 10;
+code: while (i > 0) {
+code:     printf("Hi\n");
+code:     i -= 3;
+code: }
+A: 3 times || i = 1 is still greater than 0.
+B: Infinitely many times || i keeps decreasing until the condition is false.
+C: 4 times || Correct. i takes the values 10, 7, 4, 1, then −2 stops the loop.
+D: 10 times || i decreases by 3 each time, not by 1.
+answer: C
+
+id: prog-basics-m-08
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What is the final value of count?
+code: int i, j, count = 0;
+code: for (i = 0; i < 3; i++)
+code:     for (j = 0; j < 4; j++)
+code:         count++;
+A: 12 || Correct. The inner loop runs 4 times for each of the 3 outer iterations: 3 × 4.
+B: 3 || The inner loop runs 4 times each time.
+C: 7 || Nested loops multiply, they do not add.
+D: 4 || The inner loop restarts for every outer iteration.
+answer: A
+
+id: prog-basics-m-09
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What is the value of `10 % 3 * 2`?
+A: 2 || Correct. `%` and `*` have the same precedence and group left to right: (10 % 3) * 2 = 1 * 2.
+B: 0 || 10 % 3 is 1, not 0, so the result is 1 * 2 = 2.
+C: 4 || That is `10 % (3 * 2)`; C evaluates left to right here.
+D: 6 || 10 % 3 is 1, not 3.
+answer: A
+
+id: prog-basics-m-10
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What does `continue` do inside a loop?
+A: It skips the rest of the current iteration and goes on to the next one || Correct. In a `for` loop the update still runs.
+B: It ends the loop immediately || That is `break`.
+C: It restarts the loop from the first iteration || The loop variable is not reset.
+D: It does nothing; it is a comment || `continue` is a real statement.
+answer: A
+
+id: prog-basics-m-11
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int i;
+code: for (i = 0; i < 5; i++) {
+code:     if (i == 3)
+code:         break;
+code:     printf("%d ", i);
+code: }
+A: 0 1 2 || Correct. When i reaches 3, `break` leaves the loop before printing.
+B: 0 1 2 3 || `break` happens before the `printf` for i = 3.
+C: 0 1 2 4 || `break` ends the loop; it does not skip one value.
+D: 3 || The values before 3 are printed first.
+answer: A
+
+id: prog-basics-m-12
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: char c = 'A' + 2;
+code: printf("%c", c);
+A: C || Correct. Characters are stored as codes; 'A' + 2 is the code of 'C'.
+B: 67 || `%c` prints the character, not the number.
+C: A2 || The 2 is added to the code; nothing is joined as text.
+D: B || 'A' + 1 is 'B'; 'A' + 2 is 'C'.
+answer: A
+
+id: prog-basics-m-13
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: In the expression `5 + 2.5`, what happens to the `int` 5?
+A: 2.5 is converted to `int`, giving 7 || C promotes the `int`; it does not lose the fraction.
+B: The result is a `float` || Floating constants like 2.5 are `double`.
+C: It is a compile error || Mixing `int` and `double` is allowed.
+D: It is converted to `double`, and the result is a `double` (7.5) || Correct. In mixed arithmetic the smaller type is promoted to the larger one.
+answer: D
+
+id: prog-basics-m-14
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 2
+question: Which condition is correct for "x is between 1 and 10 inclusive"?
+A: `x > 1 && x < 10` || That leaves out 1 and 10.
+B: `x >= 1 && x <= 10` || Correct. Each comparison must be written separately and joined with `&&`.
+C: `x >= 1 || x <= 10` || With `||` almost every x passes.
+D: `1 <= x <= 10` || This is `(1 <= x) <= 10`, which is always true because 0 or 1 is ≤ 10.
+answer: B
+
+id: prog-basics-m-15
+subject: programming
+topic: prog-basics
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int n = 0;
+code: do {
+code:     printf("%d", n);
+code:     n++;
+code: } while (n < 0);
+A: 0 || Correct. The body runs once before the condition `n < 0` is checked.
+B: It loops forever || The condition is false after the first run.
+C: Nothing || A `do-while` body always runs at least once.
+D: 01 || After the first iteration, `1 < 0` is false.
+answer: A
+
+id: prog-basics-h-01
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: printf("%d", 5 > 3 > 1);
+A: 5 || A comparison gives 0 or 1.
+B: It does not compile || It compiles, but it does not mean "3 is between 1 and 5".
+C: 1 || C does not chain comparisons like maths does.
+D: 0 || Correct. It is evaluated as `(5 > 3) > 1`, which is `1 > 1`, which is false (0).
+answer: D
+
+id: prog-basics-h-02
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int a = 0, b = 5;
+code: if (a != 0 && b / a > 1)
+code:     printf("yes");
+code: else
+code:     printf("no");
+code: printf(" %d", b);
+A: no 5 || Correct. `a != 0` is false, so `&&` short-circuits and `b / a` is never evaluated.
+B: The program crashes with division by zero || Short-circuit evaluation skips `b / a`.
+C: no 0 || b is never changed.
+D: yes 5 || The first condition is false.
+answer: A
+
+id: prog-basics-h-03
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: How many `*` characters does this code print in total?
+code: int i, j;
+code: for (i = 1; i <= 3; i++) {
+code:     for (j = 1; j <= i; j++)
+code:         printf("*");
+code:     printf("\n");
+code: }
+A: 3 || Each row prints more than one star after the first.
+B: 6 || Correct. Row i prints i stars: 1 + 2 + 3 = 6.
+C: 4 || Rows 1, 2 and 3 print 1, 2 and 3 stars.
+D: 9 || The inner loop depends on i; it is not always 3.
+answer: B
+
+id: prog-basics-h-04
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int a = 5;
+code: int b = a++ + 2;
+code: printf("%d %d", a, b);
+A: 7 8 || a is increased only once.
+B: 6 8 || Post-increment gives the old value to the expression.
+C: 6 7 || Correct. `a++` uses the old value (5) in the expression, then increases a to 6.
+D: 5 7 || a is increased after its value is used.
+answer: C
+
+id: prog-basics-h-05
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: int i;
+code: for (i = 0; i < 10; i++);
+code: printf("%d", i);
+A: 10 || Correct. The `;` after the `for` is an empty loop body, so the loop just counts to 10 and `printf` runs once.
+B: 0 || The loop runs and increases i.
+C: 9 || The loop stops when i becomes 10.
+D: 0123456789 || The `printf` is not inside the loop because of the `;`.
+answer: A
+
+id: prog-basics-h-06
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What does this code print? (Note the indentation.)
+code: int x = 5, y = 10;
+code: if (x > 10)
+code:     if (y > 5)
+code:         printf("A");
+code: else
+code:     printf("B");
+A: B || Indentation does not matter to the compiler; `else` pairs with the inner `if`.
+B: AB || At most one of the two `printf` calls could run.
+C: A || x > 10 is false.
+D: Nothing || Correct. The `else` belongs to the nearest `if` (y > 5). The outer `if` is false, so neither `printf` runs.
+answer: D
+
+id: prog-basics-h-07
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: int x = 10;
+code: float y = 3;
+code: printf("%.2f", x / y);
+A: 3.34 || 10/3 = 3.333…, which `%.2f` shows as 3.33.
+B: 3.33 || Correct. y is a `float`, so x is converted and the division is done in floating point.
+C: 3.00 || Only `int / int` is integer division.
+D: 3 || `%.2f` prints two decimal places.
+answer: B
+
+id: prog-basics-h-08
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What is the final value of count?
+code: int i, j, count = 0;
+code: for (i = 0; i < 4; i++)
+code:     for (j = i; j < 4; j++)
+code:         count++;
+A: 4 || The inner loop runs more than once per outer iteration.
+B: 10 || Correct. The inner loop runs 4, 3, 2 and 1 times: 4 + 3 + 2 + 1 = 10.
+C: 6 || When i = 0, the inner loop runs 4 times.
+D: 16 || j starts at i, not at 0.
+answer: B
+
+id: prog-basics-h-09
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: char c = 65;
+code: printf("%c %d", c, c + 1);
+A: 65 66 || `%c` prints the character for code 65.
+B: A 66 || Correct. 65 is the ASCII code of 'A'. `c + 1` is an `int`, printed with `%d` as 66.
+C: A B || `%d` prints a number, not a character.
+D: It does not compile || A `char` can be initialised with an integer code.
+answer: B
+
+id: prog-basics-h-10
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What is the value of `2 + 3 * 4 % 5`?
+A: 0 || 3 * 4 % 5 is 2, and 2 + 2 = 4.
+B: 2 || The addition of 2 still happens at the end.
+C: 4 || Correct. `*` and `%` go first, left to right: 3 * 4 = 12, 12 % 5 = 2, then 2 + 2 = 4.
+D: 14 || The `% 5` is applied before the addition.
+answer: C
+
+id: prog-basics-h-11
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What is printed?
+code: int n = 20, count = 0;
+code: while (n > 1) {
+code:     n /= 2;
+code:     count++;
+code: }
+code: printf("%d", count);
+A: 10 || n is halved, not decreased by 1.
+B: 5 || The loop stops as soon as n is 1.
+C: 3 || 5 / 2 is 2 (not 2.5), and 2 > 1 runs once more.
+D: 4 || Correct. n goes 20 → 10 → 5 → 2 → 1 (integer division), so the loop runs 4 times.
+answer: D
+
+id: prog-basics-h-12
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: What happens when this code runs?
+code: int i = 0;
+code: while (i < 3)
+code:     printf("%d", i);
+code:     i++;
+A: It prints 012 || The indentation suggests `i++` is in the loop, but it is not.
+B: It prints 0 forever (an infinite loop) || Correct. Without braces only the `printf` is in the loop, so i is never increased.
+C: It does not compile || It compiles; the bug is in the logic.
+D: It prints 0 once || The loop keeps running because i stays 0.
+answer: B
+
+id: prog-basics-h-13
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What is the value of m?
+code: int a = 3, b = 7;
+code: int m = a > b ? a : (b > 5 ? b * 2 : b);
+A: 10 || b * 2 = 14.
+B: 7 || b > 5 is true, so the result is b * 2.
+C: 3 || The first condition (a > b) is false.
+D: 14 || Correct. a > b is false, so the second part runs: b > 5 is true, giving b * 2 = 14.
+answer: D
+
+id: prog-basics-h-14
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 2
+question: After `int i = 3.99;` what is the value of i?
+A: 3.99 || An `int` cannot hold a fraction.
+B: 3 || Correct. Converting a floating value to `int` truncates toward zero.
+C: 4 || C does not round when converting to `int`.
+D: It does not compile || The conversion is allowed (the compiler may warn).
+answer: B
+
+id: prog-basics-h-15
+subject: programming
+topic: prog-basics
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: int score = 85;
+code: switch (score / 10) {
+code: case 10:
+code: case 9: printf("A"); break;
+code: case 8: printf("B"); break;
+code: default: printf("C");
+code: }
+A: C || `case 8` matches, so `default` is not used.
+B: BC || `break` stops after "B".
+C: A || 85 / 10 is 8, not 9.
+D: B || Correct. 85 / 10 is 8 (integer division), so `case 8` runs and `break` stops there.
+answer: D
+
+id: prog-func-e-01
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: What is the purpose of a function's return value?
+A: To end the whole program || `return` in a normal function only ends that function.
+B: To send a result from the function back to the code that called it || Correct. For example, `y = square(4);` stores the returned 16 in y.
+C: To pass input values into the function || Inputs are passed as parameters.
+D: To print the result on the screen || Printing is done with `printf`, not `return`.
+answer: B
+
+id: prog-func-e-02
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: Which return type is used for a function that does not return a value?
+A: `void` || Correct. For example `void printLine(void)`.
+B: `int` || An `int` function must return an integer.
+C: `empty` || `empty` is not a C type.
+D: `null` || `null` is not a C type.
+answer: A
+
+id: prog-func-e-03
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: What is the purpose of a function prototype (declaration) such as `int add(int a, int b);`?
+A: It runs the function once at the start || A prototype does not run anything.
+B: It tells the compiler the function's name, return type and parameter types before the function is used || Correct. This lets `main` call a function that is defined later in the file.
+C: It is the same as the function's body || The body (definition) is written separately with `{ }`.
+D: It makes the function faster || It only gives the compiler information.
+answer: B
+
+id: prog-func-e-04
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: Which line correctly declares a function that takes two integers and returns an integer?
+A: `int add(int a, int b);` || Correct. Return type, name, then the parameter list with types.
+B: `int add(a, b int);` || Types are written before each parameter name.
+C: `function int add(int a, int b);` || C has no `function` keyword.
+D: `add(int a, b) int;` || The return type comes first, and every parameter needs a type.
+answer: A
+
+id: prog-func-e-05
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: Where can a local variable declared inside a function be used?
+A: Only inside that function (or block) where it is declared || Correct. That region is the variable's scope.
+B: Only in `main` || Any function can have its own local variables.
+C: Anywhere in the program || That describes a global variable.
+D: In every function with the same name || Functions cannot share local variables.
+answer: A
+
+id: prog-func-e-06
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: What is recursion?
+A: A function with no parameters || Recursion has nothing to do with the number of parameters.
+B: A function calling itself, directly or indirectly || Correct. Each call works on a smaller version of the problem.
+C: Calling two different functions in a row || That is ordinary sequential calling.
+D: A loop that runs forever || Recursion should stop at a base case.
+answer: B
+
+id: prog-func-e-07
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: In a recursive function, what is the base case?
+A: The condition under which the function stops calling itself and returns directly || Correct. For example `if (n == 0) return 1;` in a factorial.
+B: The first line of the function || The base case is a condition, wherever it is written.
+C: The recursive call itself || The recursive call is the opposite of the base case.
+D: The largest input the function can handle || It is the simplest case, not the largest.
+answer: A
+
+id: prog-func-e-08
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: What does this code print?
+code: int square(int n) {
+code:     return n * n;
+code: }
+code: /* in main: */
+code: printf("%d", square(4));
+A: 4 || The function returns n * n, not n.
+B: 8 || That is 4 + 4 or 4 * 2.
+C: 16 || Correct. square(4) returns 4 * 4 = 16.
+D: Nothing || `printf` prints the returned value.
+answer: C
+
+id: prog-func-e-09
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: How are arguments normally passed to a function in C?
+A: By value: the function receives a copy of each argument || Correct. Changing a parameter does not change the caller's variable.
+B: By reference: the function works on the caller's variable directly || C passes copies (pointers are needed to change the caller's variable).
+C: Only through global variables || Parameters are the normal way to pass data.
+D: They are not passed; functions read the keyboard || Functions receive values through parameters.
+answer: A
+
+id: prog-func-e-10
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: What happens when a recursive function has no proper base case?
+A: It keeps calling itself until the call stack runs out of memory and the program crashes (stack overflow) || Correct. Every call uses some stack memory.
+B: The compiler refuses to compile it || The compiler usually cannot detect this.
+C: It runs exactly once || Without a base case it never stops by itself.
+D: It returns 0 automatically || C does not stop recursion for you.
+answer: A
+
+id: prog-func-e-11
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: Where does a C program start running?
+A: At the first `#include` line || `#include` is handled by the preprocessor before compiling.
+B: In the function called `start` || The entry point is `main`.
+C: In the first function written in the file || The order in the file does not matter.
+D: In the `main` function || Correct. The operating system calls `main` first.
+answer: D
+
+id: prog-func-e-12
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: What is a global variable?
+A: A variable that is automatically shared between different programs || Globals belong to one program.
+B: Any variable declared with `int` || The type does not decide scope.
+C: A variable declared outside all functions, which every function after it in the file can use || Correct. It exists for the whole run of the program.
+D: A variable declared inside `main` || That is a local variable of `main`.
+answer: C
+
+id: prog-func-e-13
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: How many values can a C function return directly with one `return` statement?
+A: Two || `return a, b;` uses the comma operator and returns only b.
+B: None; functions cannot return values || Non-`void` functions return a value.
+C: As many as it has parameters || Parameters and return values are separate.
+D: One || Correct. A function returns a single value (it can be a struct, but still one value).
+answer: D
+
+id: prog-func-e-14
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 2
+question: In `int max(int a, int b)` called as `max(3, x)`, what are 3 and x called?
+A: Prototypes || A prototype is a declaration of the function.
+B: Arguments (actual parameters) || Correct. The values given in the call are arguments; a and b are the parameters.
+C: Parameters (formal parameters) || a and b in the definition are the parameters.
+D: Return values || The return value comes back from the function.
+answer: B
+
+id: prog-func-e-15
+subject: programming
+topic: prog-func
+difficulty: easy
+quiz: 1
+question: What does this program print?
+code: void hello(void) {
+code:     printf("Hi");
+code: }
+code: int main(void) {
+code:     hello();
+code:     hello();
+code:     return 0;
+code: }
+A: HiHi || Correct. `hello` is called twice, and each call prints "Hi".
+B: Nothing || Calling a function runs its body.
+C: Hi || The function is called two times.
+D: It does not compile || A `void` function can be called as a statement.
+answer: A
+
+id: prog-func-m-01
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: What does this program print?
+code: void change(int x) {
+code:     x = 100;
+code: }
+code: int main(void) {
+code:     int a = 5;
+code:     change(a);
+code:     printf("%d", a);
+code:     return 0;
+code: }
+A: 0 || a keeps its original value.
+B: 5 || Correct. `change` gets a copy of a; changing the copy does not change a.
+C: It does not compile || The code is valid.
+D: 100 || C passes arguments by value.
+answer: B
+
+id: prog-func-m-02
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int fact(int n) {
+code:     if (n == 0) return 1;
+code:     return n * fact(n - 1);
+code: }
+code: /* in main: */
+code: printf("%d", fact(4));
+A: 10 || That is 4 + 3 + 2 + 1.
+B: 0 || The base case returns 1, not 0.
+C: 24 || Correct. 4 × 3 × 2 × 1 × 1 = 24.
+D: 4 || The function multiplies down to the base case.
+answer: C
+
+id: prog-func-m-03
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int counter(void) {
+code:     static int c = 0;
+code:     c++;
+code:     return c;
+code: }
+code: /* in main: */
+code: counter();
+code: counter();
+code: printf("%d", counter());
+A: 0 || c is increased before it is returned.
+B: It does not compile || `static` local variables are valid C.
+C: 3 || Correct. A `static` local keeps its value between calls, so c is 1, 2, then 3.
+D: 1 || Without `static` the answer would be 1, but `static` keeps the value.
+answer: C
+
+id: prog-func-m-04
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does this program print?
+code: int x = 10;
+code: void show(void) {
+code:     int x = 3;
+code:     printf("%d ", x);
+code: }
+code: int main(void) {
+code:     show();
+code:     printf("%d", x);
+code:     return 0;
+code: }
+A: 3 3 || The local x exists only inside `show`.
+B: 10 3 || `show` prints first, using its local x.
+C: 3 10 || Correct. Inside `show`, the local x hides (shadows) the global x. `main` sees the global.
+D: 10 10 || Inside `show`, the local x is used.
+answer: C
+
+id: prog-func-m-05
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: What does sum(5) return?
+code: int sum(int n) {
+code:     if (n == 0) return 0;
+code:     return n + sum(n - 1);
+code: }
+A: 15 || Correct. 5 + 4 + 3 + 2 + 1 + 0 = 15.
+B: 120 || That would be multiplication (5!).
+C: 5 || Each call adds n to the result of the next call.
+D: 0 || 0 is only the base case.
+answer: A
+
+id: prog-func-m-06
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What is the lifetime of an ordinary (non-static) local variable?
+A: It is created when the function is called and destroyed when the function returns || Correct. Its value does not survive between calls.
+B: It is created when the program is compiled || Variables exist only while the program runs.
+C: It lives until the next variable is declared || Lifetime is tied to the function call.
+D: It lives for the whole program || That is true of globals and `static` locals.
+answer: A
+
+id: prog-func-m-07
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: `main` calls a function `area` that is defined below `main`. What should you do?
+A: Nothing; C searches the whole file automatically || Modern C requires a declaration before the call.
+B: Rename it to `main2` || The name does not matter.
+C: Write a prototype such as `double area(double r);` above `main` || Correct. The compiler then knows the function's types when it reaches the call.
+D: Put the call inside a comment || That would stop the call from running.
+answer: C
+
+id: prog-func-m-08
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int f(int n) {
+code:     if (n <= 1) return 1;
+code:     return f(n - 1) + f(n - 2);
+code: }
+code: /* in main: */
+code: printf("%d", f(4));
+A: 5 || Correct. f(0) = f(1) = 1, f(2) = 2, f(3) = 3, f(4) = f(3) + f(2) = 5.
+B: 8 || That is f(5).
+C: 4 || f(4) = f(3) + f(2) = 3 + 2.
+D: 3 || That is f(3).
+answer: A
+
+id: prog-func-m-09
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: A function declared to return `int` reaches its closing `}` without a `return` statement. What happens?
+A: The program stops immediately || Execution continues in the caller.
+B: The function is called again || C never repeats a call by itself.
+C: It returns 0 automatically || Only `main` has this special rule.
+D: The returned value is undefined (garbage), so using it is a bug || Correct. The compiler may only warn; always return a value.
+answer: D
+
+id: prog-func-m-10
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int add(int a, int b) {
+code:     return a + b;
+code: }
+code: /* in main: */
+code: printf("%d", add(add(1, 2), add(3, 4)));
+A: 3 || Both inner calls are used.
+B: 7 || The outer call adds both results.
+C: It does not compile || A function call can be an argument.
+D: 10 || Correct. The inner calls give 3 and 7, then add(3, 7) = 10.
+answer: D
+
+id: prog-func-m-11
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: Which statement about recursive calls is correct?
+A: A recursive function cannot have parameters || Most recursive functions do.
+B: All calls share one copy of the local variables || Only `static` locals are shared.
+C: Recursive calls run at the same time || They run one after another; each waits for the next to return.
+D: Each call has its own copy of the parameters and local variables on the call stack || Correct. That is why each level remembers its own n.
+answer: D
+
+id: prog-func-m-12
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does power(2, 5) return?
+code: int power(int b, int e) {
+code:     if (e == 0) return 1;
+code:     return b * power(b, e - 1);
+code: }
+A: 10 || That is 2 × 5.
+B: 32 || Correct. 2 × 2 × 2 × 2 × 2 × 1 = 32.
+C: 25 || That is 5².
+D: 64 || That is 2⁶; e goes down from 5 to 0.
+answer: B
+
+id: prog-func-m-13
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: What does the parameter list in `int getNumber(void)` mean?
+A: The function's argument can be of any type || `void` here means none.
+B: The function returns nothing || The return type here is `int`.
+C: The function takes any number of arguments || `(void)` means exactly zero.
+D: The function takes no arguments || Correct. `void` in the parameter list means "no parameters".
+answer: D
+
+id: prog-func-m-14
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: void countdown(int n) {
+code:     if (n == 0) return;
+code:     printf("%d ", n);
+code:     countdown(n - 1);
+code: }
+code: /* in main: */
+code: countdown(3);
+A: 3 2 1 0 || When n is 0 the function returns without printing.
+B: 3 2 1 || Correct. Each call prints n before calling itself with n − 1; the base case n = 0 prints nothing.
+C: 3 || The function calls itself again.
+D: 1 2 3 || The print comes before the recursive call.
+answer: B
+
+id: prog-func-m-15
+subject: programming
+topic: prog-func
+difficulty: medium
+quiz: 1
+question: What does this program print?
+code: int total = 0;
+code: void add(int n) {
+code:     total += n;
+code: }
+code: int main(void) {
+code:     add(5);
+code:     add(7);
+code:     printf("%d", total);
+code:     return 0;
+code: }
+A: 12 || Correct. total is global, so both calls change the same variable: 0 + 5 + 7.
+B: 5 || The second call adds 7 more.
+C: 7 || The first call's change is kept.
+D: 0 || Functions can change global variables.
+answer: A
+
+id: prog-func-h-01
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: void f(int n) {
+code:     if (n == 0) return;
+code:     f(n - 1);
+code:     printf("%d ", n);
+code: }
+code: /* in main: */
+code: f(3);
+A: 3 || Every level prints its own n.
+B: 1 2 3 || Correct. The print comes after the recursive call, so the deepest call (n = 1) prints first.
+C: 3 2 1 || That would happen if the print came before the call.
+D: 0 1 2 3 || n = 0 returns without printing.
+answer: B
+
+id: prog-func-h-02
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: How many times is power called in total (including the first call) when evaluating power(2, 5)?
+code: int power(int b, int e) {
+code:     if (e == 0) return 1;
+code:     return b * power(b, e - 1);
+code: }
+A: 1 || Each call with e > 0 makes another call.
+B: 5 || The base-case call with e = 0 also counts.
+C: 6 || Correct. e takes the values 5, 4, 3, 2, 1, 0: six calls.
+D: 32 || 32 is the result, not the number of calls.
+answer: C
+
+id: prog-func-h-03
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does ds(4729) return?
+code: int ds(int n) {
+code:     if (n < 10) return n;
+code:     return n % 10 + ds(n / 10);
+code: }
+A: 4 || The recursion adds all the digits.
+B: 22 || Correct. It adds the digits: 9 + 2 + 7 + 4 = 22.
+C: 4729 || `n % 10` and `n / 10` split off one digit per call.
+D: 9 || Every digit is added, not just the last.
+answer: B
+
+id: prog-func-h-04
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: Using the version below, how many calls are made in total to compute f(5)?
+code: int f(int n) {
+code:     if (n <= 1) return n;
+code:     return f(n - 1) + f(n - 2);
+code: }
+A: 32 || The tree of calls has 15 nodes.
+B: 6 || Each call makes two more calls until the base case.
+C: 15 || Correct. calls(n) = 1 + calls(n − 1) + calls(n − 2) with calls(0) = calls(1) = 1: 1, 1, 3, 5, 9, 15.
+D: 5 || 5 is the value f(5), not the number of calls.
+answer: C
+
+id: prog-func-h-05
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does this program print?
+code: void swap(int a, int b) {
+code:     int t = a;
+code:     a = b;
+code:     b = t;
+code: }
+code: int main(void) {
+code:     int x = 1, y = 2;
+code:     swap(x, y);
+code:     printf("%d %d", x, y);
+code:     return 0;
+code: }
+A: 1 1 || x and y keep their values.
+B: 1 2 || Correct. swap only exchanges its own copies; x and y in `main` do not change.
+C: 2 2 || The copies are swapped, but the originals are untouched.
+D: 2 1 || To swap the caller's variables, the function would need their addresses (pointers).
+answer: B
+
+id: prog-func-h-06
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: void g(int n) {
+code:     if (n == 0) return;
+code:     printf("%d", n);
+code:     g(n - 1);
+code:     printf("%d", n);
+code: }
+code: /* in main: */
+code: g(3);
+A: 321321 || The second prints happen in reverse order as the calls return.
+B: 3210123 || n = 0 prints nothing.
+C: 321123 || Correct. Going down, each level prints n; coming back up, each level prints n again.
+D: 123321 || The first print happens before the recursive call.
+answer: C
+
+id: prog-func-h-07
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does this program print?
+code: int isEven(int n);
+code: int isOdd(int n) { return n == 0 ? 0 : isEven(n - 1); }
+code: int isEven(int n) { return n == 0 ? 1 : isOdd(n - 1); }
+code: int main(void) {
+code:     printf("%d %d", isEven(4), isOdd(4));
+code:     return 0;
+code: }
+A: 1 0 || Correct. The functions call each other until n is 0: 4 is even, so isEven(4) = 1 and isOdd(4) = 0.
+B: 0 1 || 4 is even.
+C: 1 1 || A number cannot be both even and odd.
+D: It does not compile || The prototype of isEven lets isOdd call it before its definition.
+answer: A
+
+id: prog-func-h-08
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int f(int n) {
+code:     static int calls = 0;
+code:     calls++;
+code:     if (n > 0) f(n - 1);
+code:     return calls;
+code: }
+code: /* in main: */
+code: printf("%d", f(3));
+A: 1 || All calls change the same static variable.
+B: 3 || The call with n = 0 also increases calls.
+C: 0 || calls is increased at the start of every call.
+D: 4 || Correct. calls is shared by every call (static). f(3), f(2), f(1) and f(0) each add 1 before the first call returns.
+answer: D
+
+id: prog-func-h-09
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does gcd(48, 18) return?
+code: int gcd(int a, int b) {
+code:     if (b == 0) return a;
+code:     return gcd(b, a % b);
+code: }
+A: 3 || 6 divides both 48 and 18.
+B: 18 || 18 does not divide 48.
+C: 6 || Correct. gcd(48,18) → gcd(18,12) → gcd(12,6) → gcd(6,0) = 6 (Euclid's algorithm).
+D: 2 || 6 is a larger common divisor.
+answer: C
+
+id: prog-func-h-10
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: Using `int fact(int n) { if (n == 0) return 1; return n * fact(n - 1); }`, how many calls are on the call stack at its deepest point when computing fact(5)?
+A: 5 || fact(0) is also a call.
+B: 120 || 120 is the result, not the depth.
+C: 6 || Correct. fact(5), fact(4), fact(3), fact(2), fact(1) and fact(0) are all waiting at the same time.
+D: 1 || Each call waits for the next one to return.
+answer: C
+
+id: prog-func-h-11
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What does this code print?
+code: void bin(int n) {
+code:     if (n > 1) bin(n / 2);
+code:     printf("%d", n % 2);
+code: }
+code: /* in main: */
+code: bin(10);
+A: 10 || It prints one digit (0 or 1) per call.
+B: 5210 || Only `n % 2` is printed, never n itself.
+C: 0101 || The print is after the recursive call, so the bits come out in the right order.
+D: 1010 || Correct. It prints the binary form of 10: the recursion reaches the highest bit first.
+answer: D
+
+id: prog-func-h-12
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int x = 1;
+code: {
+code:     int x = 2;
+code:     x++;
+code: }
+code: printf("%d", x);
+A: 1 || Correct. The inner x is a different variable that exists only inside the braces.
+B: 3 || The x++ changes only the inner x.
+C: 2 || The inner x disappears at the closing brace.
+D: It does not compile || Declaring a new variable in an inner block is allowed.
+answer: A
+
+id: prog-func-h-13
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: What happens when f(5) is called?
+code: int f(int n) {
+code:     if (n == 0) return 0;
+code:     return f(n - 2);
+code: }
+A: It returns 1 || There is no base case for n == 1.
+B: It returns −1 || The recursion keeps going below 0.
+C: It never reaches the base case (5, 3, 1, −1, …) and crashes with a stack overflow || Correct. An odd n skips over 0.
+D: It returns 0 || An odd n never hits n == 0 exactly.
+answer: C
+
+id: prog-func-h-14
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int f(int n) {
+code:     if (n == 1) return 1;
+code:     return n * f(n - 1) + 1;
+code: }
+code: /* in main: */
+code: printf("%d", f(3));
+A: 9 || The + 1 at the top level is missing.
+B: 7 || f(2) is 3, so f(3) = 3 × 3 + 1.
+C: 6 || The + 1 is added at every level.
+D: 10 || Correct. f(1) = 1, f(2) = 2 × 1 + 1 = 3, f(3) = 3 × 3 + 1 = 10.
+answer: D
+
+id: prog-func-h-15
+subject: programming
+topic: prog-func
+difficulty: hard
+quiz: 1
+question: Which statement about recursion and iteration (loops) is correct?
+A: Any recursive algorithm can be rewritten with a loop, and recursion usually uses more memory because of the stack frames || Correct. Recursion is often clearer, a loop is often cheaper.
+B: Loops cannot repeat code a variable number of times || That is exactly what loops do.
+C: Some problems can only be solved with recursion || A loop with an explicit stack can do the same work.
+D: Recursion is always faster than a loop || Function calls add overhead.
+answer: A
+
+id: prog-arrays-e-01
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: What is the index of the first element of an array in C?
+A: −1 || Negative indexes are outside the array.
+B: 0 || Correct. C arrays are zero-indexed: the first element is `a[0]`.
+C: It depends on the array size || The first index is always 0.
+D: 1 || Index 1 is the second element.
+answer: B
+
+id: prog-arrays-e-02
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: For the array `int a[5];`, what is the last valid index?
+A: 1 || There are 5 elements, so the last index is 4.
+B: 5 || `a[5]` is one past the end.
+C: 6 || The array has only 5 elements.
+D: 4 || Correct. The valid indexes are 0, 1, 2, 3 and 4.
+answer: D
+
+id: prog-arrays-e-03
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: Which line declares an array that can hold 10 integers?
+A: `array int a[10];` || C has no `array` keyword.
+B: `int a[10];` || Correct. The type, the name, then the size in square brackets.
+C: `int[10] a;` || In C the brackets go after the name.
+D: `int a(10);` || Parentheses are used for functions, not arrays.
+answer: B
+
+id: prog-arrays-e-04
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: How many elements does `int a[] = {3, 6, 9};` have?
+A: It does not compile || Leaving out the size is allowed when there is an initialiser list.
+B: 0 || The size comes from the list of values.
+C: 3 || Correct. When the size is left out, the compiler counts the initialisers.
+D: 9 || 9 is the last value, not the number of elements.
+answer: C
+
+id: prog-arrays-e-05
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: After `int a[5] = {1, 2};`, what are `a[2]`, `a[3]` and `a[4]`?
+A: 2, 2 and 2 || Missing elements are 0, not copies of the last value.
+B: Random (garbage) values || With a partial initialiser list, the rest are zero.
+C: 1, 2 and 1 || The list is not repeated.
+D: 0, 0 and 0 || Correct. Elements without an initialiser are set to zero.
+answer: D
+
+id: prog-arrays-e-06
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: What happens when a program reads `a[5]` from `int a[5];`?
+A: It always causes a compile error || The compiler usually cannot detect it.
+B: It is out of bounds: the behaviour is undefined, because C does not check array indexes || Correct. It might read garbage or crash.
+C: It reads `a[4]` instead || C does not correct the index.
+D: It returns 0 || There is no guaranteed value.
+answer: B
+
+id: prog-arrays-e-07
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: What does this code print?
+code: int a[4] = {2, 4, 6, 8};
+code: printf("%d", a[2]);
+A: 2 || a[0] is 2.
+B: 6 || Correct. Indexes start at 0: a[0] = 2, a[1] = 4, a[2] = 6.
+C: 4 || a[2] is the third element.
+D: 8 || a[3] is 8.
+answer: B
+
+id: prog-arrays-e-08
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: How are the elements of an array stored in memory?
+A: In a separate file || Arrays live in the program's memory.
+B: Only the first element is stored || Every element has its own memory.
+C: Next to each other (contiguously), one after another || Correct. That is why an index can find any element quickly.
+D: At random places in memory || Array elements are always contiguous.
+answer: C
+
+id: prog-arrays-e-09
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: How does linear search look for a value in an array?
+A: It sorts the array first || Linear search does not need sorting.
+B: It only checks the first element || It checks every element until it finds the value.
+C: It jumps to the middle and halves the range each time || That is binary search.
+D: It checks the elements one by one from the start until it finds the value or reaches the end || Correct. It works on unsorted arrays.
+answer: D
+
+id: prog-arrays-e-10
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: Which statement about the elements of one array is true?
+A: They are always sorted || Arrays keep elements in whatever order you store them.
+B: They must all have the same value || Elements can have different values.
+C: They all have the same data type || Correct. An `int` array holds only `int` values.
+D: They can each have a different type || C arrays are homogeneous.
+answer: C
+
+id: prog-arrays-e-11
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: How many elements does `int m[3][4];` have?
+A: 4 || That is the number of columns only.
+B: 3 || That is the number of rows only.
+C: 12 || Correct. 3 rows × 4 columns = 12.
+D: 7 || The sizes multiply, they do not add.
+answer: C
+
+id: prog-arrays-e-12
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: Which loop header correctly visits every element of `int a[n]`?
+A: `for (i = 0; i < n; i++)` || Correct. It visits indexes 0 to n − 1.
+B: `for (i = 0; i <= n; i++)` || a[n] is out of bounds.
+C: `for (i = 1; i <= n; i++)` || It skips a[0] and goes past the end to a[n].
+D: `for (i = n; i > 0; i++)` || i increases forever.
+answer: A
+
+id: prog-arrays-e-13
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: What does this code print?
+code: int a[] = {1, 2, 3, 4};
+code: int i, s = 0;
+code: for (i = 0; i < 4; i++)
+code:     s += a[i];
+code: printf("%d", s);
+A: 4 || s adds every element, not just the last.
+B: 24 || That would be the product.
+C: 6 || a[3] = 4 is included because i < 4.
+D: 10 || Correct. 1 + 2 + 3 + 4 = 10.
+answer: D
+
+id: prog-arrays-e-14
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 2
+question: What is a string in C?
+A: An array of `char` that ends with the null character `'\0'` || Correct. The `'\0'` marks where the text ends.
+B: A special built-in type called `string` || C has no built-in string type.
+C: An array of `int` || Strings are arrays of `char`.
+D: A single `char` || A `char` holds one character only.
+answer: A
+
+id: prog-arrays-e-15
+subject: programming
+topic: prog-arrays
+difficulty: easy
+quiz: 1
+question: For `int a[8];`, what is the value of `sizeof(a) / sizeof(a[0])`?
+A: 32 || That is `sizeof(a)` when an `int` is 4 bytes.
+B: 1 || The whole array is 8 times bigger than one element.
+C: 4 || That is the size of one `int`.
+D: 8 || Correct. The size of the whole array divided by the size of one element gives the number of elements.
+answer: D
+
+id: prog-arrays-m-01
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: void setFirst(int arr[]) {
+code:     arr[0] = 99;
+code: }
+code: /* in main: */
+code: int a[3] = {1, 2, 3};
+code: setFirst(a);
+code: printf("%d", a[0]);
+A: It does not compile || `int arr[]` is a valid array parameter.
+B: 99 || Correct. An array argument passes the address of its first element, so the function changes the original array.
+C: 3 || arr[0] is the first element.
+D: 1 || Arrays are not copied when passed to a function.
+answer: B
+
+id: prog-arrays-m-02
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: Why is an array's length usually passed as a separate parameter, as in `int sum(int a[], int n)`?
+A: Inside the function, the array parameter is only an address, so the function cannot find the length by itself || Correct. `sizeof(a)` there gives the size of a pointer.
+B: Because C arrays have no length || The array has a length, but it is not passed along.
+C: Because arrays cannot be passed to functions || Arrays can be passed (as an address).
+D: To make the function faster || It is needed for correctness, not speed.
+answer: A
+
+id: prog-arrays-m-03
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: What does this code print?
+code: int a[] = {4, 9, 2, 7};
+code: int i, m = a[0];
+code: for (i = 1; i < 4; i++)
+code:     if (a[i] > m)
+code:         m = a[i];
+code: printf("%d", m);
+A: 7 || 9 is larger than 7.
+B: 2 || The comparison `>` finds the maximum, not the minimum.
+C: 9 || Correct. It keeps the largest value seen so far.
+D: 4 || m is replaced when a larger element is found.
+answer: C
+
+id: prog-arrays-m-04
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: What must be true about an array before binary search can be used on it?
+A: It must contain no zeros || The values do not matter, only their order.
+B: It must be sorted || Correct. Binary search throws away half the range based on order.
+C: It must have an even number of elements || Any length works.
+D: It must be a 2-D array || Binary search works on 1-D sorted arrays.
+answer: B
+
+id: prog-arrays-m-05
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: Bubble sort (ascending) makes one full pass over {5, 1, 4, 2}. What is the array after that pass?
+A: {5, 4, 2, 1} || Ascending bubble sort moves large values to the end.
+B: {1, 2, 4, 5} || One pass is not enough to sort it fully.
+C: {1, 4, 2, 5} || Correct. Swap 5/1, then 5/4, then 5/2: the largest value moves to the end.
+D: {1, 5, 4, 2} || The pass continues after the first swap.
+answer: C
+
+id: prog-arrays-m-06
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+code: printf("%d", m[1][2]);
+A: 3 || That is m[0][2].
+B: 2 || That is m[0][1].
+C: 5 || That is m[1][1].
+D: 6 || Correct. m[1] is the second row {4, 5, 6}, and index 2 in it is 6.
+answer: D
+
+id: prog-arrays-m-07
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: In the worst case, how many elements does linear search compare in an array of n elements?
+A: log₂ n || That is binary search.
+B: 1 || That is the best case.
+C: n || Correct. If the value is last or missing, every element is checked.
+D: n² || Each element is checked at most once.
+answer: C
+
+id: prog-arrays-m-08
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: What does this code print?
+code: int a[] = {1, 2, 3, 4, 5};
+code: int i;
+code: for (i = 4; i >= 0; i -= 2)
+code:     printf("%d", a[i]);
+A: 54321 || i decreases by 2, not 1.
+B: 135 || The loop goes backwards from index 4.
+C: 531 || Correct. i is 4, 2, 0, so it prints a[4], a[2], a[0].
+D: 42 || The values a[i] are printed, not the indexes.
+answer: C
+
+id: prog-arrays-m-09
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: C stores `int m[2][3]` in row-major order. Which element comes right after `m[0][2]` in memory?
+A: `m[2][0]` || There is no row 2.
+B: `m[0][3]` || Row 0 has only indexes 0 to 2.
+C: `m[1][0]` || Correct. After the last element of row 0 comes the first element of row 1.
+D: `m[1][2]` || The rows are stored one after another, element by element.
+answer: C
+
+id: prog-arrays-m-10
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: What is the final value of c?
+code: int a[] = {3, 8, 5, 6, 10, 7};
+code: int i, c = 0;
+code: for (i = 0; i < 6; i++)
+code:     if (a[i] % 2 == 0)
+code:         c++;
+A: 24 || c counts elements; it does not add them.
+B: 2 || 10 is also even.
+C: 3 || Correct. It counts the even numbers: 8, 6 and 10.
+D: 6 || Only elements with remainder 0 are counted.
+answer: C
+
+id: prog-arrays-m-11
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: With `int a[3] = {1, 2, 3}, b[3];`, what happens with the statement `b = a;`?
+A: It does not compile: arrays cannot be assigned; copy them element by element with a loop || Correct. An array name is not a modifiable variable.
+B: a and b become the same array || The statement does not compile.
+C: b becomes a copy of a || C does not copy arrays with `=`.
+D: Only b[0] is copied || The whole statement is invalid.
+answer: A
+
+id: prog-arrays-m-12
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: When a function takes a 2-D array parameter, which size must be written in the parameter?
+A: No sizes are needed if the array is global || The parameter still needs the column size.
+B: The number of rows || The first size can be left empty.
+C: The number of columns, e.g. `void f(int m[][4], int rows)` || Correct. The compiler needs the row length to find `m[i][j]`.
+D: Both sizes must be left empty || The column size is required.
+answer: C
+
+id: prog-arrays-m-13
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: What is the array after this code runs?
+code: int a[5] = {1, 2, 3, 4, 5};
+code: int i;
+code: for (i = 0; i < 4; i++)
+code:     a[i] = a[i + 1];
+A: {2, 3, 4, 5, 1} || Nothing moves the 1 to the end.
+B: {2, 3, 4, 5, 5} || Correct. Each element is replaced by the next one; the last element is not changed.
+C: {1, 1, 2, 3, 4} || That would shift to the right.
+D: {2, 3, 4, 5, 0} || a[4] is never changed.
+answer: B
+
+id: prog-arrays-m-14
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 2
+question: What is the main idea of selection sort?
+A: Repeatedly swap neighbouring elements that are out of order || That is bubble sort.
+B: Repeatedly find the smallest remaining element and swap it into the next position || Correct. After pass k, the first k elements are in their final places.
+C: Split the array in half and merge the sorted halves || That is merge sort.
+D: Insert each element into its place in the sorted part on its left || That is insertion sort.
+answer: B
+
+id: prog-arrays-m-15
+subject: programming
+topic: prog-arrays
+difficulty: medium
+quiz: 1
+question: What is wrong with this code?
+code: int a[5];
+code: int i;
+code: for (i = 0; i <= 5; i++)
+code:     a[i] = 0;
+A: Nothing is wrong || `i <= 5` runs 6 times for a 5-element array.
+B: It writes to `a[5]`, which is outside the array (an off-by-one error) || Correct. The loop should use `i < 5`.
+C: Arrays cannot be set inside a loop || Setting elements in a loop is normal.
+D: It does not set `a[0]` || i starts at 0, so `a[0]` is set.
+answer: B
+
+id: prog-arrays-h-01
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Binary search runs on a sorted array of 16 elements. At most how many elements are compared?
+A: 16 || That is linear search's worst case.
+B: 4 || One more comparison is needed when one element is left.
+C: 8 || The range is halved each time, not reduced by one.
+D: 5 || Correct. Each comparison halves the range: 16 → 8 → 4 → 2 → 1, which takes at most ⌊log₂ 16⌋ + 1 = 5 comparisons.
+answer: D
+
+id: prog-arrays-h-02
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int a[] = {1, 2, 3, 4, 5, 6};
+code: int i, t, n = 6;
+code: for (i = 0; i < n / 2; i++) {
+code:     t = a[i];
+code:     a[i] = a[n - 1 - i];
+code:     a[n - 1 - i] = t;
+code: }
+code: printf("%d", a[1]);
+A: 6 || a[0] is 6; a[1] is 5.
+B: 5 || Correct. The loop reverses the array to {6, 5, 4, 3, 2, 1}, so a[1] is 5.
+C: 1 || 1 is now at index 5.
+D: 2 || The array has been reversed.
+answer: B
+
+id: prog-arrays-h-03
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: This loop is meant to reverse an array of n elements, but its condition is `i < n` instead of `i < n / 2`. What happens?
+code: for (i = 0; i < n; i++) {
+code:     t = a[i];
+code:     a[i] = a[n - 1 - i];
+code:     a[n - 1 - i] = t;
+code: }
+A: The array becomes sorted || Swapping does not sort.
+B: Every pair is swapped twice, so the array ends up unchanged || Correct. The second half of the loop undoes the first half.
+C: The program always crashes || The indexes stay inside the array.
+D: The array is reversed correctly || It is reversed and then reversed back.
+answer: B
+
+id: prog-arrays-h-04
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+code: int i, s = 0;
+code: for (i = 0; i < 3; i++)
+code:     s += m[i][i] + m[i][2 - i];
+code: printf("%d", s);
+A: 45 || That is the sum of all elements.
+B: 15 || Both diagonals are added.
+C: 30 || Correct. Main diagonal 1 + 5 + 9 = 15, other diagonal 3 + 5 + 7 = 15; the centre 5 is counted twice.
+D: 25 || The centre element is added in both diagonals.
+answer: C
+
+id: prog-arrays-h-05
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Simple bubble sort (no early stop) sorts 5 elements. How many comparisons does it make?
+A: 10 || Correct. The passes compare 4 + 3 + 2 + 1 = 10 pairs.
+B: 5 || One pass alone makes 4 comparisons.
+C: 25 || Each pass compares fewer pairs, and there are n − 1 passes.
+D: 20 || The total is n(n − 1)/2 = 10.
+answer: A
+
+id: prog-arrays-h-06
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: A 3 × 3 matrix {{1,2,3},{4,5,6},{7,8,9}} is transposed (rows become columns). What is the new `m[0][2]`?
+A: 2 || That is the old `m[0][1]`.
+B: 3 || 3 is the old `m[0][2]` before transposing.
+C: 7 || Correct. After transposing, `m[i][j]` holds the old `m[j][i]`, so `m[0][2]` = old `m[2][0]` = 7.
+D: 9 || The diagonal stays the same, but `m[0][2]` is not on it.
+answer: C
+
+id: prog-arrays-h-07
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Insertion sort (ascending) runs on {4, 3, 2, 10, 12, 1}. What is the array after the first 2 passes?
+A: {3, 4, 2, 10, 12, 1} || That is after only 1 pass.
+B: {2, 3, 4, 1, 10, 12} || Insertion sort works left to right; 1 has not been reached.
+C: {2, 3, 4, 10, 12, 1} || Correct. Pass 1 inserts 3 → {3,4,…}; pass 2 inserts 2 → {2,3,4,…}.
+D: {1, 2, 3, 4, 10, 12} || That is the fully sorted array.
+answer: C
+
+id: prog-arrays-h-08
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int a[] = {2, 3, 2, 5, 3, 2};
+code: int count[6] = {0};
+code: int i;
+code: for (i = 0; i < 6; i++)
+code:     count[a[i]]++;
+code: printf("%d %d", count[2], count[4]);
+A: 2 4 || The values are counts, not the indexes.
+B: 3 0 || Correct. count[v] counts how often v appears: 2 appears 3 times and 4 never appears.
+C: 3 1 || 4 is not in the array.
+D: 1 1 || The value 2 appears three times.
+answer: B
+
+id: prog-arrays-h-09
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Inside `void f(int arr[])`, what does `sizeof(arr)` give?
+A: 0 || It gives the pointer size (e.g. 8 on many 64-bit systems).
+B: The size of a pointer, not the size of the whole array || Correct. An array parameter is really a pointer to its first element.
+C: The total number of bytes of the array || The array's size is not passed to the function.
+D: The number of elements in the array || That would need the length passed separately.
+answer: B
+
+id: prog-arrays-h-10
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+code: int r, c, s;
+code: for (r = 0; r < 2; r++) {
+code:     s = 0;
+code:     for (c = 0; c < 3; c++)
+code:         s += m[r][c];
+code:     printf("%d ", s);
+code: }
+A: 21 || s is reset and printed for each row.
+B: 6 21 || s is set back to 0 at the start of each row.
+C: 6 15 || Correct. It prints the sum of each row: 1 + 2 + 3 and 4 + 5 + 6.
+D: 5 7 9 || Those are the column sums.
+answer: C
+
+id: prog-arrays-h-11
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Binary search looks for 23 in {2, 5, 8, 12, 16, 23, 38, 56, 72, 91} using mid = (low + high) / 2. Which elements are compared, in order?
+A: 16, 23 || After 16, the middle of indexes 5–9 is index 7 (56).
+B: 2, 5, 8, 12, 16, 23 || That is linear search.
+C: 23 || The search starts in the middle, not at the target.
+D: 16, 56, 23 || Correct. mid = 4 (16 < 23) → low = 5; mid = 7 (56 > 23) → high = 6; mid = 5 → found 23.
+answer: D
+
+id: prog-arrays-h-12
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: In `int m[3][4];` (row-major order), how many `int`s after `m[0][0]` is `m[2][1]` stored?
+A: 12 || 12 is the total number of elements.
+B: 9 || Correct. Two full rows of 4, plus 1: 2 × 4 + 1 = 9.
+C: 7 || That is 2 + 1 + 4, which mixes up rows and columns.
+D: 3 || Each row has 4 elements, so whole rows must be counted.
+answer: B
+
+id: prog-arrays-h-13
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: What is `sizeof(s)` for `char s[] = "Hello";`?
+A: 5 || The null terminator also takes a byte.
+B: 8 || That is a typical pointer size, but s is an array here.
+C: 1 || s is the whole array, not one char.
+D: 6 || Correct. 5 letters plus the terminating `'\0'`.
+answer: D
+
+id: prog-arrays-h-14
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 2
+question: What does this code print?
+code: int a[5] = {1, 2, 3, 4, 5};
+code: int i;
+code: for (i = 1; i < 5; i++)
+code:     a[i] += a[i - 1];
+code: printf("%d", a[4]);
+A: 15 || Correct. Each element becomes a running total (prefix sum): 1, 3, 6, 10, 15.
+B: 9 || a[3] has already become 10 before a[4] is updated.
+C: 5 || a[4] is increased by the running total.
+D: 10 || 10 is a[3]; a[4] = 5 + 10.
+answer: A
+
+id: prog-arrays-h-15
+subject: programming
+topic: prog-arrays
+difficulty: hard
+quiz: 1
+question: Which sorting algorithm makes the fewest swaps in the worst case?
+A: All three always make the same number of swaps || They behave very differently.
+B: Bubble sort || Bubble sort can swap on almost every comparison, about n²/2 swaps.
+C: Insertion sort || In reverse order it shifts every element many times.
+D: Selection sort: at most n − 1 swaps || Correct. It swaps once per pass, putting the minimum in place.
+answer: D

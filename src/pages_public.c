@@ -20,7 +20,7 @@ void handle_home(Request *req, Response *res) {
         buf_add(b, "<div class=\"btn-row\"><a class=\"btn btn-primary\" href=\"/subjects\">Practise now</a>"
                    "<a class=\"btn btn-secondary\" href=\"/dashboard\">See my progress</a></div>");
     } else {
-        buf_add(b, "<h1>Practice smarter for Calculus and Discrete Maths</h1>"
+        buf_add(b, "<h1>Practice smarter for Calculus, Discrete Maths and C Programming</h1>"
                    "<p class=\"lead\">Short practice tests with an explanation for every answer, a focus timer that keeps you on task, "
                    "and a progress page that shows exactly which topics to review next.</p>"
                    "<div class=\"btn-row\"><a class=\"btn btn-primary\" href=\"/register\">Get started</a>"
@@ -30,7 +30,7 @@ void handle_home(Request *req, Response *res) {
     buf_add(b, "</div><div class=\"hero-graph\"><span class=\"hero-note\" aria-hidden=\"true\">every test fills a bit more</span>"
                "<img src=\"/assets/hero-graph.svg\" alt=\"Graph of a curve with the area under it shaded in yellow\" width=\"520\" height=\"330\"></div></div></section>"
                "<section class=\"section\"><div class=\"wrap\"><h2>How it works</h2><ol class=\"steps\">"
-               "<li><h3>Pick a topic and a level</h3><p>Choose Limits, Derivatives, Logic, Counting and more, at Easy, Medium or Hard.</p></li>"
+               "<li><h3>Pick a topic and a level</h3><p>Choose Limits, Derivatives, Logic, Counting, Recursion, Arrays and more, at Easy, Medium or Hard.</p></li>"
                "<li><h3>Check each answer</h3><p>See right away whether you got it, and read why every option is right or wrong.</p></li>"
                "<li><h3>Review your weak spots</h3><p>Your progress page adds up every test and tells you which topic to practise next.</p></li>"
                "</ol></div></section>"
@@ -93,12 +93,12 @@ void handle_contact(Request *req, Response *res) {
 void handle_subjects(Request *req, Response *res) {
     flow_handler("handle_subjects()");
     Me *me = me_load(req);
-    TopicStat st[6];
+    TopicStat st[NTOPICS];
     if (me->user) topic_stats(st, me->att, me->na);
     Buf *b = &res->body;
     page_start(b, req, res, "Subjects", "subjects", me);
     buf_add(b, "<div class=\"wrap page\"><div class=\"page-head\"><h1>Subjects</h1>"
-               "<p class=\"lead\">Pick a subject to see its practice tests, mixed quizzes and study resources.</p></div><div class=\"grid-2\">");
+               "<p class=\"lead\">Pick a subject to see its practice tests, mixed quizzes and study resources.</p></div><div class=\"grid-3\">");
     for (int s = 0; s < NSUBJECTS; s++) {
         const Subject *sub = &SUBJECTS[s];
         buf_printf(b, "<article class=\"subject-card\"><div class=\"art\"><img src=\"/assets/%s.svg\" alt=\"\" width=\"560\" height=\"300\"></div><div class=\"body\"><h2>", sub->id);
@@ -123,7 +123,7 @@ void handle_subject(Request *req, Response *res) {
     const Subject *sub = subject_by_id(q_get(req, "s"));
     Buf *b = &res->body;
     if (!sub) { handle_not_found(req, res); return; }
-    TopicStat st[6];
+    TopicStat st[NTOPICS];
     if (me->user) topic_stats(st, me->att, me->na);
     int counts[3] = {0};
     const char *cats[3] = { "past-exam", "guide", "quiz" };
@@ -145,7 +145,7 @@ void handle_subject(Request *req, Response *res) {
         buf_html(b, tp->name); buf_add(b, "<br><span class=\"small muted\" style=\"font-weight:400\">"); buf_html(b, tp->blurb); buf_add(b, "</span></span><span class=\"meta\">");
         if (me->user) {
             const TopicStat *s = NULL;
-            for (int k = 0; k < 6; k++) if (streq(st[k].topic_id, tp->id)) s = &st[k];
+            for (int k = 0; k < NTOPICS; k++) if (streq(st[k].topic_id, tp->id)) s = &st[k];
             if (!s || s->answered == 0) buf_add(b, "Not tried yet");
             else if (streq(s->label, "not-enough-data")) buf_printf(b, "%d answered", s->answered);
             else buf_printf(b, "Mastery %d%%", s->mastery);

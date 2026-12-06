@@ -2,7 +2,7 @@
 #include "quiz.h"
 #include "flowlog.h"
 
-const Subject SUBJECTS[2] = {
+const Subject SUBJECTS[NSUBJECTS] = {
     { "calculus", "Calculus",
       "Limits, derivatives and integrals: the tools engineers use to describe how things change and add up.",
       { { "calc-limits", "Limits and Continuity", "What a function approaches, and when it is continuous." },
@@ -13,6 +13,11 @@ const Subject SUBJECTS[2] = {
       { { "dm-logic", "Logic and Proofs",              "Truth tables, implications, negation and proof by induction." },
         { "dm-sets",  "Sets, Relations and Functions", "Set operations, relations and one-to-one / onto functions." },
         { "dm-count", "Counting and Combinatorics",    "Permutations, combinations and the pigeonhole principle." } } },
+    { "programming", "Programming (C)",
+      "The ideas behind C programs: data types, control flow, functions, recursion and arrays, as taught in CPE101.",
+      { { "prog-basics", "C Fundamentals and Control Structures", "Data types, operators, type conversion, if/switch and loops." },
+        { "prog-func",   "Functions and Recursion",               "Parameters, return values, scope, lifetime and recursive calls." },
+        { "prog-arrays", "Arrays and Basic Algorithms",           "Indexing, passing arrays to functions, searching, sorting and 2-D arrays." } } },
 };
 
 Question *QBANK = NULL;
@@ -74,6 +79,18 @@ int questions_load(const char *path, char *err, size_t n) {
         if (!colon) { snprintf(err, n, "line %d: expected 'name: value'", lineno); ok = 0; break; }
         *colon = '\0';
         char *key = line, *val = colon + 1;
+        if (streq(key, "code")) {                          /* keep the code's own indentation */
+            if (*val == ' ') val++;
+            has = 1;
+            if (!q.code) q.code = xstrdup(val);
+            else {
+                size_t a = strlen(q.code), b = strlen(val);
+                q.code = xrealloc(q.code, a + b + 2);
+                q.code[a] = '\n';
+                memcpy(q.code + a + 1, val, b + 1);
+            }
+            continue;
+        }
         while (*val == ' ') val++;
         has = 1;
         if (streq(key, "id")) q.id = xstrdup(val);

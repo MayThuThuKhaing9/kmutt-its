@@ -20,20 +20,33 @@ static const char *label_text(const char *label) {
     return "Not enough data";
 }
 
+/* Shorter names for the chart, so long topic names fit beside their bars. */
+static const char *chart_label(const TopicStat *t) {
+    if (streq(t->topic_id, "prog-basics")) return "C Fundamentals";
+    if (streq(t->topic_id, "prog-func"))   return "Functions & Recursion";
+    if (streq(t->topic_id, "prog-arrays")) return "Arrays & Algorithms";
+    if (streq(t->topic_id, "dm-sets"))     return "Sets & Functions";
+    if (streq(t->topic_id, "dm-count"))    return "Counting";
+    if (streq(t->topic_id, "calc-limits")) return "Limits";
+    return t->topic_name;
+}
+
 /* Topic mastery: one horizontal bar per topic, coloured by strong / okay / weak. */
-static void chart_mastery(Buf *b, const TopicStat st[6], int w, const char *cls) {
-    int label_w = w > 500 ? 170 : 112, right = 54, row = 34, top = 8, h = top + 6 * row + 24;
+static void chart_mastery(Buf *b, const TopicStat st[NTOPICS], int w, const char *cls) {
+    int label_w = w > 500 ? 170 : 132, right = 54, row = 34, top = 8, h = top + NTOPICS * row + 24;
     int plot = w - label_w - right;
     buf_printf(b, "<svg class=\"%s\" viewBox=\"0 0 %d %d\" role=\"img\" aria-label=\"Mastery by topic\">", cls, w, h);
     for (int g = 0; g <= 100; g += 25) {
         int x = label_w + plot * g / 100;
         buf_printf(b, "<g class=\"grid\"><line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\"/></g><text class=\"lbl\" x=\"%d\" y=\"%d\" text-anchor=\"middle\">%d%%</text>",
-                   x, top, x, top + 6 * row, x, h - 6, g);
+                   x, top, x, top + NTOPICS * row, x, h - 6, g);
     }
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < NTOPICS; i++) {
         int y = top + i * row;
+        if (i > 0 && i % 3 == 0)                                   /* thin line between subjects */
+            buf_printf(b, "<line x1=\"0\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#e3e7ef\"/>", y + 1, w, y + 1);
         buf_printf(b, "<text class=\"lbl lbl-strong\" x=\"%d\" y=\"%d\" text-anchor=\"end\">", label_w - 10, y + 21);
-        buf_html(b, st[i].topic_name); buf_add(b, "</text>");
+        buf_html(b, chart_label(&st[i])); buf_add(b, "</text>");
         int m = st[i].mastery < 0 ? 0 : st[i].mastery;
         int bw = plot * m / 100;
         int judged = !streq(st[i].label, "not-enough-data");
@@ -112,7 +125,7 @@ void handle_dashboard(Request *req, Response *res) {
     Me *me = require_login(req, res);
     if (!me) return;
     const Profile *p = &me->profile;
-    TopicStat st[6];
+    TopicStat st[NTOPICS];
     topic_stats(st, me->att, me->na);
     char reason[160];
     int rec = recommend(st, reason, sizeof reason);
@@ -229,7 +242,13 @@ void handle_sample_data(Request *req, Response *res) {
         copy_field(a.kind, sizeof a.kind, plan[k].kind); copy_field(a.subject, sizeof a.subject, plan[k].subject);
         copy_field(a.topic, sizeof a.topic, plan[k].topic); copy_field(a.difficulty, sizeof a.difficulty, plan[k].diff);
         a.quiz_no = plan[k].quiz;
-        a.finished = now - plan[k].ago * 86400LL - (long long)(12 - k) * 60;
+        /* 10:00 Bangkok time on that day (k minutes later for each test), never in the future */
+        long long day_start = (long long)(day_of(now) - plan[k].ago) * 86400 - TZ_OFFSET;
+        a.finished = day_start + 10 * 3600 + (long long)k * 60;
+        if (a.finished > now) {                                         /* early morning today */
+            a.finished = now - (long long)(12 - k);
+            if (a.finished < day_start) a.finished = day_start + (long long)k;
+        }
         a.started = a.finished - 600;
         int idx[MAX_ANSWERS];
         a.nans = build_test(a.kind, a.subject, a.topic, a.quiz_no, a.difficulty, idx, MAX_ANSWERS);
@@ -247,8 +266,9 @@ void handle_sample_data(Request *req, Response *res) {
     for (int i = 0; i < 9; i++) {
         Focus f; memset(&f, 0, sizeof f);
         copy_field(f.user_id, sizeof f.user_id, uid);
-        f.started = now - fplan[i][0] * 86400LL - 3 * 3600 + i * 60;
-        if (fplan[i][0] == 0 && f.started > now - fplan[i][1] * 60) f.started = now - fplan[i][1] * 60;
+        long long day_start = (long long)(day_of(now) - fplan[i][0]) * 86400 - TZ_OFFSET;
+        f.started = day_start + 15 * 3600 + i * 3600;                 /* afternoon of that day */
+        if (f.started > now - fplan[i][1] * 60) f.started = now - fplan[i][1] * 60 < day_start ? day_start : now - fplan[i][1] * 60;
         f.minutes = fplan[i][1];
         db_add_focus(&f);
     }

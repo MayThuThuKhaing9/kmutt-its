@@ -243,8 +243,8 @@ void handle_api_me(Request *req, Response *res) {
     for (int i = 0; i < NBADGES; i++)
         buf_printf(b, "%s\n    { \"id\": \"%s\", \"earned\": %s, \"progress\": \"%d/%d\" }", i ? "," : "", bd[i].id, bd[i].earned ? "true" : "false", bd[i].have, bd[i].need);
     buf_add(b, "\n  ],\n  \"mastery\": [");
-    TopicStat st[6]; topic_stats(st, me->att, me->na);
-    for (int i = 0; i < 6; i++)
+    TopicStat st[NTOPICS]; topic_stats(st, me->att, me->na);
+    for (int i = 0; i < NTOPICS; i++)
         buf_printf(b, "%s\n    { \"topic\": \"%s\", \"answered\": %d, \"mastery\": %d, \"label\": \"%s\" }", i ? "," : "", st[i].topic_id, st[i].answered, st[i].mastery, st[i].label);
     char reason[160]; int r = recommend(st, reason, sizeof reason);
     buf_printf(b, "\n  ],\n  \"recommended_review\": \"%s (%s)\"\n}\n", st[r].subject_name, st[r].topic_name);

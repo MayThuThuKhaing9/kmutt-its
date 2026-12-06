@@ -5,6 +5,7 @@
 #ifndef TRACKER_H
 #define TRACKER_H
 #include "db.h"
+#include "quiz.h"
 
 #define MIN_ANSWERED 5      /* need 5 questions before judging a topic */
 #define STRONG_PCT   75
@@ -17,10 +18,10 @@ typedef struct {
     const char *label;      /* "strong" "okay" "weak" "not-enough-data" */
 } TopicStat;
 
-void topic_stats(TopicStat out[6], const Attempt **a, int na);
+void topic_stats(TopicStat out[NTOPICS], const Attempt **a, int na);
 const char *classify(int mastery, int answered);
-/* Returns the index (0..5) of the topic to review and writes the reason. */
-int  recommend(const TopicStat stats[6], char *reason, size_t n);
+/* Returns the index (0..NTOPICS-1) of the topic to review and writes the reason. */
+int  recommend(const TopicStat stats[NTOPICS], char *reason, size_t n);
 /* Minutes studied on each of the last 7 days (oldest first). */
 void study_minutes(int minutes[7], int days[7], const Focus **f, int nf, long long now);
 

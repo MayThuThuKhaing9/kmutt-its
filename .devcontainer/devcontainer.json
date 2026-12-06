@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu",
   "forwardPorts": [8080],
   "portsAttributes": {
-    "8080": { "label": "KMUTT ITS website", "onAutoForward": "openPreview" }
+    "8080": { "label": "KMUTT ITS website", "onAutoForward": "notify" }
   },
   "postCreateCommand": "make && make test",
   "postAttachCommand": "make run",

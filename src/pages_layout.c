@@ -108,7 +108,7 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
 
 void page_end(Buf *b, const char *script) {
     buf_add(b, "\n</main>\n<footer class=\"site-footer\"><div class=\"wrap footer-grid\">"
-               "<div><h2>KMUTT Intelligent Tutoring System</h2><p class=\"small\">A study companion for Calculus and Discrete Mathematics, "
+               "<div><h2>KMUTT Intelligent Tutoring System</h2><p class=\"small\">A study companion for Calculus, Discrete Mathematics and C Programming, "
                "built by KMUTT engineering students for KMUTT engineering students. CPE101 final project, 2026. "
                "Every page is built by our C program.</p></div>"
                "<div><h2>Pages</h2><ul><li><a href=\"/about\">About us</a></li><li><a href=\"/subjects\">Subjects</a></li>"

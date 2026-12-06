@@ -9,18 +9,21 @@
 #define QUIZ_H
 #include "db.h"
 
-#define PRACTICE_LENGTH 10     /* questions in a practice test           */
+#define PRACTICE_LENGTH 15     /* questions in a practice test           */
 #define QUIZ_PER_TOPIC   5     /* questions per topic in a quiz (3 → 15) */
 
 typedef struct { const char *id, *name, *blurb; } Topic;
 typedef struct { const char *id, *name, *blurb; Topic topics[3]; } Subject;
-extern const Subject SUBJECTS[2];
-#define NSUBJECTS 2
+#define NSUBJECTS 3
+#define NTOPICS (NSUBJECTS * 3)   /* every subject has 3 topics */
+#define NQUIZZES (NSUBJECTS * 2)  /* and 2 comprehensive quizzes */
+extern const Subject SUBJECTS[NSUBJECTS];
 
 typedef struct {
     char *id, *subject, *topic, *difficulty;
     int   quiz_set;                 /* 1 or 2: which comprehensive quiz it can appear in */
     char *question;
+    char *code;                     /* optional short C code shown under the question (NULL if none) */
     char *option[4];                /* A, B, C, D                                        */
     char *why[4];                   /* explanation for each option                        */
     char  answer;                   /* 'A'..'D'                                           */

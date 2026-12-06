@@ -398,3 +398,11 @@ a.preset[aria-pressed="true"] { color: #fff; }
 pre.raw { background: #1c2754; color: #f4f6fb; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; max-height: 420px; }
 .live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--good); margin-right: 6px; }
 [hidden] { display: none !important; }
+
+/* Code shown in Programming questions */
+pre.code { margin: 6px 0 18px; padding: 14px 16px; background: #1c2754; color: #f4f6fb; border-radius: 10px; overflow-x: auto;
+  font: 500 .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4; white-space: pre; }
+pre.code code { font: inherit; color: inherit; background: none; padding: 0; }
+.item .body pre.code { margin-top: 0; }
+.opt code, .ex code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.rec .btn { white-space: normal; text-align: left; }
