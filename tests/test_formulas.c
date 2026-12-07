@@ -148,6 +148,14 @@ int main(void) {
 
     CHECK("All-Rounder needs all 9 topics, Quiz Champion needs all 6 quizzes", b[3].need == 9 && b[4].need == 6);
 
+    printf("Flower collection (Formula 14)\n");
+    Focus fl3[4]; const Focus *fl3p[4]; int fc[NFLOWERS];
+    int mins3[4] = { 59, 60, 125, 800 };
+    for (int i = 0; i < 4; i++) { memset(&fl3[i], 0, sizeof fl3[i]); fl3[i].minutes = mins3[i]; fl3p[i] = &fl3[i]; }
+    CHECK("59 min earns no flower", flower_collection(fc, fl3p, 1) == 0 && fc[0] == 0);
+    CHECK("60 min = Sunflower; 125 min = Sunflower + Rose", flower_collection(fc, fl3p, 3) == 2 && fc[0] == 2 && fc[1] == 1 && fc[2] == 0);
+    CHECK("13 h 20 min caps at all 12 flowers", flower_collection(fc, fl3p, 4) == 12 && fc[0] == 3 && fc[11] == 1 && streq(FLOWER_NAMES[0], "Sunflower"));
+
     printf("Tracker (Formulas 10-12)\n");
     Attempt h = make_attempt("practice", "calculus", "calc-deriv", 0, "hard", 0, 1);
     h.nans = 2;
