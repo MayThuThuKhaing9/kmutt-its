@@ -6,7 +6,7 @@
  *
  * Every page is built by C code in src/pages_*.c. The data lives in the text
  * files in data/ (see db.h). The only files sent as they are come from public/
- * (CSS, pictures and two small JavaScript files).
+ * (CSS, pictures and the JavaScript for the Focus garden and the live log).
  */
 #include "pages.h"
 #include <sys/stat.h>

@@ -130,3 +130,19 @@ void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus *
         if (out[i].have > out[i].need) out[i].have = out[i].need;
     }
 }
+
+/* ── Formula 14: the flower collection (Focus Mode garden) ───────────── */
+const char *FLOWER_NAMES[NFLOWERS] = { "Sunflower", "Rose", "Lilies", "Daisy", "Carnation", "Hyacinth",
+                                       "Forget-me-not", "Orchid", "Hibiscus", "Cherry blossom", "Magnolia", "Jacaranda" };
+
+int flower_collection(int counts[NFLOWERS], const Focus **f, int nf) {
+    int kinds = 0;
+    for (int n = 0; n < NFLOWERS; n++) counts[n] = 0;
+    for (int i = 0; i < nf; i++) {
+        int hours = f[i]->minutes / 60;                       /* full hours in this session */
+        if (hours > NFLOWERS) hours = NFLOWERS;
+        for (int n = 0; n < hours; n++) counts[n]++;
+    }
+    for (int n = 0; n < NFLOWERS; n++) if (counts[n]) kinds++;
+    return kinds;
+}

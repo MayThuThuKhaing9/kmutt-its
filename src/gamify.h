@@ -16,6 +16,7 @@
 #define FOCUS_DAY_CAP    200    /* most focus XP per day                    */
 #define PASS_PCT         60     /* a test is "passed" at 60% or more        */
 #define NBADGES          9
+#define NFLOWERS         12     /* garden collection: flower n = n full hours in one focus session */
 
 extern const int REVEAL_ORDER[PIECES];   /* which avatar piece opens first */
 
@@ -44,5 +45,10 @@ int  best_streak(const int *days, int n);
 int  activity_days(const Attempt **a, int na, const Focus **f, int nf, int *out, int max);
 void profile_compute(Profile *p, const Attempt **a, int na, const Focus **f, int nf, long long now);
 void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus **f, int nf);
+
+/* Formula 14: the flower collection. Flower n (1..12) is earned by every focus session
+   with at least n full hours of focus; counts[n-1] = how many times it was earned. */
+extern const char *FLOWER_NAMES[NFLOWERS];
+int  flower_collection(int counts[NFLOWERS], const Focus **f, int nf);   /* returns how many different flowers */
 
 #endif

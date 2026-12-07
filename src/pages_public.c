@@ -36,7 +36,7 @@ void handle_home(Request *req, Response *res) {
                "</ol></div></section>"
                "<section class=\"section\"><div class=\"wrap\"><h2>Everything in one place</h2><div class=\"feature-rows\">"
                "<div class=\"feature-row\"><h3>Practice tests and quizzes</h3><p>3 topics per subject, plus two mixed quizzes that cover everything.</p><a href=\"/subjects\">See subjects</a></div>"
-               "<div class=\"feature-row\"><h3>Focus Mode</h3><p>A study timer that grows a tree while you work. Leave early and the tree wilts.</p><a href=\"/focus\">Start focusing</a></div>"
+               "<div class=\"feature-row\"><h3>Focus Mode</h3><p>A study timer that grows a garden while you work. Every full hour of focus adds a new flower to your collection.</p><a href=\"/focus\">Start focusing</a></div>"
                "<div class=\"feature-row\"><h3>Resource Hub</h3><p>Past exams, quizzes and study guides shared by students, searchable by course code.</p><a href=\"/resources\">Open the hub</a></div>"
                "<div class=\"feature-row\"><h3>Levels, streaks and badges</h3><p>Earn XP for every test and focus session, keep a daily streak, and uncover your avatar piece by piece.</p><a href=\"/dashboard\">My progress</a></div>"
                "<div class=\"feature-row\"><h3>See how it works</h3><p>Watch every request travel through our C server and into the database, live.</p><a href=\"/admin\">Behind the scenes</a></div>"
