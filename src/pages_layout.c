@@ -62,7 +62,7 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
                "<link rel=\"apple-touch-icon\" href=\"/assets/kmutt-icon-180.png\">\n"
                "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"
                "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n"
-               "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Caveat:wght@600&display=swap\">\n"
+               "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Caveat:wght@600&display=swap\">\n"
                "<link rel=\"stylesheet\" href=\"/css/site.css\">\n<link rel=\"stylesheet\" href=\"/css/avatar-reveal.css\">\n"
                "</head>\n<body>\n<a class=\"sr-only\" href=\"#main\">Skip to content</a>\n");
 

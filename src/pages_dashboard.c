@@ -77,7 +77,7 @@ static void chart_study(Buf *b, const int minutes[7], const int days[7], int w, 
         char lab[32]; day_label(days[i], lab, sizeof lab);
         int x = left + slot * i + (slot - bw) / 2, bh = plot_h * minutes[i] / max, y = top + plot_h - bh;
         if (minutes[i] > 0) {
-            buf_printf(b, "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"4\" fill=\"#2b4c9b\"><title>%s: %d minutes</title></rect>", x, y, bw, bh, lab, minutes[i]);
+            buf_printf(b, "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"4\" fill=\"#4e5fa7\"><title>%s: %d minutes</title></rect>", x, y, bw, bh, lab, minutes[i]);
             if (w > 500) buf_printf(b, "<text class=\"lbl\" x=\"%d\" y=\"%d\" text-anchor=\"middle\">%d</text>", x + bw / 2, y - 5, minutes[i]);
         }
         char shortlab[8]; snprintf(shortlab, sizeof shortlab, "%.3s", i == 6 ? "Today" : lab);
@@ -106,14 +106,14 @@ static void chart_scores(Buf *b, const Attempt **a, int na, int w, const char *c
         int x = left + (n == 1 ? plot_w / 2 : plot_w * i / (n - 1)), y = top + plot_h - plot_h * pct / 100;
         buf_printf(&pts, "%d,%d ", x, y);
     }
-    if (n > 1) buf_printf(b, "<polyline points=\"%s\" fill=\"none\" stroke=\"#2b4c9b\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", pts.s);
+    if (n > 1) buf_printf(b, "<polyline points=\"%s\" fill=\"none\" stroke=\"#4e5fa7\" stroke-width=\"2\" stroke-linejoin=\"round\"/>", pts.s);
     buf_free(&pts);
     for (int i = 0; i < n; i++) {
         const Attempt *t = a[first + i];
         int pct = t->total ? t->correct * 100 / t->total : 0;
         int x = left + (n == 1 ? plot_w / 2 : plot_w * i / (n - 1)), y = top + plot_h - plot_h * pct / 100;
         char d[40]; date_str(t->finished, d, sizeof d);
-        buf_printf(b, "<circle cx=\"%d\" cy=\"%d\" r=\"5\" fill=\"#2b4c9b\" stroke=\"#fff\" stroke-width=\"2\"><title>%s, %s %s: %d%% (%d/%d)</title></circle>",
+        buf_printf(b, "<circle cx=\"%d\" cy=\"%d\" r=\"5\" fill=\"#4e5fa7\" stroke=\"#fff\" stroke-width=\"2\"><title>%s, %s %s: %d%% (%d/%d)</title></circle>",
                    x, y, d, streq(t->kind, "quiz") ? "quiz" : topic_name(t->topic), t->difficulty, pct, t->correct, t->total);
     }
     buf_printf(b, "<text class=\"lbl\" x=\"%d\" y=\"%d\">older</text><text class=\"lbl\" x=\"%d\" y=\"%d\" text-anchor=\"end\">newest</text></svg>",

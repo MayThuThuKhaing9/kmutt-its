@@ -65,8 +65,8 @@ static void resources_page(Request *req, Response *res, Me *me, const char *erro
         shown++;
         char when[40], sz[32]; date_str(r->created, when, sizeof when); size_text(r->file_size, sz, sizeof sz);
         int mine = me->user && streq(r->uploaded_by, me->user->id);
-        buf_printf(b, "<article class=\"res\"><svg class=\"ico\" viewBox=\"0 0 44 52\" aria-hidden=\"true\"><path d=\"M4 2h26l10 10v38H4z\" fill=\"#fff\" stroke=\"#1c2754\" stroke-width=\"2\"/>"
-                      "<text x=\"22\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2b4c9b\">%s</text></svg><div><h3>", file_label(r));
+        buf_printf(b, "<article class=\"res\"><svg class=\"ico\" viewBox=\"0 0 44 52\" aria-hidden=\"true\"><path d=\"M4 2h26l10 10v38H4z\" fill=\"#fff\" stroke=\"#353a40\" stroke-width=\"2\"/>"
+                      "<text x=\"22\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#4e5fa7\">%s</text></svg><div><h3>", file_label(r));
         buf_html(b, r->title);
         buf_printf(b, "</h3><div class=\"meta\"><span class=\"pill\">%s</span><span class=\"pill\">", category_name(r->category));
         buf_html(b, r->course_code);
