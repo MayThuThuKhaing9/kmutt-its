@@ -1,29 +1,33 @@
 /* site.css — shared look for every page (Owner: Zen)
-   Concept: a study notebook. Dot-grid paper, ink-blue text, KMUTT orange for
-   the main actions, highlighter yellow only for things you earn (XP, progress). */
+   Theme: KMUTT x CPE. The university's charcoal, slate and orange (orange strip on
+   top, orange main buttons) mixed with CPE's indigo (links, active menu, footer)
+   on white. Highlighter yellow only for things you earn (XP, progress). */
 
 :root {
-  --paper: #f5f7fb;
-  --dot: #d2d8e5;
+  /* KMUTT x CPE: KMUTT's charcoal, slate and orange + CPE's indigo, on white */
+  --paper: #f7f9fc;          /* CPE page background */
+  --dot: #dfe3ea;
   --surface: #ffffff;
-  --ink: #1c2754;
-  --ink-2: #4a5373;
-  --muted: #6e7690;
-  --line: #dde2ec;
-  --line-strong: #b8c0d3;
-  --brand: #c94f0a;          /* KMUTT orange, dark enough for white text */
-  --brand-hover: #a94208;
-  --brand-soft: #fff0e5;
-  --hl: #ffe45c;             /* highlighter: earned things only */
-  --hl-soft: #fff7c2;
-  --blue: #2b4c9b;
-  --blue-soft: #e8eefb;
+  --ink: #353a40;            /* KMUTT charcoal: headings and text */
+  --ink-2: #4c5158;
+  --muted: #636a73;          /* KMUTT slate */
+  --line: #e3e6ec;
+  --line-strong: #c3c8d1;
+  --kmutt-orange: #e7552f;   /* KMUTT orange: strips and accents (too light for white text) */
+  --brand: #c4421c;          /* deeper KMUTT orange: buttons, white text reads at 5:1 */
+  --brand-hover: #a3371a;
+  --brand-soft: #fdece6;
+  --hl: #f8d764;             /* KMUTT highlight yellow: earned things only */
+  --hl-soft: #fdf3cf;
+  --blue: #4e5fa7;           /* CPE indigo: links, secondary actions, charts */
+  --blue-deep: #445088;      /* CPE footer indigo */
+  --blue-soft: #eceff8;
   --good: #1e8e5a;  --good-soft: #e5f5ec;
   --warn: #b77d00;  --warn-soft: #fdf3dc;
   --bad: #c73c32;   --bad-soft: #fcebea;
 
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Thai", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", "Segoe UI", system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
 
   --r-sm: 8px; --r-md: 12px; --r-lg: 18px;
@@ -46,7 +50,7 @@ body {
 main { flex: 1; }
 img, svg { max-width: 100%; }
 a { color: var(--blue); text-underline-offset: 3px; }
-a:hover { color: var(--ink); }
+a:hover { color: var(--blue-deep); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 button { font: inherit; cursor: pointer; color: inherit; }
 input, select, textarea { font: inherit; color: inherit; }
@@ -68,7 +72,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .stack > * + * { margin-top: 16px; }
 
 /* ── Header / nav ─────────────────────────────────────────────────────────── */
-.site-header { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px); }
+.site-header { background: rgba(255,255,255,.96); border-top: 4px solid var(--kmutt-orange); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px); }
 .nav { display: flex; align-items: center; gap: 16px; min-height: 66px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
 /* Official KMUTT logo (the file has a white background and built-in clear space, so it is only placed on white surfaces;
@@ -80,8 +84,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .nav-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
 .nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
 .nav-links a { display: block; white-space: nowrap; padding: 8px 11px; border-radius: var(--r-sm); text-decoration: none; color: var(--ink-2); font-weight: 700; font-size: .95rem; }
-.nav-links a:hover { background: var(--blue-soft); color: var(--ink); }
-.nav-links a[aria-current="page"] { color: var(--ink); background: var(--blue-soft); }
+.nav-links a:hover { background: var(--blue-soft); color: var(--blue-deep); }
+.nav-links a[aria-current="page"] { color: var(--blue-deep); background: var(--blue-soft); box-shadow: inset 0 -2px 0 var(--blue); }
 .nav-me { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
 .me-chip { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; color: var(--ink); font-size: .88rem; white-space: nowrap; }
 .me-chip .lv { background: var(--hl); border-radius: 999px; padding: 1px 9px; font-weight: 700; }
@@ -98,10 +102,13 @@ p { margin: 0 0 1em; max-width: 68ch; }
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────────── */
-.site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 32px 0; font-size: .92rem; color: var(--ink-2); }
+.site-footer { border-top: 4px solid var(--kmutt-orange); background: var(--blue-deep); padding: 36px 0; font-size: .92rem; color: #d9def0; }
+.site-footer h2 { color: #fff; }
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: var(--hl); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 .site-footer h2 { font-size: 1rem; margin-bottom: .4em; }
-.footer-logo { display: block; height: 84px; width: auto; margin: -10px 0 2px -10px; mix-blend-mode: multiply; }
+.footer-logo { display: block; height: 76px; width: auto; margin: 0 0 12px; background: #fff; border-radius: 12px; padding: 2px 4px; }   /* the logo file has a white background, so it sits on a white tile */
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li + li { margin-top: 4px; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
@@ -111,9 +118,9 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .btn-primary { background: var(--brand); color: #fff; }
 .btn-primary:hover { background: var(--brand-hover); color: #fff; }
 .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue-deep); }
 .btn-quiet { background: transparent; color: var(--ink-2); padding-left: 10px; padding-right: 10px; }
-.btn-quiet:hover { background: var(--blue-soft); color: var(--ink); }
+.btn-quiet:hover { background: var(--blue-soft); color: var(--blue-deep); }
 .btn-danger { background: var(--surface); color: var(--bad); border-color: #efc2be; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn-sm { padding: 7px 13px; font-size: .9rem; }
@@ -145,7 +152,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .empty { text-align: center; padding: 36px 20px; color: var(--ink-2); border: 2px dashed var(--line-strong); border-radius: var(--r-lg); background: rgba(255,255,255,.6); }
 
 /* ── Toast ────────────────────────────────────────────────────────────────── */
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; box-shadow: 0 10px 30px rgba(28,39,84,.25); max-width: calc(100% - 32px); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; box-shadow: 0 10px 30px rgba(53,58,64,.25); max-width: calc(100% - 32px); }
 .toast b { color: var(--hl); }
 
 /* ── Home ─────────────────────────────────────────────────────────────────── */
@@ -193,7 +200,7 @@ code { font-size: .9em; background: var(--blue-soft); padding: 1px 6px; border-r
 .col-card h2 { font-size: 1.25rem; margin-bottom: 4px; }
 .col-card > p { color: var(--ink-2); font-size: .95rem; }
 .link-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 700; background: var(--paper); }
-.link-row:hover { border-color: var(--ink); color: var(--ink); background: var(--surface); }
+.link-row:hover { border-color: var(--blue); color: var(--blue-deep); background: var(--surface); }
 .link-row .meta { font-weight: 400; font-size: .85rem; color: var(--muted); text-align: right; }
 .subject-banner { margin-top: 28px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--blue-soft); }
 .subject-banner svg { display: block; width: 100%; height: auto; }
@@ -382,12 +389,12 @@ a.dot.is-right, a.dot.is-wrong { color: #fff; }
 .log ol { margin: 0; padding: 4px 16px 12px 36px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .84rem; }
 .log ol li { padding: 2px 0; }
 .log .fields { padding: 0 16px 6px 16px; font-size: .86rem; color: var(--ink-2); }
-pre.raw { background: #1c2754; color: #f4f6fb; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; max-height: 420px; }
+pre.raw { background: #2b2f34; color: #f4f6fb; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; max-height: 420px; }
 .live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--good); margin-right: 6px; }
 [hidden] { display: none !important; }
 
 /* Code shown in Programming questions */
-pre.code { margin: 6px 0 18px; padding: 14px 16px; background: #1c2754; color: #f4f6fb; border-radius: 10px; overflow-x: auto;
+pre.code { margin: 6px 0 18px; padding: 14px 16px; background: #2b2f34; color: #f4f6fb; border-radius: 10px; overflow-x: auto;
   font: 500 .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4; white-space: pre; }
 pre.code code { font: inherit; color: inherit; background: none; padding: 0; }
 .item .body pre.code { margin-top: 0; }
