@@ -400,3 +400,62 @@ pre.code code { font: inherit; color: inherit; background: none; padding: 0; }
 .item .body pre.code { margin-top: 0; }
 .opt code, .ex code { font-family: ui-monospace, Menlo, Consolas, monospace; }
 .rec .btn { white-space: normal; text-align: left; }
+
+
+/* ── Richer look (KMUTT x CPE) ─────────────────────────────────────────────
+   The KMUTT dotted cross (from the logo) as a pattern, an indigo title band on
+   every page, and cards with a little depth. Delete this block to go back to
+   the plain version. */
+body {
+  background-color: #f3f5f9;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%23636a73' fill-opacity='0.16'><circle cx='36' cy='36' r='1.9'/><circle cx='41' cy='36' r='1.5'/><circle cx='31' cy='36' r='1.5'/><circle cx='36' cy='41' r='1.5'/><circle cx='36' cy='31' r='1.5'/><circle cx='46' cy='36' r='1.2'/><circle cx='26' cy='36' r='1.2'/><circle cx='36' cy='46' r='1.2'/><circle cx='36' cy='26' r='1.2'/><circle cx='51' cy='36' r='0.9'/><circle cx='21' cy='36' r='0.9'/><circle cx='36' cy='51' r='0.9'/><circle cx='36' cy='21' r='0.9'/></g></svg>");
+  background-size: 72px 72px;
+}
+main { overflow-x: clip; }
+
+/* Title band: full width, CPE indigo, orange line underneath */
+.page-head { position: relative; isolation: isolate; padding: 34px 0 30px; margin-bottom: 34px; color: #fff; }
+.page-head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><g fill='%23ffffff' fill-opacity='0.14'><circle cx='32' cy='32' r='1.9'/><circle cx='37' cy='32' r='1.5'/><circle cx='27' cy='32' r='1.5'/><circle cx='32' cy='37' r='1.5'/><circle cx='32' cy='27' r='1.5'/><circle cx='42' cy='32' r='1.2'/><circle cx='22' cy='32' r='1.2'/><circle cx='32' cy='42' r='1.2'/><circle cx='32' cy='22' r='1.2'/><circle cx='47' cy='32' r='0.9'/><circle cx='17' cy='32' r='0.9'/><circle cx='32' cy='47' r='0.9'/><circle cx='32' cy='17' r='0.9'/></g></svg>") 0 0 / 64px 64px, linear-gradient(100deg, #3d4880 0%, #475598 55%, #4e5fa7 100%);
+  border-bottom: 4px solid var(--kmutt-orange);
+}
+.page-head h1 { color: #fff; margin-bottom: .3em; }
+.page-head p, .page-head .lead { color: #e3e7f7; }
+.page-head a { color: #fff; }
+.page:has(> .page-head:first-child) { padding-top: 0; }
+/* a "← back" link right above the title joins the band */
+.page > p:first-child:has(+ .page-head) { position: relative; isolation: isolate; margin: 0; padding: 18px 0 0; }
+.page > p:first-child:has(+ .page-head)::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: linear-gradient(100deg, #3d4880 0%, #475598 55%, #4e5fa7 100%); }
+.page > p:first-child:has(+ .page-head) a { color: #fff; font-weight: 700; }
+.page:has(> p:first-child + .page-head) { padding-top: 0; }
+.page > p:first-child + .page-head { padding-top: 8px; }
+
+/* Home hero: soft KMUTT orange and CPE indigo light behind the pattern */
+.hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(78,95,167,.16), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 10%, rgba(231,85,47,.13), transparent 70%);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Headings on the home page get the dotted cross as a marker */
+.section h2 { display: flex; align-items: center; gap: 12px; }
+.section h2::before { content: ""; flex: none; width: 30px; height: 30px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><g fill='%23e7552f' fill-opacity='1'><circle cx='17' cy='17' r='1.9'/><circle cx='22' cy='17' r='1.5'/><circle cx='12' cy='17' r='1.5'/><circle cx='17' cy='22' r='1.5'/><circle cx='17' cy='12' r='1.5'/><circle cx='27' cy='17' r='1.2'/><circle cx='7' cy='17' r='1.2'/><circle cx='17' cy='27' r='1.2'/><circle cx='17' cy='7' r='1.2'/><circle cx='32' cy='17' r='0.9'/><circle cx='2' cy='17' r='0.9'/><circle cx='17' cy='32' r='0.9'/><circle cx='17' cy='2' r='0.9'/></g></svg>") center / contain no-repeat; }
+
+/* Cards: a little depth */
+.panel, .subject-card, .col-card, .steps li, .side, .why-card, .member, .diff {
+  box-shadow: 0 1px 2px rgba(53,58,64,.05), 0 10px 28px -16px rgba(53,58,64,.28);
+}
+.subject-card { border-top: 4px solid var(--kmutt-orange); transition: transform .18s ease, box-shadow .18s ease; }
+.subject-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(53,58,64,.06), 0 18px 36px -18px rgba(68,80,136,.45); }
+.subject-card .art { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g fill='%234e5fa7' fill-opacity='0.14'><circle cx='24' cy='24' r='1.9'/><circle cx='29' cy='24' r='1.5'/><circle cx='19' cy='24' r='1.5'/><circle cx='24' cy='29' r='1.5'/><circle cx='24' cy='19' r='1.5'/><circle cx='34' cy='24' r='1.2'/><circle cx='14' cy='24' r='1.2'/><circle cx='24' cy='34' r='1.2'/><circle cx='24' cy='14' r='1.2'/><circle cx='39' cy='24' r='0.9'/><circle cx='9' cy='24' r='0.9'/><circle cx='24' cy='39' r='0.9'/><circle cx='24' cy='9' r='0.9'/></g></svg>") 0 0 / 48px 48px, var(--blue-soft); }
+.col-card { border-top: 3px solid var(--blue); }
+.diff:hover { border-color: var(--blue); transform: translateY(-2px); }
+.diff { transition: transform .15s ease, border-color .15s ease; }
+.steps li::before { background: var(--blue); }
+
+/* Footer: the pattern, very faint */
+.site-footer { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%23ffffff' fill-opacity='0.07'><circle cx='36' cy='36' r='1.9'/><circle cx='41' cy='36' r='1.5'/><circle cx='31' cy='36' r='1.5'/><circle cx='36' cy='41' r='1.5'/><circle cx='36' cy='31' r='1.5'/><circle cx='46' cy='36' r='1.2'/><circle cx='26' cy='36' r='1.2'/><circle cx='36' cy='46' r='1.2'/><circle cx='36' cy='26' r='1.2'/><circle cx='51' cy='36' r='0.9'/><circle cx='21' cy='36' r='0.9'/><circle cx='36' cy='51' r='0.9'/><circle cx='36' cy='21' r='0.9'/></g></svg>") 0 0 / 72px 72px, var(--blue-deep); }
+
+@media (prefers-reduced-motion: reduce) { .subject-card, .diff { transition: none; } .subject-card:hover, .diff:hover { transform: none; } }
