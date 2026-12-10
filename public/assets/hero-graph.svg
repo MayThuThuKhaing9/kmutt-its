@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" role="img" aria-label="Graph of a curve with the area under it shaded in yellow">
 <style>@media (prefers-reduced-motion: no-preference){.fill{animation:f 1.8s .3s cubic-bezier(.3,.7,.3,1) both}@keyframes f{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}</style>
 <g stroke="#e3e7ef" stroke-width="1"><line x1="50" y1="70" x2="500" y2="70"/><line x1="50" y1="130" x2="500" y2="130"/><line x1="50" y1="190" x2="500" y2="190"/><line x1="50" y1="250" x2="500" y2="250"/></g>
-<path class="fill" d="M110 236 C 170 200, 210 120, 270 112 S 380 150, 430 92 L 430 290 L 110 290 Z" fill="#ffe45c"/>
-<line x1="50" y1="290" x2="505" y2="290" stroke="#1c2754" stroke-width="2.5"/><line x1="50" y1="40" x2="50" y2="290" stroke="#1c2754" stroke-width="2.5"/>
-<path d="M60 268 C 90 262, 100 250, 110 236 C 170 200, 210 120, 270 112 S 380 150, 430 92 C 455 70, 475 66, 500 62" fill="none" stroke="#2b4c9b" stroke-width="4.5" stroke-linecap="round"/>
-<line x1="110" y1="236" x2="110" y2="290" stroke="#1c2754" stroke-width="2" stroke-dasharray="5 5"/><line x1="430" y1="92" x2="430" y2="290" stroke="#1c2754" stroke-width="2" stroke-dasharray="5 5"/>
-<text x="104" y="314" font-family="sans-serif" font-size="18" fill="#1c2754">a</text><text x="424" y="314" font-family="sans-serif" font-size="18" fill="#1c2754">b</text>
-<text x="196" y="236" font-family="sans-serif" font-weight="700" font-size="30" fill="#1c2754">∫ₐᵇ f(x) dx</text></svg>
+<path class="fill" d="M110 236 C 170 200, 210 120, 270 112 S 380 150, 430 92 L 430 290 L 110 290 Z" fill="#f8d764"/>
+<line x1="50" y1="290" x2="505" y2="290" stroke="#353a40" stroke-width="2.5"/><line x1="50" y1="40" x2="50" y2="290" stroke="#353a40" stroke-width="2.5"/>
+<path d="M60 268 C 90 262, 100 250, 110 236 C 170 200, 210 120, 270 112 S 380 150, 430 92 C 455 70, 475 66, 500 62" fill="none" stroke="#4e5fa7" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="110" y1="236" x2="110" y2="290" stroke="#353a40" stroke-width="2" stroke-dasharray="5 5"/><line x1="430" y1="92" x2="430" y2="290" stroke="#353a40" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="104" y="314" font-family="sans-serif" font-size="18" fill="#353a40">a</text><text x="424" y="314" font-family="sans-serif" font-size="18" fill="#353a40">b</text>
+<text x="196" y="236" font-family="sans-serif" font-weight="700" font-size="30" fill="#353a40">∫ₐᵇ f(x) dx</text></svg>
