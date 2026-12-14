@@ -38,7 +38,7 @@ void handle_home(Request *req, Response *res) {
                "<div class=\"feature-row\"><h3>Practice tests and quizzes</h3><p>3 topics per subject, plus two mixed quizzes that cover everything.</p><a href=\"/subjects\">See subjects</a></div>"
                "<div class=\"feature-row\"><h3>Focus Mode</h3><p>A study timer that grows a garden while you work. Every full hour of focus adds a new flower to your collection.</p><a href=\"/focus\">Start focusing</a></div>"
                "<div class=\"feature-row\"><h3>Resource Hub</h3><p>Past exams, quizzes and study guides shared by students, searchable by course code.</p><a href=\"/resources\">Open the hub</a></div>"
-               "<div class=\"feature-row\"><h3>Levels, streaks and badges</h3><p>Earn XP for every test and focus session, keep a daily streak, and uncover your avatar piece by piece.</p><a href=\"/dashboard\">My progress</a></div>"
+               "<div class=\"feature-row\"><h3>Levels, avatars and badges</h3><p>Earn XP for every test and focus session, keep a daily streak, and unlock KMUTT's five O-Ranger mascots as your avatar.</p><a href=\"/dashboard\">My progress</a></div>"
                "<div class=\"feature-row\"><h3>See how it works</h3><p>Watch every request travel through our C server and into the database, live.</p><a href=\"/admin\">Behind the scenes</a></div>"
                "</div></div></section>");
     page_end(b, NULL);
@@ -57,7 +57,7 @@ void handle_about(Request *req, Response *res) {
                "<h2>Why you should join</h2><div class=\"grid-3\">"
                "<div class=\"why-card\"><h3>Every answer is explained</h3><p>Each option has its own explanation, so a wrong answer tells you which mistake you made, not just that you made one.</p></div>"
                "<div class=\"why-card\"><h3>You know what to study next</h3><p>Your results from every test add up into strong and weak topics, with one clear recommendation for your next session.</p></div>"
-               "<div class=\"why-card\"><h3>Studying feels rewarding</h3><p>XP, levels, a daily streak, badges and an avatar that slowly appears make steady practice feel like progress.</p></div>"
+               "<div class=\"why-card\"><h3>Studying feels rewarding</h3><p>XP, levels, a daily streak, badges and O-Ranger avatars to unlock make steady practice feel like progress.</p></div>"
                "</div><h2 style=\"margin-top:44px\">The team</h2><div class=\"team\">"
                "<div class=\"member\"><div class=\"initial\" aria-hidden=\"true\">Z</div><h3>Zen</h3><p>Page layout, navigation and the Focus Mode timer.</p></div>"
                "<div class=\"member\"><div class=\"initial\" aria-hidden=\"true\">Y</div><h3>Yuri</h3><p>The C web server, the database, accounts and the Resource Hub.</p></div>"

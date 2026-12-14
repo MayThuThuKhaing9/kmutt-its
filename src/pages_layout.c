@@ -123,27 +123,17 @@ void page_end(Buf *b, const char *script) {
     buf_add(b, "</body>\n</html>\n");
 }
 
-/* The 16-piece avatar. Pieces newly opened between xp_before and xp_after get a little animation. */
-void render_avatar(Buf *b, int xp_before, int xp_after, int animate) {
+/* The student's avatar: one of KMUTT's five O-Ranger mascots (Formula 15).
+   When animate is on and this test unlocked a new avatar, it pops in. */
+void render_avatar(Buf *b, const char *user_id, int xp_before, int xp_after, int animate) {
     Profile pa, pb;
     level_info(xp_after, &pa);
     level_info(xp_before, &pb);
-    buf_printf(b, "<div class=\"avatar-reveal%s\" role=\"img\" aria-label=\"Avatar: %d of 16 pieces revealed\">"
-                  "<img src=\"/assets/avatar.svg\" alt=\"\"><div class=\"avatar-grid\">",
-               pa.unlocked ? " is-unlocked" : "", pa.level);
-    for (int tile = 0; tile < PIECES; tile++) {
-        int rank = 0;
-        while (REVEAL_ORDER[rank] != tile) rank++;
-        if (rank < pa.level) {
-            int fresh = animate && rank >= pb.level;
-            buf_printf(b, "<div class=\"avatar-tile is-revealed%s\"></div>", fresh ? " just-revealed" : "");
-        } else if (rank == pa.level) {
-            buf_printf(b, "<div class=\"avatar-tile is-next\" style=\"opacity:%.2f\"></div>", 1.0 - 0.6 * pa.next_progress);
-        } else {
-            buf_add(b, "<div class=\"avatar-tile\"></div>");
-        }
-    }
-    buf_add(b, "</div></div>");
+    const Avatar *av = avatar_for(user_id ? db_user_avatar(user_id) : NULL, pa.level);
+    int fresh = animate && avatars_unlocked(pa.level) > avatars_unlocked(pb.level);
+    buf_printf(b, "<div class=\"avatar-reveal%s%s\" role=\"img\" aria-label=\"Avatar: %s, %s\">"
+                  "<img src=\"/assets/avatars/%s.jpg\" alt=\"\"><span class=\"avatar-name\">%s</span></div>",
+               fresh ? " just-unlocked" : "", pa.unlocked ? " is-unlocked" : "", av->name, av->title, av->key, av->name);
 }
 
 void render_level_bar(Buf *b, const Profile *p) {

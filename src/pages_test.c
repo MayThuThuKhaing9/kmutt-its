@@ -319,15 +319,19 @@ void handle_test_report(Request *req, Response *res) {
     buf_html(b, title); buf_printf(b, " · %s · finished %s</p></div>", diff_name(a->difficulty), when);
 
     buf_add(b, "<section class=\"panel report-top\">");
-    render_avatar(b, xp_before, me->profile.xp, animate);
+    render_avatar(b, me->user->id, xp_before, me->profile.xp, animate);
     buf_printf(b, "<div><div class=\"big-score\">%d<small> / %d correct</small></div><p class=\"xp-line\">", a->correct, a->total);
     buf_printf(b, "Score %d%% %s · this attempt is worth <b>%d XP</b>. ", pct, pct >= PASS_PCT ? "(passed)" : "(60% passes)", a->points_raw);
     if (a->points_awarded > 0) buf_printf(b, "You earned <mark>+%d XP</mark>", a->points_awarded);
     else buf_add(b, "No new XP: your best score on this test and level is already this high or higher.");
     buf_add(b, "</p>");
     if (is_latest && me->profile.level > before.level)
-        buf_printf(b, "<p class=\"xp-line\"><mark>Level up! Level %d</mark> %d new avatar piece%s revealed.</p>",
-                   me->profile.level, me->profile.level - before.level, me->profile.level - before.level == 1 ? "" : "s");
+        buf_printf(b, "<p class=\"xp-line\"><mark>Level up! Level %d</mark></p>", me->profile.level);
+    if (is_latest)
+        for (int i = 0; i < NAVATARS; i++)
+            if (before.level < AVATARS[i].level && me->profile.level >= AVATARS[i].level)
+                buf_printf(b, "<p class=\"xp-line\"><span class=\"pill pill-hl\">New avatar</span> You unlocked <b>%s</b> (%s). "
+                              "<a href=\"/dashboard#avatars\">Choose your avatar</a></p>", AVATARS[i].name, AVATARS[i].title);
     render_level_bar(b, &me->profile);
     for (int i = 0; i < NBADGES; i++) if (now_b[i].earned && !before_b[i].earned) {
         buf_printf(b, "<p class=\"xp-line\"><span class=\"pill pill-hl\">New badge</span> <b>%s</b>: %s</p>", now_b[i].name, now_b[i].description);

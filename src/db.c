@@ -14,6 +14,7 @@ Session  *sessions = NULL;  int nsessions = 0;  static int cap_sessions = 0;
 Attempt  *attempts = NULL;  int nattempts = 0;  static int cap_attempts = 0;
 Focus    *focus = NULL;     int nfocus = 0;     static int cap_focus = 0;
 Resource *resources = NULL; int nresources = 0; static int cap_resources = 0;
+AvatarPick *avatar_picks = NULL; int navatar_picks = 0; static int cap_avatar_picks = 0;
 
 #define GROW(arr, n, cap) do { if ((n) >= (cap)) { (cap) = (cap) ? (cap) * 2 : 64; (arr) = xrealloc((arr), sizeof *(arr) * (size_t)(cap)); } } while (0)
 
@@ -47,6 +48,7 @@ static const char *HEADER_USERS     = "# id\tname\temail\tsalt\tpassword_hash\tc
 static const char *HEADER_SESSIONS  = "# token\tuser_id\tcreated\n";
 static const char *HEADER_ATTEMPTS  = "# id\tuser_id\tkind\tsubject\ttopic\tquiz_no\tdifficulty\tstarted\tfinished\ttotal\tcorrect\tpoints_raw\tpoints_awarded\tanswers\n";
 static const char *HEADER_FOCUS     = "# user_id\tstarted\tminutes\n";
+static const char *HEADER_AVATARS   = "# user_id\tavatar\tchosen\n";
 static const char *HEADER_RESOURCES = "# id\ttitle\tsubject\tcourse_code\tcategory\tkind\tfile_or_link\tfile_type\tfile_size\tuploaded_by\tuploader_name\tcreated\n";
 
 static void parse_answers(Attempt *a, const char *text) {
@@ -153,6 +155,15 @@ void db_load(void) {
         fclose(fp);
     }
     if (fresh) seed_resources();
+    if ((fp = open_table("avatars", HEADER_AVATARS))) {
+        while (fgets(line, sizeof line, fp)) {
+            if (split_tabs(line, f, 16) < 3) continue;
+            GROW(avatar_picks, navatar_picks, cap_avatar_picks);
+            AvatarPick *x = &avatar_picks[navatar_picks++];
+            copy_field(x->user_id, sizeof x->user_id, f[0]); copy_field(x->avatar, sizeof x->avatar, f[1]); x->chosen = atoll(f[2]);
+        }
+        fclose(fp);
+    }
 }
 
 /* ── Appending one line ──────────────────────────────────────────────── */
@@ -213,6 +224,14 @@ void db_add_resource(const Resource *r) {
     buf_free(&b);
 }
 
+void db_add_avatar_pick(const AvatarPick *x) {
+    GROW(avatar_picks, navatar_picks, cap_avatar_picks);
+    avatar_picks[navatar_picks++] = *x;
+    char line[120];
+    snprintf(line, sizeof line, "%s\t%s\t%lld\n", x->user_id, x->avatar, x->chosen);
+    append_line("avatars", line);
+}
+
 /* ── Deleting = rewrite the whole file without that line ─────────────── */
 void db_delete_session(const char *token) {
     int j = 0;
@@ -252,6 +271,10 @@ User *db_user_by_token(const char *t) {
 }
 Attempt *db_attempt_by_id(const char *id) { for (int i = nattempts - 1; i >= 0; i--) if (streq(attempts[i].id, id)) return &attempts[i]; return NULL; }
 Resource *db_resource_by_id(const char *id) { for (int i = 0; i < nresources; i++) if (streq(resources[i].id, id)) return &resources[i]; return NULL; }
+const char *db_user_avatar(const char *uid) {
+    for (int i = navatar_picks - 1; i >= 0; i--) if (streq(avatar_picks[i].user_id, uid)) return avatar_picks[i].avatar;
+    return NULL;
+}
 
 int db_user_attempts(const char *uid, const Attempt **out, int max) {
     int n = 0;

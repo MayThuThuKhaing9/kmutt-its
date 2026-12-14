@@ -35,6 +35,7 @@ static const Route ROUTES[] = {
     { "GET",  "/test/report",       handle_test_report },
     { "GET",  "/dashboard",         handle_dashboard },
     { "POST", "/dashboard/sample",  handle_sample_data },
+    { "POST", "/avatar/choose",     handle_avatar_choose },
     { "GET",  "/focus",             handle_focus },
     { "POST", "/focus/start",       handle_focus_start },
     { "POST", "/focus/complete",    handle_focus_complete },

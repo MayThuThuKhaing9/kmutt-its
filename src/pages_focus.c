@@ -97,7 +97,8 @@ void handle_focus(Request *req, Response *res) {
     for (int n = 0; n < NFLOWERS; n++) if (counts[n]) buf_printf(b, "<li class=\"pill\">%s ×%d</li>", FLOWER_NAMES[n], counts[n]);
     buf_add(b, "</ul></section></div>"
                "<script src=\"/js/garden/flowers.js\"></script><script src=\"/js/garden/garden.js\"></script>"
-               "<script src=\"/js/garden/timer.js\"></script><script src=\"/js/garden/collection.js\"></script>\n");
+               "<script src=\"/js/garden/timer.js\"></script><script src=\"/js/garden/collection.js\"></script>"
+               "<script src=\"/js/focus-start.js\"></script>\n");
     page_end(b, "/js/focus.js");
 }
 

@@ -10,6 +10,7 @@
  *   data/attempts.txt    every finished test and quiz
  *   data/focus.txt       every finished focus session
  *   data/resources.txt   Resource Hub entries   (the files are in data/uploads/)
+ *   data/avatars.txt     which avatar each student picked (the newest line wins)
  *
  * When the server starts, db_load() reads every file into arrays in memory.
  * Adding a record appends one line to the file; deleting rewrites the file.
@@ -77,12 +78,19 @@ typedef struct {
     long long created;
 } Resource;
 
+typedef struct {
+    char user_id[24];
+    char avatar[16];        /* "o-ro" "pi" "int" "prof" "colly" */
+    long long chosen;
+} AvatarPick;
+
 /* The tables, loaded in memory. */
 extern User     *users;     extern int nusers;
 extern Session  *sessions;  extern int nsessions;
 extern Attempt  *attempts;  extern int nattempts;
 extern Focus    *focus;     extern int nfocus;
 extern Resource *resources; extern int nresources;
+extern AvatarPick *avatar_picks; extern int navatar_picks;
 
 void db_load(void);                         /* read all files (creates them the first time) */
 
@@ -91,6 +99,7 @@ void     db_add_session(const Session *s);
 Attempt *db_add_attempt(const Attempt *a);
 void     db_add_focus(const Focus *f);
 void     db_add_resource(const Resource *r);
+void     db_add_avatar_pick(const AvatarPick *p);
 void     db_delete_session(const char *token);
 void     db_delete_resource(const char *id);
 
@@ -99,6 +108,7 @@ User     *db_user_by_email(const char *email);
 User     *db_user_by_token(const char *token);
 Attempt  *db_attempt_by_id(const char *id);
 Resource *db_resource_by_id(const char *id);
+const char *db_user_avatar(const char *user_id);   /* the avatar they picked last, or NULL */
 
 /* One user's rows, oldest first. Returns how many were put in out[]. */
 int db_user_attempts(const char *user_id, const Attempt **out, int max);

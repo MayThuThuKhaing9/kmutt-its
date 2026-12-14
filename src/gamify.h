@@ -1,5 +1,5 @@
 /*
- * gamify.h — XP, Level, avatar, streak and badges (Owner: Huffle)
+ * gamify.h — XP, Level, avatars, streak and badges (Owner: Huffle)
  * Formulas 4–9 in the Formula Guide. Nothing here is saved: every number is
  * worked out fresh from the attempts and focus sessions in the database.
  */
@@ -17,6 +17,7 @@
 #define PASS_PCT         60     /* a test is "passed" at 60% or more        */
 #define NBADGES          9
 #define NFLOWERS         12     /* garden collection: flower n = n full hours in one focus session */
+#define NAVATARS         5      /* KMUTT's O-Ranger mascots, unlocked by level */
 
 extern const int REVEAL_ORDER[PIECES];   /* which avatar piece opens first */
 
@@ -45,6 +46,22 @@ int  best_streak(const int *days, int n);
 int  activity_days(const Attempt **a, int na, const Focus **f, int nf, int *out, int max);
 void profile_compute(Profile *p, const Attempt **a, int na, const Focus **f, int nf, long long now);
 void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus **f, int nf);
+
+/* Formula 15: avatars. KMUTT's five O-Ranger mascots are unlocked by level
+   (Level 0, 4, 8, 12 and 16 = 0, 1,000, 2,000, 3,000 and 4,000 XP). A student shows
+   the avatar they picked; until they pick one, the newest one they unlocked. */
+typedef struct {
+    const char *key;        /* "o-ro" … also the picture: /assets/avatars/<key>.jpg and <key>-card.jpg */
+    const char *name;       /* "O-RO"                     */
+    const char *title;      /* "Orange Robot"             */
+    const char *role;       /* one line about who they are */
+    int level;              /* level that unlocks it      */
+} Avatar;
+extern const Avatar AVATARS[NAVATARS];
+int avatars_unlocked(int level);                       /* how many are unlocked at this level */
+const Avatar *avatar_by_key(const char *key);          /* NULL if there is no such avatar */
+const Avatar *avatar_for(const char *chosen, int level);  /* the one to show */
+const Avatar *avatar_next(int level);                  /* next one to unlock, NULL when all are */
 
 /* Formula 14: the flower collection. Flower n (1..12) is earned by every focus session
    with at least n full hours of focus; counts[n-1] = how many times it was earned. */

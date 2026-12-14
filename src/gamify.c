@@ -122,7 +122,7 @@ void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus *
         { "focus-starter",  "Focus Starter",  "Finish your first focus session (10+ min)",   focus_sessions, 1,   0 },
         { "focus-master",   "Focus Master",   "Study 5 hours in total with the Focus Timer", focus_minutes,  300, 0 },
         { "on-fire",        "On Fire",        "Study 7 days in a row",                       p.best_streak,  7,   0 },
-        { "fully-revealed", "Fully Revealed", "Reach Level 16 and unlock the whole avatar",  p.level,        16,  0 },
+        { "fully-revealed", "Fully Revealed", "Reach Level 16 and unlock all 5 avatars",     p.level,        16,  0 },
     };
     for (int i = 0; i < NBADGES; i++) {
         out[i] = list[i];
@@ -145,4 +145,34 @@ int flower_collection(int counts[NFLOWERS], const Focus **f, int nf) {
     }
     for (int n = 0; n < NFLOWERS; n++) if (counts[n]) kinds++;
     return kinds;
+}
+
+/* ── Formula 15: avatars (KMUTT's O-Ranger mascots) ──────────────────── */
+const Avatar AVATARS[NAVATARS] = {
+    { "o-ro",  "O-RO",  "Orange Robot",      "Stands for every KMUTT student, learning through science and technology.", 0 },
+    { "pi",    "PI",    "Pioneer",           "The explorer ant, always ready to go and discover new ideas.",              4 },
+    { "int",   "INT",   "Integrity",         "The volunteer ant, who uses science and technology honestly to help society.", 8 },
+    { "prof",  "PROF",  "Professional",      "The researcher ant, who loves experimenting with technology like a pro.",   12 },
+    { "colly", "COLLY", "Collective Impact", "The queen ant, who brings everyone together to create something great.",    16 },
+};
+
+int avatars_unlocked(int level) {
+    int n = 0;
+    for (int i = 0; i < NAVATARS; i++) if (level >= AVATARS[i].level) n++;
+    return n;
+}
+const Avatar *avatar_by_key(const char *key) {
+    if (!key) return NULL;
+    for (int i = 0; i < NAVATARS; i++) if (strcmp(AVATARS[i].key, key) == 0) return &AVATARS[i];
+    return NULL;
+}
+const Avatar *avatar_for(const char *chosen, int level) {
+    const Avatar *a = avatar_by_key(chosen);
+    if (a && level >= a->level) return a;                 /* their pick, if it is unlocked */
+    int n = avatars_unlocked(level);
+    return &AVATARS[n > 0 ? n - 1 : 0];                   /* otherwise the newest one unlocked */
+}
+const Avatar *avatar_next(int level) {
+    for (int i = 0; i < NAVATARS; i++) if (level < AVATARS[i].level) return &AVATARS[i];
+    return NULL;
 }

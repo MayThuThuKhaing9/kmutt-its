@@ -167,6 +167,14 @@ void handle_admin(Request *req, Response *res) {
         buf_printf(b, "</td><td>%s</td><td>", r->category); buf_html(b, r->target); buf_printf(b, "</td><td class=\"num\">%lld</td></tr>", r->file_size);
     }
     table_end(b, shown, nresources);
+
+    shown = 0;
+    table_head(b, "Avatar picks", "avatars", navatar_picks, "<th>user</th><th>avatar</th><th>chosen</th>");
+    for (int i = navatar_picks - 1; i >= 0 && shown < 10; i--, shown++) {
+        char d[40]; time_str(avatar_picks[i].chosen, d, sizeof d);
+        buf_printf(b, "<tr><td>%s</td><td>", avatar_picks[i].user_id); buf_html(b, avatar_picks[i].avatar); buf_printf(b, "</td><td>%s</td></tr>", d);
+    }
+    table_end(b, shown, navatar_picks);
     buf_add(b, "</div>");
 
     /* 4. JSON API */
@@ -183,8 +191,8 @@ void handle_admin_raw(Request *req, Response *res) {
     Me *me = me_load(req);
     if (!admin_ok(req)) { admin_key_page(req, res, me); return; }
     const char *table = q_get(req, "table");
-    const char *ok[5] = { "users", "sessions", "attempts", "focus", "resources" };
-    int valid = 0; for (int i = 0; i < 5; i++) if (streq(table, ok[i])) valid = 1;
+    const char *ok[6] = { "users", "sessions", "attempts", "focus", "resources", "avatars" };
+    int valid = 0; for (int i = 0; i < 6; i++) if (streq(table, ok[i])) valid = 1;
     if (!valid) { handle_not_found(req, res); return; }
     FILE *fp = fopen(db_file_path(table), "rb");
     Buf text; buf_init(&text);

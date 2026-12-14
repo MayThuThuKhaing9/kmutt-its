@@ -32,7 +32,7 @@ void page_start(Buf *b, const Request *req, Response *res, const char *title, co
 void page_end(Buf *b, const char *script);        /* script: "/js/focus.js" or NULL  */
 
 /* Shared pieces */
-void render_avatar(Buf *b, int xp_before, int xp_after, int animate);
+void render_avatar(Buf *b, const char *user_id, int xp_before, int xp_after, int animate);
 void render_level_bar(Buf *b, const Profile *p);
 void render_empty(Buf *b, const char *title, const char *text, const char *link, const char *link_text);
 const char *category_name(const char *cat);
@@ -58,6 +58,7 @@ void handle_test_run(Request *req, Response *res);
 void handle_test_check(Request *req, Response *res);
 void handle_test_finish(Request *req, Response *res);
 void handle_test_report(Request *req, Response *res);
+void handle_avatar_choose(Request *req, Response *res);
 
 void handle_dashboard(Request *req, Response *res);
 void handle_sample_data(Request *req, Response *res);
