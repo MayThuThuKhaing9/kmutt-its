@@ -84,7 +84,7 @@ src/
   sha256.c / .h       Yuri    password hashing (SHA-256, written in C)
   flowlog.c / .h      Yuri    the live request log for Behind the scenes
   quiz.c / .h         Huffle  question bank, picking questions, grading, Test XP (Formulas 1-3)
-  gamify.c / .h       Huffle  Focus XP, Level, avatar, streak, badges (Formulas 4-9), flower collection (Formula 14)
+  gamify.c / .h       Huffle  Focus XP, Level, streak, badges (Formulas 4-9), flower collection (Formula 14), avatars (Formula 15)
   tracker.c / .h      Julia   mastery, strong/weak, Recommended Review, study time (Formulas 10-13)
   util.c / .h         all     text buffers, dates in Bangkok time, random numbers
   pages_layout.c      Zen     the nav bar, footer, avatar and level bar used on every page
@@ -161,5 +161,6 @@ This runs 45 checks in C: the question file (405 questions, exactly 15 in every 
 - Test runs in progress and focus timers are kept in memory, so restarting the server cancels them. Finished tests and sessions are saved in files.
 - Focus Mode is a garden: press Start (Focus counts up, or Pomodoro with study and rest times) and a new flower grows for every full hour. Press Stop to save. The browser says how long you focused, and C checks it against the server's clock, so a session can never be longer than the time that really passed. Leaving the page mid-session saves the time so far.
 - **Flower collection (Formula 14):** a session with *n* full hours of focus earns flower *n* (1 = Sunflower … 12 = Jacaranda). It is worked out in C from `data/focus.txt`, like XP, so it follows your account to any device.
+- **Avatars (Formula 15):** KMUTT's five O-Ranger mascots are unlocked by level: O-RO at Level 0, PI at Level 4 (1,000 XP), INT at Level 8 (2,000 XP), PROF at Level 12 (3,000 XP) and COLLY at Level 16 (4,000 XP). Students pick any unlocked one under **My avatars** on My progress; until they pick, they show the newest one. Each pick is one line in `data/avatars.txt` (the newest line wins). The pictures are in `public/assets/avatars/` (`<name>.jpg` for the avatar, `<name>-card.jpg` for the full card).
 - **Presentation mode** (link on the Focus page) runs the timer 60× faster, so a new flower grows every minute; turn it off for real studying.
 - The `data/` folder is not uploaded to GitHub (see `.gitignore`), so every computer and every codespace keeps its own accounts.
