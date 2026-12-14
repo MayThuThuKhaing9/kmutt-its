@@ -1,11 +1,12 @@
-/* avatar-reveal.css — the 16-piece avatar reveal (Huffle). */
+/* avatar-reveal.css — avatars: KMUTT's five O-Ranger mascots (Huffle). */
 .avatar-reveal {
   position: relative;
   width: var(--avatar-size, 200px);
   aspect-ratio: 1;
   border-radius: 16px;
   overflow: hidden;
-  background: #222;
+  background: var(--paper, #f4f5f8);
+  border: 3px solid var(--ink, #2f343a);
 }
 .avatar-reveal img {
   position: absolute;
@@ -15,41 +16,66 @@
   object-fit: cover;
   display: block;
 }
-.avatar-grid {
+.avatar-name {
   position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-}
-.avatar-tile {
-  /* Hidden: blurred and mostly covered — you can tell something is there. */
-  background: rgba(28, 30, 46, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  outline: 1px solid rgba(255, 255, 255, 0.06);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.avatar-tile.is-next {
-  /* opacity is set inline from the next-piece progress f */
-  outline-color: rgba(255, 202, 40, 0.55);
-}
-.avatar-tile.is-revealed {
-  opacity: 0;
-  pointer-events: none;
-}
-.avatar-tile.just-revealed {
-  animation: avatar-pop 0.9s ease;
-}
-@keyframes avatar-pop {
-  0%   { opacity: 1; transform: scale(1); background: rgba(255, 202, 40, 0.9); }
-  40%  { opacity: 1; transform: scale(1.12); background: rgba(255, 202, 40, 0.9); }
-  100% { opacity: 0; transform: scale(1); }
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--ink, #2f343a);
+  color: #fff;
+  font-weight: 800;
+  font-size: .9rem;
+  letter-spacing: .02em;
 }
 .avatar-reveal.is-unlocked {
   box-shadow: 0 0 0 4px #ffca28, 0 0 24px rgba(255, 202, 40, 0.7);
 }
+.avatar-reveal.just-unlocked {
+  animation: avatar-pop 1s ease both;
+}
+@keyframes avatar-pop {
+  0%   { transform: scale(.6); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; box-shadow: 0 0 0 6px #ffca28, 0 0 32px rgba(255, 202, 40, .9); }
+  100% { transform: scale(1); }
+}
+
+/* My avatars: the collection on My progress */
+.avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.avatar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--line, #d8dce6);
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  background: var(--surface, #fff);
+}
+.avatar-card.is-current { border: 2px solid var(--ink, #2f343a); box-shadow: 0 0 0 3px var(--hl, #f8d764); }
+.avatar-pic { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--paper, #f4f5f8); margin-bottom: 6px; }
+.avatar-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-card b { font-size: 1.05rem; }
+.avatar-title { font-size: .85rem; font-weight: 700; color: var(--ink-2, #4a4f57); }
+.avatar-role { font-size: .84rem; color: var(--muted, #6b7280); margin-bottom: 6px; }
+.avatar-card form { margin: 2px 0 4px; }
+.avatar-card .pill { align-self: flex-start; }
+/* Locked: a blurred, darkened glimpse with a big "?", so you can guess who is coming next */
+.avatar-card.is-locked { background: var(--paper, #f4f5f8); border-style: dashed; }
+.avatar-card.is-locked .avatar-pic { position: relative; }
+.avatar-card.is-locked .avatar-pic img { filter: grayscale(1) blur(7px) brightness(.55); transform: scale(1.1); }
+.avatar-card.is-locked .avatar-pic::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+.avatar-card.is-locked b, .avatar-card.is-locked .avatar-title { color: var(--muted, #6b7280); }
+
 @media (prefers-reduced-motion: reduce) {
-  .avatar-tile { transition: none; }
-  .avatar-tile.just-revealed { animation: none; }
+  .avatar-reveal.just-unlocked { animation: none; }
 }

@@ -81,3 +81,36 @@
 .session-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 #collection { margin-top: 22px; scroll-margin-top: 90px; }
 .fc-fallback { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── Pomodoro plan: pattern and total (timer.js) ─────────────────────────── */
+.ft-plan-set { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; font-size: .9rem; }
+.ft-plan-set select { font: inherit; padding: 4px 6px; border: 1px solid var(--bd); border-radius: 8px; background: #fff; color: inherit; }
+.ft-plan { margin: 2px 0 0; font-size: .85rem; color: var(--mu); font-weight: 600; }
+.ft-plan:empty { display: none; }
+
+/* ── Start screen: grass, bees and butterflies (focus-start.js) ──────────── */
+.fs-start { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; transition: opacity .5s ease; }
+.fs-start.out { opacity: 0; pointer-events: none; }
+.fs-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fs-card { position: relative; text-align: center; background: rgba(255,255,255,.9); color: #1f3d2b; border-radius: 22px;
+  padding: 22px 30px 26px; width: min(90%, 380px); box-shadow: 0 8px 28px rgba(0,0,0,.16);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.fs-card h2 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.7rem; }
+.fs-card p { margin: 0 0 16px; color: rgba(31,61,43,.75); }
+.fs-go { font: inherit; font-weight: 800; font-size: 1.15rem; border: 0; border-radius: 999px; padding: 12px 44px;
+  background: #3f8a22; color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(63,138,34,.35); }
+.fs-go:hover { background: #357519; }
+.fs-go:focus-visible { outline: 3px solid #1f3d2b; outline-offset: 3px; }
+.fs-start .fs-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fs-sway 4s ease-in-out infinite alternate; }
+@keyframes fs-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.fs-start .fs-bee { animation: fs-bee 9s ease-in-out infinite alternate; }
+@keyframes fs-bee { 0% { transform: translate(0,0); } 30% { transform: translate(40px,-25px); } 60% { transform: translate(-20px,-45px); } 100% { transform: translate(60px,-10px); } }
+.fs-start .fs-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: fs-buzz .12s linear infinite alternate; }
+@keyframes fs-buzz { to { transform: scaleY(.45); } }
+.fs-start .fs-fly { animation: fs-fly 13s ease-in-out infinite alternate; }
+@keyframes fs-fly { 0% { transform: translate(0,0); } 35% { transform: translate(70px,-40px); } 70% { transform: translate(130px,15px); } 100% { transform: translate(190px,-30px); } }
+.fs-start .fs-flap { transform-box: fill-box; transform-origin: 50% 50%; animation: fs-flap .4s ease-in-out infinite alternate; }
+@keyframes fs-flap { to { transform: scaleX(.3); } }
+@media (prefers-reduced-motion: reduce) {
+  .fs-start, .fs-start .fs-sway, .fs-start .fs-bee, .fs-start .fs-wing, .fs-start .fs-fly, .fs-start .fs-flap { animation: none; transition: none; }
+}
