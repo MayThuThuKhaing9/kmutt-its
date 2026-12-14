@@ -123,17 +123,44 @@ void page_end(Buf *b, const char *script) {
     buf_add(b, "</body>\n</html>\n");
 }
 
+/* An avatar picture: sharp when unlocked, big pixels while it is still being revealed. */
+void avatar_img(Buf *b, const Avatar *av, int pct, const char *alt) {
+    int px = avatar_pixels(pct);
+    if (px) buf_printf(b, "<img class=\"px\" src=\"/assets/avatars/px/%s-%d.png\" alt=\"%s\">", av->key, px, alt);
+    else buf_printf(b, "<img src=\"/assets/avatars/%s.jpg\" alt=\"%s\">", av->key, alt);
+}
+
 /* The student's avatar: one of KMUTT's five O-Ranger mascots (Formula 15).
+   Before the first one is unlocked, O-RO shows as pixels that sharpen with XP.
    When animate is on and this test unlocked a new avatar, it pops in. */
 void render_avatar(Buf *b, const char *user_id, int xp_before, int xp_after, int animate) {
-    Profile pa, pb;
-    level_info(xp_after, &pa);
-    level_info(xp_before, &pb);
-    const Avatar *av = avatar_for(user_id ? db_user_avatar(user_id) : NULL, pa.level);
-    int fresh = animate && avatars_unlocked(pa.level) > avatars_unlocked(pb.level);
-    buf_printf(b, "<div class=\"avatar-reveal%s%s\" role=\"img\" aria-label=\"Avatar: %s, %s\">"
-                  "<img src=\"/assets/avatars/%s.jpg\" alt=\"\"><span class=\"avatar-name\">%s</span></div>",
-               fresh ? " just-unlocked" : "", pa.unlocked ? " is-unlocked" : "", av->name, av->title, av->key, av->name);
+    if (xp_after > POINT_CAP) xp_after = POINT_CAP;
+    if (xp_before > POINT_CAP) xp_before = POINT_CAP;
+    int open = avatars_unlocked(xp_after);
+    const Avatar *av = avatar_for(user_id ? db_user_avatar(user_id) : NULL, xp_after);
+    int pct = open ? 100 : avatar_reveal(av, xp_after);
+    int fresh = animate && open > avatars_unlocked(xp_before);
+    buf_printf(b, "<div class=\"avatar-reveal%s%s\" role=\"img\" aria-label=\"Avatar: %s, %s%s\">",
+               fresh ? " just-unlocked" : "", open == NAVATARS ? " is-unlocked" : "", av->name, av->title, pct < 100 ? " (still being revealed)" : "");
+    avatar_img(b, av, pct, "");
+    if (pct < 100) buf_printf(b, "<span class=\"avatar-name\">%s · %d%%</span></div>", av->name, pct);
+    else buf_printf(b, "<span class=\"avatar-name\">%s</span></div>", av->name);
+}
+
+/* "Revealing PI: 37%" with a small pixel picture and a bar. On the test report it
+   also says how much this test revealed. */
+void render_avatar_next(Buf *b, int xp_before, int xp_after) {
+    if (xp_after > POINT_CAP) xp_after = POINT_CAP;
+    if (xp_before > POINT_CAP) xp_before = POINT_CAP;
+    const Avatar *nx = avatar_next(xp_after);
+    if (!nx) { buf_add(b, "<p class=\"avatar-next small\"><b>All 5 avatars revealed!</b></p>"); return; }
+    int pct = avatar_reveal(nx, xp_after), was = avatar_reveal(nx, xp_before);
+    buf_add(b, "<div class=\"avatar-next\"><div class=\"avatar-next-pic\">");
+    avatar_img(b, nx, pct, "");
+    buf_printf(b, "</div><div class=\"avatar-next-text\"><span class=\"small\">Revealing <b>%s</b>: %d%%", nx->name, pct);
+    if (pct > was) buf_printf(b, " <mark>+%d%%</mark>", pct - was);
+    buf_printf(b, "</span><div class=\"avatar-next-bar\"><span style=\"width:%d%%\"></span></div>"
+                  "<span class=\"small muted\">%d XP to unlock %s</span></div></div>", pct, nx->xp - xp_after, nx->name);
 }
 
 void render_level_bar(Buf *b, const Profile *p) {

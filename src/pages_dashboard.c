@@ -6,6 +6,7 @@
  * fits the screen. Hover over a bar or point to see its exact value.
  */
 #include "pages.h"
+static const char *xp_text(int xp, char *out, size_t n);
 
 static const char *label_color(const char *label) {
     if (streq(label, "strong")) return "#1e8e5a";
@@ -144,11 +145,8 @@ void handle_dashboard(Request *req, Response *res) {
     /* Left: profile */
     buf_add(b, "<aside class=\"panel profile\">");
     render_avatar(b, me->user->id, p->xp, p->xp, 0);
-    const Avatar *next = avatar_next(p->level);
-    buf_add(b, "<p class=\"profile-name\">"); buf_html(b, me->user->name);
-    if (next) buf_printf(b, "</p><p class=\"muted small\">Next avatar: <b>%s</b> at Level %d, %d XP to go.</p>",
-                         next->name, next->level, next->level * PER_PIECE - p->xp);
-    else buf_add(b, "</p><p class=\"muted small\">All 5 avatars unlocked!</p>");
+    buf_add(b, "<p class=\"profile-name\">"); buf_html(b, me->user->name); buf_add(b, "</p>");
+    render_avatar_next(b, p->xp, p->xp);
     render_level_bar(b, p);
     buf_printf(b, "<div class=\"stat-row\"><div class=\"stat\"><b>%d</b><span>Total XP</span></div><div class=\"stat\"><b>%d</b><span>Day streak</span></div>"
                   "<div class=\"stat\"><b>%d</b><span>Tests done</span></div></div>", p->xp, p->streak, me->na);
@@ -200,28 +198,34 @@ void handle_dashboard(Request *req, Response *res) {
     buf_add(b, "</div></section>");
 
     /* Avatars (Formula 15) */
-    const Avatar *shown = avatar_for(db_user_avatar(me->user->id), p->level);
+    int axp = p->xp > POINT_CAP ? POINT_CAP : p->xp;
+    const Avatar *shown = avatar_for(db_user_avatar(me->user->id), axp);
+    if (!avatars_unlocked(axp)) shown = NULL;                       /* nothing unlocked yet */
     buf_printf(b, "<section class=\"panel\" id=\"avatars\"><h2>My avatars <span class=\"pill\">%d of %d</span></h2>"
-                  "<p class=\"small muted\">Earn XP from tests, quizzes and Focus Mode to unlock KMUTT's O-Ranger mascots. "
-                  "The more answers you get right, the faster they unlock. Pick any unlocked avatar to show on your profile.</p><div class=\"avatars\">",
-               avatars_unlocked(p->level), NAVATARS);
+                  "<p class=\"small muted\">Every avatar starts as a few big pixels and gets sharper with every XP you earn from tests, quizzes and Focus Mode. "
+                  "The more answers you get right, the faster it shows. At 100%% it is yours: pick any unlocked avatar to show on your profile.</p><div class=\"avatars\">",
+               avatars_unlocked(axp), NAVATARS);
     for (int i = 0; i < NAVATARS; i++) {
         const Avatar *av = &AVATARS[i];
-        int open = p->level >= av->level;
-        buf_printf(b, "<div class=\"avatar-card%s%s\"><div class=\"avatar-pic\"><img src=\"/assets/avatars/%s.jpg\" alt=\"%s\" loading=\"lazy\"></div>"
-                      "<b>%s</b><span class=\"avatar-title\">%s</span>",
-                   open ? "" : " is-locked", av == shown ? " is-current" : "", av->key, open ? av->name : "Locked avatar",
-                   open ? av->name : "???", av->title);
+        int pct = avatar_reveal(av, axp), open = pct >= 100, started = pct > 0 || av == avatar_next(axp);
+        buf_printf(b, "<div class=\"avatar-card%s%s\"><div class=\"avatar-pic\">", open ? "" : " is-locked", av == shown ? " is-current" : "");
+        avatar_img(b, av, pct, open ? av->name : "Avatar still being revealed");
+        buf_printf(b, "</div><b>%s</b><span class=\"avatar-title\">%s</span>", open || started ? av->name : "???", av->title);
         if (open) {
             buf_printf(b, "<span class=\"avatar-role\">%s</span>", av->role);
             if (av == shown) buf_add(b, "<span class=\"pill pill-hl\">Your avatar</span>");
             else buf_printf(b, "<form method=\"post\" action=\"/avatar/choose\"><input type=\"hidden\" name=\"avatar\" value=\"%s\">"
                                "<button class=\"btn btn-secondary btn-sm\">Use %s</button></form>", av->key, av->name);
             buf_printf(b, "<a class=\"small\" href=\"/assets/avatars/%s-card.jpg\" target=\"_blank\" rel=\"noopener\">See the full card</a>", av->key);
+        } else if (started) {
+            char t[16];
+            buf_printf(b, "<span class=\"avatar-role\"><b>%d%% revealed.</b> Unlocks at %s XP, %d XP to go.</span>"
+                          "<div class=\"avatar-next-bar\"><span style=\"width:%d%%\"></span></div>",
+                       pct, xp_text(av->xp, t, sizeof t), av->xp - axp, pct);
         } else {
-            int need = av->level * PER_PIECE;
-            buf_printf(b, "<span class=\"avatar-role\">Unlocks at Level %d (%d,%03d XP). %d XP to go.</span>",
-                       av->level, need / 1000, need % 1000, need - p->xp);
+            char t[16];
+            buf_printf(b, "<span class=\"avatar-role\">Starts revealing after %s. Unlocks at %s XP.</span>",
+                       AVATARS[i - 1].name, xp_text(av->xp, t, sizeof t));
         }
         buf_add(b, "</div>");
     }
@@ -247,6 +251,12 @@ void handle_dashboard(Request *req, Response *res) {
     page_end(b, NULL);
 }
 
+/* 800 → "800", 1600 → "1,600" */
+static const char *xp_text(int xp, char *out, size_t n) {
+    if (xp >= 1000) snprintf(out, n, "%d,%03d", xp / 1000, xp % 1000); else snprintf(out, n, "%d", xp);
+    return out;
+}
+
 /* POST /avatar/choose — save which unlocked avatar the student wants to show. */
 void handle_avatar_choose(Request *req, Response *res) {
     flow_handler("handle_avatar_choose()");
@@ -254,8 +264,8 @@ void handle_avatar_choose(Request *req, Response *res) {
     if (!me) return;
     const Avatar *av = avatar_by_key(f_get(req, "avatar"));
     if (!av) { res_flash(res, "That avatar doesn't exist."); res_redirect(res, "/dashboard#avatars"); return; }
-    if (me->profile.level < av->level) {
-        flow("gamify: %s needs Level %d, this student is Level %d → not saved", av->name, av->level, me->profile.level);
+    if (me->profile.xp < av->xp) {
+        flow("gamify: %s needs %d XP, this student has %d → not saved", av->name, av->xp, me->profile.xp);
         res_flash(res, "That avatar is still locked. Keep earning XP!");
         res_redirect(res, "/dashboard#avatars");
         return;

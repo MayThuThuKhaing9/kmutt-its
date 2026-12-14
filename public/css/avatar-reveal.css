@@ -59,22 +59,20 @@
 .avatar-role { font-size: .84rem; color: var(--muted, #6b7280); margin-bottom: 6px; }
 .avatar-card form { margin: 2px 0 4px; }
 .avatar-card .pill { align-self: flex-start; }
-/* Locked: a blurred, darkened glimpse with a big "?", so you can guess who is coming next */
+/* Still being revealed: big pixels that get sharper with XP */
+.avatar-reveal img.px, .avatar-pic img.px, .avatar-next-pic img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
 .avatar-card.is-locked { background: var(--paper, #f4f5f8); border-style: dashed; }
-.avatar-card.is-locked .avatar-pic { position: relative; }
-.avatar-card.is-locked .avatar-pic img { filter: grayscale(1) blur(7px) brightness(.55); transform: scale(1.1); }
-.avatar-card.is-locked .avatar-pic::after {
-  content: "?";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 4rem;
-  font-weight: 800;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
-}
 .avatar-card.is-locked b, .avatar-card.is-locked .avatar-title { color: var(--muted, #6b7280); }
+
+/* "Revealing PI: 37%" (profile and test report) */
+.avatar-next { display: flex; gap: 12px; align-items: center; margin: 10px 0 14px; }
+.avatar-next-pic { flex: none; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; border: 2px solid var(--ink, #2f343a); background: var(--paper, #f4f5f8); }
+.avatar-next-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-next-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.avatar-next mark { background: var(--hl, #f8d764); padding: 0 6px; border-radius: 6px; font-weight: 800; color: var(--ink, #2f343a); }
+.avatar-next-bar { height: 8px; border-radius: 999px; background: var(--blue-soft, #e6eaf6); overflow: hidden; }
+.avatar-next-bar > span { display: block; height: 100%; background: var(--hl, #f8d764); border-right: 2px solid var(--ink, #2f343a); }
+.avatar-card .avatar-next-bar { margin-bottom: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .avatar-reveal.just-unlocked { animation: none; }

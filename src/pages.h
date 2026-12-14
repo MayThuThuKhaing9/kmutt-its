@@ -33,6 +33,8 @@ void page_end(Buf *b, const char *script);        /* script: "/js/focus.js" or N
 
 /* Shared pieces */
 void render_avatar(Buf *b, const char *user_id, int xp_before, int xp_after, int animate);
+void render_avatar_next(Buf *b, int xp_before, int xp_after);
+void avatar_img(Buf *b, const Avatar *av, int pct, const char *alt);
 void render_level_bar(Buf *b, const Profile *p);
 void render_empty(Buf *b, const char *title, const char *text, const char *link, const char *link_text);
 const char *category_name(const char *cat);

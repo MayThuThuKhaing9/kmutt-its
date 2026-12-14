@@ -329,10 +329,11 @@ void handle_test_report(Request *req, Response *res) {
         buf_printf(b, "<p class=\"xp-line\"><mark>Level up! Level %d</mark></p>", me->profile.level);
     if (is_latest)
         for (int i = 0; i < NAVATARS; i++)
-            if (before.level < AVATARS[i].level && me->profile.level >= AVATARS[i].level)
+            if (xp_before < AVATARS[i].xp && me->profile.xp >= AVATARS[i].xp)
                 buf_printf(b, "<p class=\"xp-line\"><span class=\"pill pill-hl\">New avatar</span> You unlocked <b>%s</b> (%s). "
                               "<a href=\"/dashboard#avatars\">Choose your avatar</a></p>", AVATARS[i].name, AVATARS[i].title);
     render_level_bar(b, &me->profile);
+    render_avatar_next(b, xp_before, me->profile.xp);
     for (int i = 0; i < NBADGES; i++) if (now_b[i].earned && !before_b[i].earned) {
         buf_printf(b, "<p class=\"xp-line\"><span class=\"pill pill-hl\">New badge</span> <b>%s</b>: %s</p>", now_b[i].name, now_b[i].description);
     }

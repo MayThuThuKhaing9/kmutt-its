@@ -47,21 +47,28 @@ int  activity_days(const Attempt **a, int na, const Focus **f, int nf, int *out,
 void profile_compute(Profile *p, const Attempt **a, int na, const Focus **f, int nf, long long now);
 void badges_compute(Badge out[NBADGES], const Attempt **a, int na, const Focus **f, int nf);
 
-/* Formula 15: avatars. KMUTT's five O-Ranger mascots are unlocked by level
-   (Level 0, 4, 8, 12 and 16 = 0, 1,000, 2,000, 3,000 and 4,000 XP). A student shows
-   the avatar they picked; until they pick one, the newest one they unlocked. */
+/* Formula 15: avatars. KMUTT's five O-Ranger mascots are revealed one after another,
+   800 XP each: O-RO from 0 to 800 XP, PI from 800 to 1,600, INT to 2,400, PROF to 3,200
+   and COLLY to 4,000 (Level 16). While an avatar is being revealed it is shown as big
+   pixels that get sharper with every XP; at 100% it is unlocked. A student shows the
+   avatar they picked; until they pick one, the newest one they unlocked. */
+#define AVATAR_XP 800       /* XP to reveal one avatar */
+#define NPIXEL_STEPS 8      /* pixel pictures: 4, 6, 8, 12, 16, 24, 32, 48 pixels wide */
 typedef struct {
     const char *key;        /* "o-ro" … also the picture: /assets/avatars/<key>.jpg and <key>-card.jpg */
     const char *name;       /* "O-RO"                     */
     const char *title;      /* "Orange Robot"             */
     const char *role;       /* one line about who they are */
-    int level;              /* level that unlocks it      */
+    int xp;                 /* XP that unlocks it (fully revealed) */
 } Avatar;
 extern const Avatar AVATARS[NAVATARS];
-int avatars_unlocked(int level);                       /* how many are unlocked at this level */
+extern const int PIXEL_STEPS[NPIXEL_STEPS];
+int avatars_unlocked(int xp);                          /* how many are fully revealed */
 const Avatar *avatar_by_key(const char *key);          /* NULL if there is no such avatar */
-const Avatar *avatar_for(const char *chosen, int level);  /* the one to show */
-const Avatar *avatar_next(int level);                  /* next one to unlock, NULL when all are */
+const Avatar *avatar_for(const char *chosen, int xp);  /* the unlocked one to show (O-RO if none yet) */
+const Avatar *avatar_next(int xp);                     /* the one being revealed now, NULL when all are */
+int  avatar_reveal(const Avatar *a, int xp);           /* 0..100 % revealed */
+int  avatar_pixels(int pct);                           /* picture width in pixels at that %, 0 = sharp */
 
 /* Formula 14: the flower collection. Flower n (1..12) is earned by every focus session
    with at least n full hours of focus; counts[n-1] = how many times it was earned. */

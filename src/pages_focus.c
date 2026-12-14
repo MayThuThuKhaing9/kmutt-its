@@ -98,7 +98,7 @@ void handle_focus(Request *req, Response *res) {
     buf_add(b, "</ul></section></div>"
                "<script src=\"/js/garden/flowers.js\"></script><script src=\"/js/garden/garden.js\"></script>"
                "<script src=\"/js/garden/timer.js\"></script><script src=\"/js/garden/collection.js\"></script>"
-               "<script src=\"/js/focus-start.js\"></script>\n");
+               "<script src=\"/js/focus-start.js\"></script>\n");   /* start screen: waits for the page to load */
     page_end(b, "/js/focus.js");
 }
 
